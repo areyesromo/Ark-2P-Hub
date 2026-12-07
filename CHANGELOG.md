@@ -9,6 +9,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🤥 Cheat: lay cards face down and say what they are; call "Cheat!" when you think they're lying.
 - ⛳ Card Golf: six cards face down; swap and turn them up for the lowest score. Twos are minus two, pairs cancel.
 - 💌 Palace Letters: one secret card each and a deck of sixteen. Guess, peek, duel and swap to reach the Princess.
+- ⭐ Build Piles: count up from 1 to 12 on four shared piles, with wilds, and be the first to empty your stock.
 
 ## 0.1.79
 

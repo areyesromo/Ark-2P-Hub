@@ -53,6 +53,7 @@ const NUDGE = {
   cheat: botMoves(3),
   'card-golf': botMoves(8),
   'palace-letters': botMoves(4),
+  'build-piles': botMoves(30),
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

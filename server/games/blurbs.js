@@ -76,6 +76,7 @@ export const BLURBS = {
   cheat: 'Lie about your cards. Call out theirs.',
   'card-golf': 'Swap cards for the lowest score.',
   'palace-letters': 'One secret card: guess, peek, duel.',
+  'build-piles': 'Count to 12 and empty your stock.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
