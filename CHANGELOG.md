@@ -4,6 +4,15 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.79
+
+- 🧭 Expeditions: lay rising numbers on five expeditions and bet on the good ones; each one you start costs 20.
+- 🐫 Market Trade: take goods from the market and sell sets before the prices fall; the bigger herd of camels earns a bonus.
+- 💣 Bomb Cards: one bomb hides in the deck. Skip, attack, peek and steal so the other player draws it.
+- 🔢 Number Tiles: lay runs and groups of numbered tiles and rearrange the table; first to empty their rack wins.
+- 🏠 Property Deal: bank money, collect three property sets, charge rent and swipe deals. Try the Cutthroat deck.
+- 🤖 All five can be played against the computer, at three levels.
+
 ## 0.1.78
 
 - 🕵️ Who Is It: you each have a secret face; ask yes-or-no questions to rule faces out, then name

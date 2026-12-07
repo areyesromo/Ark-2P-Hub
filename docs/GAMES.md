@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (131)
+## Games (136)
 
 ### ⚔️ Competitive (38)
 
@@ -54,7 +54,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Which Box | `which-box` | Hide the prize in one of three boxes; the other guesses which. Swap and swap again: read them, fool them. | `server/games/which-box.js`, `server/games/guess-bots.js`, `public/games/which-box/`, `test/which-box.test.js` |
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 
-### 🎲 Dice & Board (38)
+### 🎲 Dice & Board (43)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -95,6 +95,11 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Pawn Race | `pawn-race` | Play a card from your hand to move a pawn: race all three round the loop and Home. Land on theirs to send it back to Start. | `server/games/pawn-race-bot.js`, `server/games/pawn-race.js`, `public/games/pawn-race/`, `test/pawn-race.test.js` |
 | Hidden Ranks | `hidden-ranks` | Two armies, ranks hidden. Attack to find out who's stronger; the spy takes the 10, miners clear bombs. Capture the flag. | `server/games/hidden-ranks-bot.js`, `server/games/hidden-ranks.js`, `public/games/hidden-ranks/`, `test/hidden-ranks.test.js` |
 | Word Tiles | `word-tiles` | Make words with your seven letter tiles on a board of bonus squares, crossing the words already down. Highest score wins. | `server/games/word-tiles-bot.js`, `server/games/word-tiles-rules.js`, `server/games/word-tiles.js`, `public/games/word-tiles/`, `test/word-tiles.test.js` |
+| Expeditions | `expeditions` | Five expeditions, rising numbers, risky wagers. Start too many and the costs sink you; three rounds, highest total wins. | `server/games/expeditions-bot.js`, `server/games/expeditions.js`, `public/games/expeditions/`, `test/expeditions.test.js` |
+| Market Trade | `market-trade` | Take goods from the market, sell sets for falling prices and bonus coins, and herd camels. Win two rounds. | `server/games/market-trade-bot.js`, `server/games/market-trade.js`, `public/games/market-trade/`, `test/market-trade.test.js` |
+| Bomb Cards | `bomb-cards` | One bomb hides in the deck. Skip, attack, peek and steal so it's the other player who draws it without a Defuse. | `server/games/bomb-cards-bot.js`, `server/games/bomb-cards.js`, `public/games/bomb-cards/`, `test/bomb-cards.test.js` |
+| Number Tiles | `number-tiles` | Lay your numbered tiles in runs and groups, rearranging the table as you go. First to empty their rack wins. | `server/games/number-tiles-bot.js`, `server/games/number-tiles-rules.js`, `server/games/number-tiles.js`, `public/games/number-tiles/`, `test/number-tiles.test.js` |
+| Property Deal | `property-deal` | Bank money, collect property sets, charge rent and steal deals. First to three full sets wins. | `server/games/property-deal-bot.js`, `server/games/property-deal-cards.js`, `server/games/property-deal.js`, `public/games/property-deal/`, `test/property-deal.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
 ### 🤝 Co-op & casual (8)

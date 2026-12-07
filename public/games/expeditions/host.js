@@ -30,7 +30,7 @@
     }
     const m = v.lastMove;
     if (!m) return 'Start expeditions with care: each costs 20';
-    const where = m.to === 'row' ? 'plays the ' + (ArkTrek.value(m.card) || 'wager') + ' on ' + ArkTrek.NAMES[m.card[0]] : 'throws away a ' + ArkTrek.NAMES[m.card[0]] + ' ' + (ArkTrek.value(m.card) || 'wager');
+    const where = m.to === 'row' ? 'plays the ' + (ArkTrek.value(m.card) || 'wager') + ' on ' + ArkTrek.NAMES[m.card[0]] : 'throws away ' + (/^[AEIOU]/.test(ArkTrek.NAMES[m.card[0]]) ? 'an ' : 'a ') + ArkTrek.NAMES[m.card[0]] + ' ' + (ArkTrek.value(m.card) || 'wager');
     return nameOf(v, m.by) + ' ' + where + (m.drew === 'deck' ? ', draws from the deck' : ', takes the ' + ArkTrek.NAMES[m.drew] + ' card');
   }
 
