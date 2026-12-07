@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (138)
+## Games (139)
 
 ### ⚔️ Competitive (38)
 
@@ -54,7 +54,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Which Box | `which-box` | Hide the prize in one of three boxes; the other guesses which. Swap and swap again: read them, fool them. | `server/games/which-box.js`, `server/games/guess-bots.js`, `public/games/which-box/`, `test/which-box.test.js` |
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 
-### 🎲 Dice & Board (45)
+### 🎲 Dice & Board (46)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -102,6 +102,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Property Deal | `property-deal` | Bank money, collect property sets, charge rent and steal deals. First to three full sets wins. | `server/games/property-deal-bot.js`, `server/games/property-deal-cards.js`, `server/games/property-deal.js`, `public/games/property-deal/`, `test/property-deal.test.js` |
 | Cheat | `cheat` | Lay cards face down and say what they are. Lie when you must, call "Cheat!" when they do. First to empty their hand wins. | `server/games/cheat-bot.js`, `server/games/cheat.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/cheat/`, `test/cheat.test.js` |
 | Card Golf | `card-golf` | Six cards face down: swap and turn them up to get the lowest score. Twos are minus two, pairs in a column cancel. | `server/games/card-golf-bot.js`, `server/games/card-golf.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/card-golf/`, `test/card-golf.test.js` |
+| Palace Letters | `palace-letters` | One card in your hand, sixteen in the deck. Guess, peek, duel and swap to knock the other out, or hold the highest card at the end. | `server/games/palace-letters-bot.js`, `server/games/palace-letters.js`, `public/games/palace-letters/`, `test/palace-letters.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
 ### 🤝 Co-op & casual (8)

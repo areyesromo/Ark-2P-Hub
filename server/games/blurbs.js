@@ -75,6 +75,7 @@ export const BLURBS = {
   'property-deal': 'Collect three property sets, charge rent.',
   cheat: 'Lie about your cards. Call out theirs.',
   'card-golf': 'Swap cards for the lowest score.',
+  'palace-letters': 'One secret card: guess, peek, duel.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
