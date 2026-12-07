@@ -1,0 +1,54 @@
+/* Bomb Cards: each kind of card its own colour (the colours are the cards' own). */
+.bc-card { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; width: var(--card-w, 4rem); aspect-ratio: 5 / 7; border-radius: 10%; color: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); border: 2px solid rgba(255, 255, 255, 0.75); box-sizing: border-box; background: linear-gradient(color-mix(in srgb, var(--k, #555) 75%, #fff), var(--k, #555)); }
+.bc-card i { font-style: normal; font-size: calc(var(--card-w, 4rem) * 0.42); line-height: 1; }
+.bc-card small { font-size: calc(var(--card-w, 4rem) * 0.15); font-weight: 800; text-align: center; line-height: 1.05; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+.bc-card.k-bomb { --k: #1f1f1f; } .bc-card.k-defuse { --k: #2e9d4f; } .bc-card.k-skip { --k: #2b77c9; } .bc-card.k-attack { --k: #c62f2f; }
+.bc-card.k-peek { --k: #8a46c6; } .bc-card.k-shuffle { --k: #d97b16; } .bc-card.k-favour { --k: #c43f86; } .bc-card.k-odd { --k: #6c7a89; }
+.bc-card.back { background: repeating-linear-gradient(45deg, #2b2b33 0 7px, #3b3b46 7px 14px); }
+.bc-card.back i { opacity: 0.35; }
+.bc-card.on { outline: 3px solid var(--me, var(--warn)); transform: translateY(-6px); }
+.bc-card.new { animation: bc-in 0.45s ease-out; }
+@keyframes bc-in { from { transform: scale(1.5) rotate(-8deg); opacity: 0.2; } }
+
+/* ---- TV ---- */
+.bc-host { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-height: 0; }
+.bc-head { display: flex; justify-content: center; gap: 2.5rem; color: var(--muted); font-size: 1.15rem; }
+.bc-head strong { color: var(--text); }
+.bc-table { flex: 1; min-height: 0; display: grid; grid-template-columns: 13rem 1fr 13rem; align-items: center; gap: 1.2rem; padding: 0.8rem 1.2rem; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 45%, #3a2f45, #1b1622 80%); color: #fff; }
+.bc-mid { display: flex; justify-content: center; align-items: center; gap: 4rem; --card-w: 8rem; }
+.bc-pile { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; }
+.bc-pile .odds { color: var(--warn); font-size: 1.05rem; }
+.bc-stack { position: relative; }
+.bc-stack .bc-card:not(:last-child) { position: absolute; left: 0; top: 0; }
+.bc-side { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.9rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.3); text-align: center; }
+.bc-side.p1.turn { box-shadow: 0 0 0 3px var(--p1); }
+.bc-side.p2.turn { box-shadow: 0 0 0 3px var(--p2); }
+.bc-side .name { font-size: 1.35rem; font-weight: 900; filter: brightness(1.2); }
+.bc-side .wins { font-size: 1.3rem; }
+.bc-side .backs { display: flex; justify-content: center; --card-w: 1.8rem; }
+.bc-side .backs .bc-card + .bc-card { margin-left: -1.1rem; }
+.bc-side .twice { color: var(--warn); font-weight: 900; }
+.bc-boom { font-size: 9rem; line-height: 1; animation: bc-boom 0.6s ease-out; }
+@keyframes bc-boom { from { transform: scale(0.2); opacity: 0; } 60% { transform: scale(1.25); } }
+.bc-caption { text-align: center; font-size: 1.3rem; font-weight: 800; min-height: 1.6em; }
+.bc-caption .ark-result { font-size: 1.9rem; }
+
+/* ---- phone ---- */
+.bc-phone { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 6px 14px; }
+.bc-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.bc-ptop b { color: var(--text); }
+.bc-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 1.4em; }
+.bc-msg .won { color: var(--good); font-weight: 900; }
+.bc-msg .lost { color: var(--bad); font-weight: 900; }
+.bc-msg .big { font-size: 1.5rem; }
+.bc-know { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 8px; border-radius: var(--r-md); background: #1b1622; color: #fff; --card-w: 3rem; }
+.bc-know .unknown { opacity: 0.4; }
+.bc-hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; --card-w: 3.6rem; }
+.bc-hand button { padding: 0; border: 0; background: none; }
+.bc-hand button:disabled { opacity: 1; }
+.bc-help { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0; min-height: 1.2em; }
+.bc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.bc-actions button { padding: 14px 4px; font-weight: 800; }
+.bc-actions .wide { grid-column: 1 / -1; }
+.bc-places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bc-places button { padding: 12px 4px; font-weight: 800; }
