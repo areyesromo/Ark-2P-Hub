@@ -73,6 +73,7 @@ export const BLURBS = {
   'market-trade': 'Trade goods, sell sets, herd camels.',
   'bomb-cards': "Don't be the one who draws the bomb.",
   'property-deal': 'Collect three property sets, charge rent.',
+  cheat: 'Lie about your cards. Call out theirs.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

@@ -57,7 +57,6 @@ Eights does). Never make up a card at random. Famous trademarked names get our o
 | Idea | How it plays | Look |
 |---|---|---|
 | War | Flip and compare, ties go to war. Pure luck, for little ones. | 2D |
-| Cheat | Lay cards face down calling the next rank ("three 7s"); the other can call your bluff. Whoever's wrong takes the pile; first to empty their hand wins. | 2D |
 
 ### Family card games (own decks, our own names)
 
@@ -93,7 +92,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat.
 
 # More full games
 

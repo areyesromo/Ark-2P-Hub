@@ -37,7 +37,7 @@ run is scored (the best to beat shows on the lobby card, in the game and on the 
 
 No one to play with? Games labelled **🤖 Vs computer** can be played against the computer:
 Battleship (Classic and Ultimate), Connect Four, Chess, Checkers, Reversi, Backgammon, Ludo, Dominoes, Five in a Row, Hex, Ultimate Tic-tac-toe, Nine Men's Morris, Heads-up Hold'em, Cribbage, Speed, Lucky Seven, Video Poker, Go Fish, Spades, Hearts, Red Dog, Baccarat, Mine Duel, Blackjack, Gin Rummy, Colour Clash, Dots and Boxes, Mancala, Rock Paper
-Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Pong, Air Hockey, Snake Battle,
+Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Pong, Air Hockey, Snake Battle,
 Light Cycles, Tank Duel, Word Hunt, Volley Blobs, Brick Breaker Duel, Rally Tennis, Sumo, Asteroid
 Duel, Mini Golf, Falling Blocks Battle, Bomb Duel, Kart Race (and 3D, races and balloon battles),
 Tower Defence Duel, Crazy Eights, Liar's Dice, Anagram Duel, Word Race, Five Letters, Code Breaker, Hangman Duel, Make 24, Party Board, Party
@@ -148,6 +148,7 @@ scans in from the lobby takes its seat.
 | **Market Trade** | A trading game of goods and camels. Five cards lie in the market; on your turn take one good, take all the camels, swap two or more goods for your cards and camels, or **sell** a set of one good for its tokens, which are worth less the later you sell (gems, gold and silver: two or more). Sell three, four or five for a bonus token. The round ends when three goods sell out or the deck runs dry; the bigger herd earns 5. Win two rounds. 🤖 Against the computer: it minds what it leaves you in the market; Hard swaps big and races for the end when ahead. |
 | **Bomb Cards** | One bomb hides in the deck. Play cards, then draw one to end your turn; draw the bomb with a **Defuse** and you hide it back in the deck anywhere you like (in secret), without one you lose the round. **Skip**, **Attack** (they take two turns), **Peek** at the top three, **Shuffle**, **Favour** (they hand you a card), and pairs of odd cards steal one at random. Win two rounds. 🤖 Against the computer: Hard hands you a bomb it has seen with an Attack, and expects one on top just after you've hidden it. |
 | **Property Deal** | Collect three full property sets of different colours. Draw two a turn and play up to three cards: money in your bank, properties in their colours, or actions: **Rent** (Double Rent doubles it), **Collect Debt**, **Party**, **Swipe** a property, **Swap** one, **Set Grab** a whole full set, House and Hotel for more rent, Bonus Draw. Paying? Choose from your bank and properties (no change given). **No Deal** cancels an action played on you, and a No Deal answers a No Deal. A **Cutthroat** deck has more steals, debts and rent. 🤖 Against the computer: Hard doubles its rent, never pays you the card that finishes your set, and saves its No Deals for what really costs it. |
+| **Cheat** | Get rid of your cards, lying when you have to. You each get 20 cards (secret, on your phone) and 12 go aside unseen. Lay one to four cards face down and say what they are: the rank on the pile or one either side of it (any rank on an empty pile). The other player either calls **Cheat!** or plays on. A call turns your cards over: a lie and you pick up the whole pile, all true and the caller does; whoever was right starts the next pile. Lay your last cards and they get one last chance to call. Win two rounds. 🤖 Against the computer: it remembers the cards it saw turned over, and Hard counts what it laid itself and weighs the pile it would pick up. |
 
 ### 🎨 Casual
 
@@ -308,6 +309,7 @@ starts). The numbers above are the defaults; you can change, for example:
 | Market Trade | First to 2 rounds, 1 or 3; timed (40 s a turn) or no timer |
 | Bomb Cards | First to 2 rounds, 1 or 3; timed (30 s a turn) or no timer |
 | Property Deal | One game, or first to 2 or 3; the Classic or Cutthroat deck; timed (60 s a turn) or no timer |
+| Cheat | First to 2 rounds, 1 or 3; timed (30 s a turn) or no timer |
 | Chess | 10, 5 or 15 minutes each, or no clock; one game, or first to 2 or 3 |
 | Ludo | One game, or first to 2 or 3; timed (12 s to roll, 15 s to move) or no timer |
 | Dominoes | First to 100, 50 or 150 points; timed (30 s a turn) or no timer |
@@ -393,7 +395,7 @@ PC on HDMI, the Raspberry Pi, or the Google TV box. Then:
 | Farkle | **B** rolls · **◀ ▶** picks a die, **A** marks it · **X** keeps them and rolls on · **Y** keeps them and banks | |
 | Nine Men's Morris | **◀ ▶** (or **▲ ▼**) steps through what you can pick · **A** picks it · **B** puts a piece back | Code Breaker and Hangman Duel need phones (the code and the word are secret) |
 | Blackjack | Bet: **← →** picks a chip, **A** bets it · Play: **A** hit, **B** stand, **X** double, **Y** split | |
-| Lucky Seven | **A** flip a card · **B** stop and bank | Heads-up Hold'em, Speed, Cribbage, Video Poker, Go Fish, Spades, Hearts, Expeditions, Market Trade, Bomb Cards and Property Deal need phones (the cards are secret) |
+| Lucky Seven | **A** flip a card · **B** stop and bank | Heads-up Hold'em, Speed, Cribbage, Video Poker, Go Fish, Spades, Hearts, Expeditions, Market Trade, Bomb Cards, Property Deal and Cheat need phones (the cards are secret) |
 | Red Dog | **B** stay · **A** raise one ante · **Y** raise two | |
 | Baccarat | **X** Player · **B** Banker · **Y** Tie · **◀ ▶** the amount · **A** places the bet | |
 | Lobby | **B** | Leave your seat |

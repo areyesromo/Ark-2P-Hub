@@ -304,7 +304,7 @@ test('card and word games: Hard beats Easy', () => {
 });
 
 test('card and word games: the computer only sees what a player sees (its own dice, its own hand)', () => {
-  for (const id of ['crazy-eights', 'liars-dice', 'anagram-duel', 'word-race', 'five-letters', 'blackjack', 'gin-rummy', 'colour-clash', 'dominoes', 'code-breaker', 'hangman', 'property-deal', 'number-tiles', 'bomb-cards', 'market-trade', 'expeditions', 'word-tiles', 'hidden-ranks', 'who-is-it', 'baccarat', 'hearts', 'odd-even', 'which-box', 'spades', 'go-fish', 'video-poker', 'cribbage', 'speed', 'holdem']) {
+  for (const id of ['crazy-eights', 'liars-dice', 'anagram-duel', 'word-race', 'five-letters', 'blackjack', 'gin-rummy', 'colour-clash', 'dominoes', 'code-breaker', 'hangman', 'cheat', 'property-deal', 'number-tiles', 'bomb-cards', 'market-trade', 'expeditions', 'word-tiles', 'hidden-ranks', 'who-is-it', 'baccarat', 'hearts', 'odd-even', 'which-box', 'spades', 'go-fish', 'video-poker', 'cribbage', 'speed', 'holdem']) {
     const ctx = fakeCtx();
     ctx.players[1].bot = 'hard';
     const g = getGame(id).create(ctx);

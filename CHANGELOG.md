@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.80
+
+- 🤥 Cheat: lay cards face down and say what they are; call "Cheat!" when you think they're lying.
+
 ## 0.1.79
 
 - 🧭 Expeditions: lay rising numbers on five expeditions and bet on the good ones; each one you start costs 20.

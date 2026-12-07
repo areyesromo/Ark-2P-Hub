@@ -50,6 +50,7 @@ const NUDGE = {
   expeditions: botMoves(24),
   'market-trade': botMoves(10),
   'bomb-cards': botMoves(5),
+  cheat: botMoves(3),
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
