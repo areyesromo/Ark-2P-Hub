@@ -77,6 +77,7 @@ export const BLURBS = {
   'card-golf': 'Swap cards for the lowest score.',
   'palace-letters': 'One secret card: guess, peek, duel.',
   'build-piles': 'Count to 12 and empty your stock.',
+  'picnic-draft': 'Keep one, pass the rest: a picnic draft.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
