@@ -1,0 +1,52 @@
+/* Card Golf: Blackjack's cards (loaded with it) on a putting-green felt. The felt and cards keep
+   their own colours; text and panels follow the theme. */
+.cg-grid { display: grid; grid-template-columns: repeat(3, auto); gap: 0.45rem; justify-content: center; }
+.cg-grid .bj-card + .bj-card { margin-left: 0; }
+.cg-slot { position: relative; padding: 0; border: 0; background: none; border-radius: calc(var(--card-w, 4.6rem) * 0.09); }
+.cg-slot.paired .bj-card { box-shadow: 0 0 0 3px #7be38a, 0 6px 14px -4px rgba(0, 0, 0, 0.6); }
+.cg-slot.fresh .bj-card { animation: bj-pop 0.35s both; }
+.cg-card { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cg-card th, .cg-card td { padding: 0.15rem 0.7rem; text-align: center; }
+.cg-card th { font-weight: 800; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+.cg-card tr.now td { background: rgba(255, 255, 255, 0.12); }
+.cg-card tr.total td { font-weight: 900; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+
+/* ---- TV ---- */
+.cg-host { flex: 1; display: flex; min-height: 0; }
+.cg-table { position: relative; flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.2rem; padding: 1.2rem; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 45%, #3f9a4c, #1e5a2a 75%); box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45); color: #fff; }
+.cg-seat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; padding: 1rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.22); --card-w: 5.2rem; }
+.cg-seat.p1.turn { box-shadow: 0 0 0 3px var(--p1), 0 0 24px -6px var(--p1); }
+.cg-seat.p2.turn { box-shadow: 0 0 0 3px var(--p2), 0 0 24px -6px var(--p2); }
+.cg-seat header { font-size: 1.4rem; font-weight: 900; filter: brightness(1.2); }
+.cg-seat .cg-sum { font-size: 1.1rem; opacity: 0.9; }
+.cg-seat .cg-sum b { font-size: 1.5em; }
+.cg-tag { padding: 0.15rem 0.7rem; border-radius: var(--r-pill); background: #ffd34a; color: #222; font-weight: 900; }
+.cg-middle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; min-width: 15rem; }
+.cg-piles { display: flex; gap: 1.2rem; --card-w: 4.6rem; align-items: flex-start; }
+.cg-pile { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; font-size: 0.95rem; opacity: 0.95; }
+.cg-held { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; --card-w: 5.4rem; min-height: 9.6rem; }
+.cg-held .bj-card { animation: bj-pop 0.3s both; }
+.cg-caption { position: absolute; left: 50%; bottom: 0.8rem; transform: translateX(-50%); padding: 0.35rem 1.2rem; border-radius: var(--r-pill); background: rgba(0, 0, 0, 0.55); font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
+.cg-caption .ark-result { font-size: 1.7rem; }
+.cg-clock { font-variant-numeric: tabular-nums; }
+
+/* ---- phone ---- */
+.cg-phone { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px 6px 14px; }
+.cg-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.cg-ptop b { color: var(--text); }
+.cg-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 1.4em; }
+.cg-msg .won { color: var(--good); font-weight: 900; }
+.cg-msg .lost { color: var(--bad); font-weight: 900; }
+.cg-msg .big { font-size: 1.5rem; }
+.cg-them { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px; border-radius: var(--r-md); background: #1e5a2a; color: #fff; --card-w: 1.9rem; font-size: 0.9rem; }
+.cg-them .cg-grid { gap: 3px; }
+.cg-mine { --card-w: 5.2rem; }
+.cg-mine .cg-slot:not(:disabled) .bj-card { outline: 2px dashed var(--me, var(--warn)); outline-offset: 2px; }
+.cg-mine .cg-slot:disabled { opacity: 1; }
+.cg-hand { display: flex; align-items: center; justify-content: center; gap: 12px; --card-w: 3.6rem; }
+.cg-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.cg-actions button { padding: 14px 4px; font-weight: 800; }
+.cg-actions .wide { grid-column: 1 / -1; }
+.cg-actions .on { background: var(--me, var(--warn)); color: var(--on-bright); }
+.cg-help { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0; }
+.cg-hand .bj-card + .bj-card { margin-left: 0; }
