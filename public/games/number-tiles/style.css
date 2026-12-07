@@ -1,0 +1,49 @@
+/* Number Tiles: cream tiles with the numbers in their own four colours (red, blue, orange, black). */
+.nt-tile { display: inline-grid; place-items: center; width: var(--tile-w, 2.4rem); aspect-ratio: 3 / 4; border-radius: 14%; background: linear-gradient(#fffaf0, #eadfca); box-shadow: 0 2px 0 #b9ab90, 0 3px 5px rgba(0, 0, 0, 0.35); font-weight: 900; font-size: calc(var(--tile-w, 2.4rem) * 0.55); line-height: 1; box-sizing: border-box; user-select: none; }
+.nt-tile.cR { color: #d32f2f; } .nt-tile.cB { color: #1e5fc4; } .nt-tile.cO { color: #e07800; } .nt-tile.cK { color: #1d1d1d; }
+.nt-tile.cJ { color: #c2185b; background: linear-gradient(#fff3d6, #f3d79a); }
+.nt-tile.back { background: linear-gradient(#3d8a6a, #2b6a50); box-shadow: 0 2px 0 #1d4a37; }
+.nt-tile.fresh { outline: 3px solid var(--warn); }
+.nt-tile.held { outline: 3px solid var(--me, var(--warn)); transform: translateY(-5px); }
+.nt-tile.laid { box-shadow: 0 0 0 2px var(--good), 0 2px 0 #b9ab90; }
+
+.nt-sets { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.7rem 1.1rem; }
+.nt-set { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-sm); }
+
+/* ---- TV ---- */
+.nt-host { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-height: 0; }
+.nt-head { display: flex; justify-content: center; gap: 2.5rem; color: var(--muted); font-size: 1.15rem; }
+.nt-head strong { color: var(--text); }
+.nt-table { flex: 1; min-height: 0; display: grid; grid-template-columns: 12rem 1fr 12rem; align-items: center; gap: 1.2rem; padding: 0.8rem 1.2rem; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 45%, #2e6b54, #173a2d 85%); color: #fff; }
+.nt-host .nt-sets { --tile-w: 2.3rem; justify-content: center; max-height: 100%; overflow: hidden; }
+.nt-host .nt-sets.small { --tile-w: 1.8rem; gap: 0.5rem 0.8rem; }
+.nt-empty { text-align: center; opacity: 0.7; font-size: 1.3rem; }
+.nt-side { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.9rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.3); text-align: center; }
+.nt-side.p1.turn { box-shadow: 0 0 0 3px var(--p1); }
+.nt-side.p2.turn { box-shadow: 0 0 0 3px var(--p2); }
+.nt-side .name { font-size: 1.35rem; font-weight: 900; filter: brightness(1.2); }
+.nt-side .count { font-size: 2rem; font-weight: 900; }
+.nt-side .racked { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; --tile-w: 1.5rem; }
+.nt-caption { text-align: center; font-size: 1.3rem; font-weight: 800; min-height: 1.6em; }
+.nt-caption .ark-result { font-size: 1.9rem; }
+
+/* ---- phone ---- */
+.nt-phone { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 6px 14px; min-height: 0; }
+.nt-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.nt-ptop b { color: var(--text); }
+.nt-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 1.4em; }
+.nt-msg .won { color: var(--good); font-weight: 900; }
+.nt-msg .lost { color: var(--bad); font-weight: 900; }
+.nt-msg .big { font-size: 1.5rem; }
+.nt-msg .bad { color: var(--bad); }
+.nt-board { flex: 1; min-height: 7rem; overflow-y: auto; padding: 8px 6px; border-radius: var(--r-md); background: #173a2d; }
+.nt-board .nt-sets { --tile-w: 1.75rem; gap: 6px 8px; }
+.nt-board .nt-set { border: 2px solid transparent; cursor: pointer; }
+.nt-board .nt-set.ok.mine { border-color: var(--good); }
+.nt-board .nt-set.bad { border-color: var(--bad); background: rgba(255, 80, 80, 0.15); }
+.nt-board .nt-new { padding: 4px 10px; border: 2px dashed rgba(255, 255, 255, 0.5); border-radius: var(--r-sm); color: #fff; background: none; font-weight: 800; }
+.nt-rack { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 6px; border-radius: var(--r-md); background: rgba(0, 0, 0, 0.25); --tile-w: 2.05rem; min-height: 3rem; }
+.nt-rackbar { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.9rem; padding: 0 4px; }
+.nt-rackbar button { padding: 4px 10px; font-size: 0.85rem; }
+.nt-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.nt-actions button { padding: 13px 4px; font-weight: 800; }
