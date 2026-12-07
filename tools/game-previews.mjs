@@ -31,7 +31,39 @@ const race = async (players) => {
   for (let i = 0; i < 12; i++) { both(players, { type: 'drive', gas: true, steer: i % 4 === 0 ? 0.3 : 0 }); await sleep(250); }
 };
 const HOUSE = [[0.25, 0.85, 0.25, 0.45, 0.75, 0.45, 0.75, 0.85, 0.25, 0.85], [0.2, 0.47, 0.5, 0.15, 0.8, 0.47], [0.44, 0.85, 0.44, 0.65, 0.56, 0.65, 0.56, 0.85]];
+// The card games with secret hands: the computer plays both seats for a few moves (straight on the
+// room's game, as the phones would), so the table has something on it.
+let liveRoom = null;
+const botMoves = (count, gap = 60) => async () => {
+  for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100); // (past the setup screen)
+  for (let k = 0; k < count; k++) {
+    const g = liveRoom.game && liveRoom.game.game;
+    if (!g) return;
+    for (const slot of [0, 1]) {
+      const move = liveRoom.gameDef.bot(g.playerView(slot), 'normal');
+      if (move) g.onInput(slot, move);
+    }
+    await sleep(gap);
+  }
+};
 const NUDGE = {
+  expeditions: botMoves(24),
+  'market-trade': botMoves(10),
+  'bomb-cards': botMoves(5),
+  // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
+  'number-tiles': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    const sets = [['R3a', 'R4a', 'R5a', 'R6a'], ['B9a', 'O9a', 'K9a'], ['K10a', 'K11a', 'K12a', 'K13a'], ['O1a', 'O2a', 'O3a'], ['R8b', 'B8b', 'O8b', 'K8b'], ['B4b', 'B5b', 'B6b', 'B7b', 'B8a']];
+    const used = new Set(sets.flat());
+    g.pool = g.pool.filter((t) => !used.has(t));
+    g.racks = g.racks.map((r) => r.filter((t) => !used.has(t)));
+    g.table = sets;
+    g.melded = [true, true];
+    g.lastMove = { by: 1, kind: 'play', tiles: sets[5], n: ++g.n };
+    g.ctx.update();
+  },
+  'property-deal': botMoves(14),
   // A solo game a little way in: Dog Park with a few balls and a dog down.
   dogpark: async (players) => {
     for (const cell of [0, 1, 5, 6]) { players[0].emit('game:input', { type: 'mark', cell, mark: 1 }); await sleep(120); }
@@ -206,6 +238,7 @@ const tv = await browser.newPage({ viewport: { width: 1280, height: 800 }, devic
 await tv.goto(base + '/host/');
 await tv.waitForFunction("/^[A-Z]{4}$/.test(document.getElementById('room-code').textContent)"); // (runs in the page)
 const code = await tv.textContent('#room-code');
+liveRoom = hub.rooms.get(code);
 const players = [];
 for (const name of ['Ana', 'Ben']) {
   const s = connect(base, { transports: ['websocket'], forceNew: true });

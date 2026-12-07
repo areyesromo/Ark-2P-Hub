@@ -33,6 +33,7 @@ we discuss more. Take an idea off the list when it ships.
 | Idea | How it plays | Look |
 |---|---|---|
 | Price Guess | A made-up shop item and its parts; nearest guess without going over. | 2D |
+| Colour Clues | A grid of hundreds of colours: one gives a one-word clue for a secret colour, the other picks it; closer is more points. Swap and repeat. | 2D |
 
 # Casino, card and board games
 
@@ -56,6 +57,7 @@ Eights does). Never make up a card at random. Famous trademarked names get our o
 | Idea | How it plays | Look |
 |---|---|---|
 | War | Flip and compare, ties go to war. Pure luck, for little ones. | 2D |
+| Cheat | Lay cards face down calling the next rank ("three 7s"); the other can call your bluff. Whoever's wrong takes the pile; first to empty their hand wins. | 2D |
 
 ### Family card games (own decks, our own names)
 
@@ -68,26 +70,27 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Ten Phases | Phase 10 | Ten phases in order (two sets of 3, a run of 7, seven of one colour...); first through phase 10 wins. Skips and wilds. | 2D |
 | Build Piles | Skip-Bo | Empty your stock pile by building 1 to 12 on shared piles, with four discard piles each and wilds. | 2D |
 | Road Race | Mille Bornes | Play distance cards to reach 1000 km; hit the other with flat tyres, stop lights, speed limits; play the fix or a safety. | 2D, 3D art cars |
-| Property Deal | Monopoly Deal | Bank money, collect full colour sets, charge rent, Deal Breaker and Just Say No style action cards. First to three full sets. | 2D |
 | Five Crowns style | Five Crowns | Rummy over eleven hands, the wild rank changes each hand. | 2D |
 | Golf (cards) | Golf | Six face-down cards, swap to lower your score; pairs in a column cancel. | 2D |
 | Old Maid | Old Maid | Pair off and pass; don't get stuck with the odd card. For kids. | 2D |
 | Slap Stack | Egyptian Ratscrew / Slapjack | Flip in turn, slap a Jack, a double or a sandwich first to take the pile. Reaction game. | 2D |
-| Bomb Cards | Exploding Kittens | Draw until someone draws a bomb; defuse, skip, peek, shuffle and attack cards. | 2D |
 | Love Letter style | Love Letter | A tiny deck, one card in hand, guess and compare to knock the other out. Deduction. | 2D |
 | Bluff Court | Coup | Two hidden roles each; claim any role's power, the other can call your bluff. | 2D |
-| Number Tiles | Rummikub | Tiles 1 to 13 in four colours; lay sets and runs and rearrange the table. | 2D |
 | Sequence style | Sequence | Play a card to take its space on a card-grid board; five in a row. | 2D |
 | Card Draft | Sushi Go | Pick one, pass the rest; score sets over three rounds. | 2D |
-| Expeditions | Lost Cities | 1v1: lay rising numbers in five colours; bets double a colour, short ones cost. | 2D |
-| Market Trade | Jaipur | 1v1: take or swap goods from the market, sell sets for falling-value tokens, camels. | 2D |
 | Canasta / Pinochle | Classics | The 2-player versions of the traditional melding games. | 2D |
 
 ## Board games
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Yacht (five dice) | Five dice, three rolls, fill the score card. | 3D base dice |
+| Yacht (five dice) | Five dice, three rolls, fill the score card. (Close to Dice Party: maybe drop.) | 3D base dice |
+| Gem Market (Splendor-style) | Take gem chips, buy cards that give lasting discounts and points; nobles visit the richest. First to 15. | 2D |
+| Castles & Roads (Carcassonne-style) | Draw a land tile, fit it to the map, and claim roads, castles and fields with your few followers. | 2D, 3D art board |
+| Train Routes (Ticket to Ride-style) | Collect coloured train cards to claim routes between cities; secret tickets score for the links you complete. | 2D, 3D art map |
+| Hex Island (Catan-style) | Settle a hex island: roll for resources, trade, build roads, villages and towns. First to 10 points. A two-player version with a fixed board and dice. | 2D, 3D art board |
+| Hex Island Duel (Rivals-style card game) | Each builds their own small realm of cards from a shared supply: roads, villages, buildings and heroes; points race. Made for two. | 2D |
+| Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
 Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party.
@@ -143,6 +146,7 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party.
 | Starship Crew | One pilots, one shoots and fixes; survive the waves. | 2D, 3D base |
 | Silent Count | The Mind-style: play numbered cards in rising order with no talking. | 2D |
 | Fireworks Show | Hanabi-style: you see each other's cards, not your own; build the colours in order. | 2D |
+| Outbreak (Pandemic-style) | Travel a world map treating outbreaks before they spread; find four cures together. The computer plays the other role when you're on your own. | 2D |
 | Tandem Bike | Each pedals one side and leans; ride the course together. | 3D art |
 
 ## Content for games we have
