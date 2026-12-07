@@ -18,7 +18,7 @@
     const active = v.phase === 'play' && v.turn === s;
     const round = v.running[s].reduce(function (a, b) { return a + b; }, 0);
     return '<div class="ex-side p' + (s + 1) + (active ? ' turn' : '') + '"><div class="name">' + nameOf(v, s) + '</div>' +
-      '<div class="total">' + (v.totals[s] + (v.phase === 'play' ? 0 : 0)) + '</div><small>this round ' + (round > 0 ? '+' : '') + round + '</small>' +
+      '<div class="total">' + v.totals[s] + '</div><small>this round ' + (round > 0 ? '+' : '') + round + '</small>' +
       (active ? '<div>' + (v.stage === 'play' ? 'Playing a card' : 'Drawing') + (v.timed && v.timeLeftMs ? ' · ⏱ <span class="ex-secs">' + secsLeft() + 's</span>' : '') + '</div>' : '') + '</div>';
   }
 
