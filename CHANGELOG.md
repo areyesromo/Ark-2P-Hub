@@ -4,6 +4,14 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.80
+
+- 🤥 Cheat: lay cards face down and say what they are; call "Cheat!" when you think they're lying.
+- ⛳ Card Golf: six cards face down; swap and turn them up for the lowest score. Twos are minus two, pairs cancel.
+- 💌 Palace Letters: one secret card each and a deck of sixteen. Guess, peek, duel and swap to reach the Princess.
+- ⭐ Build Piles: count up from 1 to 12 on four shared piles, with wilds, and be the first to empty your stock.
+- 🧺 Picnic Draft: keep one card, pass the rest. Pair the fries, stack the dumplings and save some cake for the end.
+
 ## 0.1.79
 
 - 🧭 Expeditions: lay rising numbers on five expeditions and bet on the good ones; each one you start costs 20.

@@ -1,0 +1,58 @@
+/* Cheat: Blackjack's cards (loaded with it) on a deep red card-room felt. The felt and cards keep
+   their own colours; text and panels follow the theme. */
+
+/* ---- TV ---- */
+.ch-host { flex: 1; display: flex; min-height: 0; }
+.ch-table { position: relative; flex: 1; display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 1.2rem; padding: 1.2rem; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 50%, #8d2a35, #4a121b 72%); box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5); color: #fff; }
+.ch-seat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; padding: 1rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.25); --card-w: 3rem; }
+.ch-seat.p1.turn { box-shadow: 0 0 0 3px var(--p1), 0 0 24px -6px var(--p1); }
+.ch-seat.p2.turn { box-shadow: 0 0 0 3px var(--p2), 0 0 24px -6px var(--p2); }
+.ch-seat header { margin-bottom: auto;  width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.3rem; font-weight: 800; }
+.ch-seat header > span:first-child { filter: brightness(1.2); }
+.ch-backs { display: flex; flex-wrap: wrap; justify-content: center; min-height: 4.3rem; row-gap: 0.4rem; }
+.ch-backs .bj-card + .bj-card { margin-left: -2.2rem; }
+.ch-count { font-size: 2.2rem; font-weight: 900; line-height: 1; }
+.ch-seat small { opacity: 0.8; }
+.ch-seat > :last-child { margin-bottom: auto; }
+.ch-middle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; text-align: center; }
+.ch-pile { position: relative; width: 9rem; height: 8.5rem; --card-w: 5rem; }
+.ch-pile .bj-card { position: absolute; left: 50%; top: 50%; margin: 0; }
+.ch-pile.empty::before { content: ''; position: absolute; left: 50%; top: 50%; width: 5rem; aspect-ratio: 5 / 7; transform: translate(-50%, -50%); border: 3px dashed rgba(255, 255, 255, 0.3); border-radius: 0.45rem; }
+.ch-pile b { position: absolute; left: -2rem; right: -2rem; bottom: -2.2rem; font-size: 1.3rem; text-shadow: 0 2px 4px #000; }
+.ch-say { padding: 0.8rem 1.4rem; border-radius: var(--radius); background: rgba(255, 255, 255, 0.95); color: #16181d; font-size: 1.6rem; font-weight: 800; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); animation: bj-pop 0.3s both; }
+.ch-say.p1 { box-shadow: 0 0 0 4px var(--p1), 0 8px 20px rgba(0, 0, 0, 0.4); }
+.ch-say.p2 { box-shadow: 0 0 0 4px var(--p2), 0 8px 20px rgba(0, 0, 0, 0.4); }
+.ch-reveal { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; --card-w: 5rem; }
+.ch-verdict { font-size: 2.2rem; font-weight: 900; letter-spacing: 0.02em; animation: bj-pop 0.35s both; }
+.ch-verdict.lie { color: #ffcf4a; text-shadow: 0 3px 0 #7a1010; }
+.ch-verdict.true { color: #a8f0b4; text-shadow: 0 3px 0 #0d4a1f; }
+.ch-reveal .bj-cards .bj-card + .bj-card { margin-left: 0.4rem; }
+.ch-reveal .bj-card.wrong { box-shadow: 0 0 0 4px #ffcf4a, 0 6px 14px -4px rgba(0, 0, 0, 0.6); }
+.ch-next { font-size: 1.15rem; opacity: 0.85; }
+.ch-next b { font-size: 1.3em; }
+.ch-clock { font-variant-numeric: tabular-nums; }
+.ch-over { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); padding: 0.4rem 1.2rem; border-radius: var(--r-pill); background: rgba(0, 0, 0, 0.6); white-space: nowrap; }
+.ch-over .ark-result { font-size: 1.8rem; }
+
+/* ---- phone ---- */
+.ch-phone { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 6px 14px; }
+.ch-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.ch-ptop b { color: var(--text); }
+.ch-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 1.4em; }
+.ch-msg .won { color: var(--good); font-weight: 900; }
+.ch-msg .lost { color: var(--bad); font-weight: 900; }
+.ch-msg .big { font-size: 1.5rem; }
+.ch-hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; --card-w: 2.9rem; }
+.ch-hand button { padding: 0; border: 0; background: none; border-radius: var(--r-sm); transition: transform 0.12s; }
+.ch-hand button:disabled { opacity: 1; }
+.ch-hand button.on { transform: translateY(-8px); }
+.ch-hand button.on .bj-card { box-shadow: 0 0 0 3px var(--me, var(--warn)), 0 6px 14px -4px rgba(0, 0, 0, 0.6); }
+.ch-hand .bj-card + .bj-card { margin-left: 0; }
+.ch-ranks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ch-ranks button { min-width: 3.1rem; padding: 10px 6px; font-weight: 800; }
+.ch-ranks button.on { background: var(--me, var(--warn)); color: var(--on-bright); }
+.ch-help { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0; }
+.ch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.ch-actions button { padding: 14px 4px; font-weight: 800; }
+.ch-actions .wide { grid-column: 1 / -1; }
+.ch-actions .call { background: var(--bad); color: #fff; }

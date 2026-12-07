@@ -142,6 +142,16 @@ import numberTiles from './number-tiles.js';
 import { numberTilesBot } from './number-tiles-bot.js';
 import propertyDeal from './property-deal.js';
 import { propertyDealBot } from './property-deal-bot.js';
+import cheat from './cheat.js';
+import { cheatBot } from './cheat-bot.js';
+import cardGolf from './card-golf.js';
+import { cardGolfBot } from './card-golf-bot.js';
+import palaceLetters from './palace-letters.js';
+import { palaceLettersBot } from './palace-letters-bot.js';
+import buildPiles from './build-piles.js';
+import { buildPilesBot } from './build-piles-bot.js';
+import picnicDraft from './picnic-draft.js';
+import { picnicDraftBot } from './picnic-draft-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -483,6 +493,20 @@ const GAMES = [
     deck: { title: 'Deck', values: ['classic', 'cutthroat'], label: (d) => (d === 'classic' ? 'Classic' : 'Cutthroat (more steals, debts and rent)') },
     ...timer('timed', '60 s a turn'),
   }),
+  withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
+  withSetup({ ...cardGolf, bot: cardGolfBot }, {
+    holes: { title: 'Holes', values: [5, 3, 9], label: (n) => `${n} holes, lowest total` },
+    ...timer('timed', '30 s a turn'),
+  }),
+  withSetup({ ...palaceLetters, bot: palaceLettersBot }, { ...firstTo('Tokens to win', [5, 3, 7]), ...timer('timed', '30 s a turn') }),
+  withSetup({ ...buildPiles, bot: buildPilesBot }, {
+    stock: { title: 'Stock pile', values: [20, 10, 30], label: (n) => `${n} cards each` },
+    ...timer('timed', '45 s a turn'),
+  }),
+  withSetup({ ...picnicDraft, bot: picnicDraftBot }, {
+    rounds: { title: 'Game length', values: [3, 1], label: (n) => (n === 3 ? 'Full game (3 rounds)' : 'Quick (1 round)') },
+    ...timer('timed', '30 s a pick'),
+  }),
   withSetup({ ...diceParty, bot: diceBot }, {
     rounds: { title: 'Game length', values: [13, 6], label: (n) => (n === 13 ? 'Full game (13 turns each)' : `Quick (${n} turns each)`) },
     screen: { title: 'Screen', values: [0, 1], label: (n) => (n ? '📱 Handheld (the scorecard on your phone, no TV needed)' : '📺 TV') },
@@ -527,12 +551,12 @@ const FAST = new Set([
  * and casino games, the long ones you sit down for. The room saves them while they wait for a
  * move (see Room#saveGame and saves.js); a game with a turn clock gives resumed() to restart it.
  */
-export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal'];
+export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft'];
 for (const g of GAMES) if (RESUMES.includes(g.id)) g.resumes = true;
 
 export const FOLDERS = {
   board: ['chess', 'checkers', 'chinese-checkers', 'connect-four', 'five-in-a-row', 'go', 'hex', 'ultimate-ttt', 'wall-race', 'morris', 'reversi', 'backgammon', 'ludo', 'dominoes', 'mine-duel', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'shut-the-box', 'farkle', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'number-tiles'],
-  cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal'],
+  cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft'],
 };
 const folderOf = (id) => Object.keys(FOLDERS).find((k) => FOLDERS[k].includes(id)) || null;
 
