@@ -33,6 +33,7 @@ we discuss more. Take an idea off the list when it ships.
 | Idea | How it plays | Look |
 |---|---|---|
 | Price Guess | A made-up shop item and its parts; nearest guess without going over. | 2D |
+| Colour Clues | A grid of hundreds of colours: one gives a one-word clue for a secret colour, the other picks it; closer is more points. Swap and repeat. | 2D |
 
 # Casino, card and board games
 
@@ -56,6 +57,7 @@ Eights does). Never make up a card at random. Famous trademarked names get our o
 | Idea | How it plays | Look |
 |---|---|---|
 | War | Flip and compare, ties go to war. Pure luck, for little ones. | 2D |
+| Cheat | Lay cards face down calling the next rank ("three 7s"); the other can call your bluff. Whoever's wrong takes the pile; first to empty their hand wins. | 2D |
 
 ### Family card games (own decks, our own names)
 
@@ -68,7 +70,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Ten Phases | Phase 10 | Ten phases in order (two sets of 3, a run of 7, seven of one colour...); first through phase 10 wins. Skips and wilds. | 2D |
 | Build Piles | Skip-Bo | Empty your stock pile by building 1 to 12 on shared piles, with four discard piles each and wilds. | 2D |
 | Road Race | Mille Bornes | Play distance cards to reach 1000 km; hit the other with flat tyres, stop lights, speed limits; play the fix or a safety. | 2D, 3D art cars |
-| Property Deal | Monopoly Deal | Bank money, collect full colour sets, charge rent, Deal Breaker and Just Say No style action cards. First to three full sets. | 2D |
+| Property Deal | Monopoly Deal | Bank money, collect full colour sets, charge rent, Deal Breaker and Just Say No style action cards. First to three full sets. A Cutthroat setting: more steal and rent cards. | 2D |
 | Five Crowns style | Five Crowns | Rummy over eleven hands, the wild rank changes each hand. | 2D |
 | Golf (cards) | Golf | Six face-down cards, swap to lower your score; pairs in a column cancel. | 2D |
 | Old Maid | Old Maid | Pair off and pass; don't get stuck with the odd card. For kids. | 2D |
@@ -87,7 +89,13 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Yacht (five dice) | Five dice, three rolls, fill the score card. | 3D base dice |
+| Yacht (five dice) | Five dice, three rolls, fill the score card. (Close to Dice Party: maybe drop.) | 3D base dice |
+| Gem Market (Splendor-style) | Take gem chips, buy cards that give lasting discounts and points; nobles visit the richest. First to 15. | 2D |
+| Castles & Roads (Carcassonne-style) | Draw a land tile, fit it to the map, and claim roads, castles and fields with your few followers. | 2D, 3D art board |
+| Train Routes (Ticket to Ride-style) | Collect coloured train cards to claim routes between cities; secret tickets score for the links you complete. | 2D, 3D art map |
+| Hex Island (Catan-style) | Settle a hex island: roll for resources, trade, build roads, villages and towns. First to 10 points. A two-player version with a fixed board and dice. | 2D, 3D art board |
+| Hex Island Duel (Rivals-style card game) | Each builds their own small realm of cards from a shared supply: roads, villages, buildings and heroes; points race. Made for two. | 2D |
+| Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
 Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party.
@@ -143,6 +151,7 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party.
 | Starship Crew | One pilots, one shoots and fixes; survive the waves. | 2D, 3D base |
 | Silent Count | The Mind-style: play numbered cards in rising order with no talking. | 2D |
 | Fireworks Show | Hanabi-style: you see each other's cards, not your own; build the colours in order. | 2D |
+| Outbreak (Pandemic-style) | Travel a world map treating outbreaks before they spread; find four cures together. The computer plays the other role when you're on your own. | 2D |
 | Tandem Bike | Each pedals one side and leans; ride the course together. | 3D art |
 
 ## Content for games we have
