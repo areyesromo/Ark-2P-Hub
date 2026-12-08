@@ -18,6 +18,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🚗 Road Race: drive exactly 1000 km first. Red lights, flat tyres and empty tanks for them, and a safety up your sleeve for a 300-point counter.
 - 🔟 Ten Phases: sets, runs and seven of a colour. Lay down each hand's phase, add to the table, skip them, and be first through all ten.
 - 🃏 Lineup: a board made of playing cards. Play a card to claim its space, Jacks wild or wiping, and two lines of five win.
+- ✋ Slap Stack: flip in turn and slap a double or a sandwich before they do. Quick hands take every card.
 
 ## 0.1.79
 

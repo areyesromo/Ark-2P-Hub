@@ -82,6 +82,7 @@ export const BLURBS = {
   'road-race': 'Drive 1000 km; flat tyres for them.',
   'ten-phases': 'Sets, runs, a colour: ten phases to go.',
   lineup: 'Play a card, take its space: five in a row.',
+  'slap-stack': 'Flip, watch, slap first. Take all 52.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
