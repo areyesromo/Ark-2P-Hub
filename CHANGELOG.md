@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.81
+
+- ⚜️ Bluff Court: two secret roles each. Claim any power you like, block, and call their bluff before they call yours.
+
 ## 0.1.80
 
 - 🤥 Cheat: lay cards face down and say what they are; call "Cheat!" when you think they're lying.
