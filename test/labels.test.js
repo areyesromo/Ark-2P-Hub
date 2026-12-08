@@ -10,7 +10,7 @@ test('📱 No TV needed: the games whose phones show everything (Dice Party with
   assert.deepEqual(handheld, [
     'air-hockey', 'anagram-duel', 'baccarat', 'backgammon', 'battleship', 'blackjack', 'bluff-court', 'bomb-cards', 'bomb-squad', 'brick-duel', 'build-piles', 'card-golf', 'cheat', 'checkers', 'chess', 'chinese-checkers', 'code-breaker', 'colour-clash', 'connect-four', 'crazy-eights',
     'cribbage', 'dice-party', 'dominoes', 'dots-boxes', 'draw-duel', 'expeditions', 'fake-out', 'farkle', 'five-in-a-row', 'five-letters', 'gin-rummy', 'go', 'go-fish', 'hangman', 'hearts', 'hex', 'hidden-ranks', 'holdem', 'liars-dice', 'lucky-seven', 'ludo', 'make-24', 'mancala', 'market-trade', 'memory-match', 'mind-meld', 'mine-duel', 'mini-golf', 'morris',
-    'number-tiles', 'odd-even', 'palace-letters', 'pawn-race', 'picnic-draft', 'pong', 'property-deal', 'quiz', 'reaction-duel', 'red-dog', 'reversi', 'road-race', 'rock-paper-scissors', 'shut-the-box', 'sketch-guess', 'snake', 'snakes-ladders', 'spades', 'speed', 'tower-duel', 'trivia-quest', 'tron', 'ultimate-ttt', 'video-poker', 'wall-race', 'which-box', 'who-is-it', 'word-hunt',
+    'number-tiles', 'odd-even', 'palace-letters', 'pawn-race', 'picnic-draft', 'pong', 'property-deal', 'quiz', 'reaction-duel', 'red-dog', 'reversi', 'road-race', 'rock-paper-scissors', 'shut-the-box', 'sketch-guess', 'snake', 'snakes-ladders', 'spades', 'speed', 'ten-phases', 'tower-duel', 'trivia-quest', 'tron', 'ultimate-ttt', 'video-poker', 'wall-race', 'which-box', 'who-is-it', 'word-hunt',
     'word-race', 'word-tiles',
   ]);
 });

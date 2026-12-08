@@ -80,6 +80,7 @@ export const BLURBS = {
   'picnic-draft': 'Keep one, pass the rest: a picnic draft.',
   'bluff-court': 'Two secret roles: claim, block, bluff.',
   'road-race': 'Drive 1000 km; flat tyres for them.',
+  'ten-phases': 'Sets, runs, a colour: ten phases to go.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
