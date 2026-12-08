@@ -7,6 +7,10 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.81
 
 - ⚜️ Bluff Court: two secret roles each. Claim any power you like, block, and call their bluff before they call yours.
+- 🚗 Road Race: drive exactly 1000 km first. Red lights, flat tyres and empty tanks for them, and a safety up your sleeve for a 300-point counter.
+- 🔟 Ten Phases: sets, runs and seven of a colour. Lay down each hand's phase, add to the table, skip them, and be first through all ten.
+- 🃏 Lineup: a board made of playing cards. Play a card to claim its space, Jacks wild or wiping, and two lines of five win.
+- ✋ Slap Stack: flip in turn and slap a double or a sandwich before they do. Quick hands take every card.
 
 ## 0.1.80
 
@@ -15,10 +19,6 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 💌 Palace Letters: one secret card each and a deck of sixteen. Guess, peek, duel and swap to reach the Princess.
 - ⭐ Build Piles: count up from 1 to 12 on four shared piles, with wilds, and be the first to empty your stock.
 - 🧺 Picnic Draft: keep one card, pass the rest. Pair the fries, stack the dumplings and save some cake for the end.
-- 🚗 Road Race: drive exactly 1000 km first. Red lights, flat tyres and empty tanks for them, and a safety up your sleeve for a 300-point counter.
-- 🔟 Ten Phases: sets, runs and seven of a colour. Lay down each hand's phase, add to the table, skip them, and be first through all ten.
-- 🃏 Lineup: a board made of playing cards. Play a card to claim its space, Jacks wild or wiping, and two lines of five win.
-- ✋ Slap Stack: flip in turn and slap a double or a sandwich before they do. Quick hands take every card.
 
 ## 0.1.79
 
