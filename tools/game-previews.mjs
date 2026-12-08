@@ -58,6 +58,7 @@ const NUDGE = {
   'bluff-court': botMoves(5, 2800), // (past each move's pause)
   'road-race': botMoves(10, 1400),
   'ten-phases': botMoves(40, 1200),
+  'lineup': botMoves(24, 1000),
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

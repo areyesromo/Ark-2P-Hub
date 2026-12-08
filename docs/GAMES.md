@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (144)
+## Games (145)
 
 ### ⚔️ Competitive (38)
 
@@ -54,7 +54,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Which Box | `which-box` | Hide the prize in one of three boxes; the other guesses which. Swap and swap again: read them, fool them. | `server/games/which-box.js`, `server/games/guess-bots.js`, `public/games/which-box/`, `test/which-box.test.js` |
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 
-### 🎲 Dice & Board (51)
+### 🎲 Dice & Board (52)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -108,6 +108,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Bluff Court | `bluff-court` | Two secret roles each. Claim any power you like, and call their bluff before they call yours. | `server/games/bluff-court-bot.js`, `server/games/bluff-court.js`, `public/games/bluff-court/`, `test/bluff-court.test.js` |
 | Road Race | `road-race` | Drive exactly 1000 km first. Hit them with red lights, flat tyres and empty tanks, and keep a safety up your sleeve. | `server/games/road-race-bot.js`, `server/games/road-race.js`, `public/games/road-race/`, `test/road-race.test.js` |
 | Ten Phases | `ten-phases` | Sets, runs and a colour: lay down each hand's phase and be first through all ten. | `server/games/ten-phases-bot.js`, `server/games/ten-phases.js`, `public/games/ten-phases/`, `test/ten-phases.test.js` |
+| Lineup | `lineup` | Play a card, claim its space on the board. Two lines of five win; Jacks are wild, or wipe a chip away. | `server/games/lineup-bot.js`, `server/games/lineup.js`, `public/games/lineup/`, `test/lineup.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
 ### 🤝 Co-op & casual (8)

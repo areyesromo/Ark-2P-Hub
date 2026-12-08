@@ -62,7 +62,7 @@ test('random picks a playable game that is not the one just played', () => {
 
 test('a phone-only game will not start while a controller holds a seat', () => {
   const phoneOnly = listGames().filter((g) => g.phoneOnly).map((g) => g.id).sort();
-  assert.deepEqual(phoneOnly, ['anagram-duel', 'bluff-court', 'bomb-cards', 'bomb-squad', 'build-piles', 'card-golf', 'cheat', 'code-breaker', 'colour-clash', 'crazy-eights', 'cribbage', 'dominoes', 'draw-duel', 'expeditions', 'fake-out', 'five-letters', 'gin-rummy', 'go-fish', 'hangman', 'hearts', 'hidden-ranks', 'holdem', 'liars-dice', 'make-24', 'market-trade', 'number-tiles', 'palace-letters', 'picnic-draft', 'property-deal', 'road-race', 'sketch-guess', 'spades', 'speed', 'ten-phases', 'video-poker', 'who-is-it', 'word-race', 'word-tiles']);
+  assert.deepEqual(phoneOnly, ['anagram-duel', 'bluff-court', 'bomb-cards', 'bomb-squad', 'build-piles', 'card-golf', 'cheat', 'code-breaker', 'colour-clash', 'crazy-eights', 'cribbage', 'dominoes', 'draw-duel', 'expeditions', 'fake-out', 'five-letters', 'gin-rummy', 'go-fish', 'hangman', 'hearts', 'hidden-ranks', 'holdem', 'liars-dice', 'lineup', 'make-24', 'market-trade', 'number-tiles', 'palace-letters', 'picnic-draft', 'property-deal', 'road-race', 'sketch-guess', 'spades', 'speed', 'ten-phases', 'video-poker', 'who-is-it', 'word-race', 'word-tiles']);
   const r = room({ phones: [true, false] });
   assert.match(r.startGame('word-race').error, /two phones/);
   assert.equal(r.game, null);

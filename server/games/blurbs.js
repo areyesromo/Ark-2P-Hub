@@ -81,6 +81,7 @@ export const BLURBS = {
   'bluff-court': 'Two secret roles: claim, block, bluff.',
   'road-race': 'Drive 1000 km; flat tyres for them.',
   'ten-phases': 'Sets, runs, a colour: ten phases to go.',
+  lineup: 'Play a card, take its space: five in a row.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

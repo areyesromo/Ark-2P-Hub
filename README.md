@@ -37,7 +37,7 @@ run is scored (the best to beat shows on the lobby card, in the game and on the 
 
 No one to play with? Games labelled **🤖 Vs computer** can be played against the computer:
 Battleship (Classic and Ultimate), Connect Four, Chess, Checkers, Reversi, Backgammon, Ludo, Dominoes, Five in a Row, Hex, Ultimate Tic-tac-toe, Nine Men's Morris, Heads-up Hold'em, Cribbage, Speed, Lucky Seven, Video Poker, Go Fish, Spades, Hearts, Red Dog, Baccarat, Mine Duel, Blackjack, Gin Rummy, Colour Clash, Dots and Boxes, Mancala, Rock Paper
-Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Pong, Air Hockey, Snake Battle,
+Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Pong, Air Hockey, Snake Battle,
 Light Cycles, Tank Duel, Word Hunt, Volley Blobs, Brick Breaker Duel, Rally Tennis, Sumo, Asteroid
 Duel, Mini Golf, Falling Blocks Battle, Bomb Duel, Kart Race (and 3D, races and balloon battles),
 Tower Defence Duel, Crazy Eights, Liar's Dice, Anagram Duel, Word Race, Five Letters, Code Breaker, Hangman Duel, Make 24, Party Board, Party
@@ -156,6 +156,7 @@ scans in from the lobby takes its seat.
 | **Bluff Court** | Two secret role cards each and a few coins; lose both cards and you're out. On your turn take Income (1 coin) or Aid (2), Overthrow for 7 coins (it can't be stopped), or claim a role: the **Banker** takes 3, the **Rogue** pays 3 to make them lose a card, the **Pirate** steals 2, the **Envoy** swaps cards with the court. You can claim any role, whatever you hold. The other can let it go, block (the Banker blocks Aid, the **Lady** blocks the Rogue, a Pirate or Envoy blocks stealing) or call your bluff: whoever was wrong loses a card. Win two hands (or one, or three). 🤖 Against the computer: Normal bluffs now and then and calls unlikely claims; Hard believes the roles you keep claiming and calls harder when more is at stake. |
 | **Road Race** | Race to drive exactly 1000 km first. Hold six cards; on your turn draw one, then play or throw away one. You need a **Green Light** to roll, then lay distance cards (25 to 200 km, no more than two 200s, not past 1000). Hit them with a **Red Light**, **Speed Limit** (only 25s and 50s), **Empty Tank**, **Flat Tyre** or **Crash**, and fix your own with Green Light, End of Limit, Fuel, Spare Tyre or Repair. Four safeties guard you for good and give an extra turn; hold one when they play its hazard and it counters at once (+300). Score the km, safeties and bonuses (finishing, no 200s, a shutout); first to 5000 points wins. 🤖 Against the computer: Normal drives first and hits you when it can't; Hard hits you first, keeps the fixes for hazards still to come and plays its safeties before the deck runs out. |
 | **Ten Phases** | Ten cards each from a deck of numbers 1 to 12 in four colours, wilds and skips. On your turn draw (the deck or the discard), lay down this hand's **phase** if you can (two sets of 3, a set and a run, a run of 7, seven of one colour…), add cards to any group on the table once yours is down, and throw one away. A skip thrown away makes them miss a turn. When one of you runs out of cards the hand ends: lay your phase and you move on to the next, and the cards left in hand cost points. Finish all ten first to win (both at once: fewer points). 🤖 Against the computer: Normal takes the discard when it helps and throws away what it needs least; Hard also never feeds your groups and keeps a skip for when you're close. |
+| **Lineup** | A 10 by 10 board of playing cards, two of every card but the Jacks, with a free ★ in each corner. Seven cards each: on your turn play one and put a chip on one of its two spaces, then draw. Five chips in a row make a line (a corner counts for both of you); two lines win (two may share one chip). A two-eyed Jack (♦ ♣) is wild, a one-eyed Jack (♥ ♠) takes one of their chips off (not from a finished line), and a card whose spaces are both taken can be swapped. 🤖 Against the computer: Normal blocks your runs and keeps its Jacks for a good use; Hard always stops a four, builds where its other cards can follow and takes your chip off the run closest to five. |
 
 ### 🎨 Casual
 
@@ -324,6 +325,7 @@ starts). The numbers above are the defaults; you can change, for example:
 | Bluff Court | First to 2 hands, 1 or 3; timed (30 s a move) or no timer |
 | Road Race | First to 5000 points or 2500 (quick); timed (30 s a turn) or no timer |
 | Ten Phases | All ten phases or quick (five); timed (45 s a turn) or no timer |
+| Lineup | Two lines to win or one (quick); timed (30 s a turn) or no timer |
 | Chess | 10, 5 or 15 minutes each, or no clock; one game, or first to 2 or 3 |
 | Ludo | One game, or first to 2 or 3; timed (12 s to roll, 15 s to move) or no timer |
 | Dominoes | First to 100, 50 or 150 points; timed (30 s a turn) or no timer |
@@ -409,7 +411,7 @@ PC on HDMI, the Raspberry Pi, or the Google TV box. Then:
 | Farkle | **B** rolls · **◀ ▶** picks a die, **A** marks it · **X** keeps them and rolls on · **Y** keeps them and banks | |
 | Nine Men's Morris | **◀ ▶** (or **▲ ▼**) steps through what you can pick · **A** picks it · **B** puts a piece back | Code Breaker and Hangman Duel need phones (the code and the word are secret) |
 | Blackjack | Bet: **← →** picks a chip, **A** bets it · Play: **A** hit, **B** stand, **X** double, **Y** split | |
-| Lucky Seven | **A** flip a card · **B** stop and bank | Heads-up Hold'em, Speed, Cribbage, Video Poker, Go Fish, Spades, Hearts, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race and Ten Phases need phones (the cards are secret) |
+| Lucky Seven | **A** flip a card · **B** stop and bank | Heads-up Hold'em, Speed, Cribbage, Video Poker, Go Fish, Spades, Hearts, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases and Lineup need phones (the cards are secret) |
 | Red Dog | **B** stay · **A** raise one ante · **Y** raise two | |
 | Baccarat | **X** Player · **B** Banker · **Y** Tie · **◀ ▶** the amount · **A** places the bet | |
 | Lobby | **B** | Leave your seat |
