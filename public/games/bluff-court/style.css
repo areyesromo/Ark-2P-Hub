@@ -1,0 +1,51 @@
+/* Bluff Court: each role has its own colour (the colours are the cards' own), in a candle-lit hall.
+   Text and panels follow the theme. */
+.bc-card { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3%; width: var(--card-w, 5rem); aspect-ratio: 5 / 7; padding: 6%; box-sizing: border-box; border-radius: 9%; color: #fff; border: 2px solid rgba(255, 230, 170, 0.9); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5); background: linear-gradient(165deg, color-mix(in srgb, var(--k, #555) 65%, #fff), var(--k, #555)); vertical-align: top; flex-shrink: 0; }
+.bc-card i { font-style: normal; font-size: calc(var(--card-w, 5rem) * 0.36); line-height: 1.1; }
+.bc-card b { font-size: calc(var(--card-w, 5rem) * 0.17); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.bc-card small { font-size: calc(var(--card-w, 5rem) * 0.1); text-align: center; line-height: 1.15; }
+.bc-card.back { background: repeating-linear-gradient(45deg, #3a2a14 0 8px, #4a361a 8px 16px); }
+.bc-card.back i { opacity: 0.7; }
+.bc-card.up { filter: grayscale(0.85) brightness(0.6); }
+.bc-card.up::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--card-w, 5rem) * 0.8); color: rgba(230, 60, 60, 0.75); }
+.bc-card.on { outline: 4px solid var(--me, var(--warn)); transform: translateY(-5px); }
+.bc-card.new { animation: bc-in 0.45s ease-out; }
+@keyframes bc-in { from { transform: rotateY(90deg); } }
+
+/* ---- TV ---- */
+.bc-host { flex: 1; display: flex; min-height: 0; }
+.bc-table { flex: 1; display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 1.2rem; padding: 1.2rem; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 35%, #5a3a1c, #1e130a 80%); box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6); color: #fff; }
+.bc-side { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.3); }
+.bc-side.p1.turn { box-shadow: 0 0 0 3px var(--p1), 0 0 24px -6px var(--p1); }
+.bc-side.p2.turn { box-shadow: 0 0 0 3px var(--p2), 0 0 24px -6px var(--p2); }
+.bc-side header { width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.35rem; font-weight: 900; }
+.bc-cards { display: flex; gap: 0.6rem; --card-w: 6.6rem; }
+.bc-coins { font-size: 1.8rem; font-weight: 900; }
+.bc-claims { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; min-height: 1.6em; font-size: 0.95rem; }
+.bc-claims span { padding: 0.1rem 0.55rem; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.12); }
+.bc-wait { min-height: 1.5em; font-weight: 800; color: #ffd98a; }
+.bc-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; }
+.bc-act { --card-w: 7rem; min-height: 10rem; display: flex; align-items: center; gap: 1rem; }
+.bc-say { font-size: 1.35rem; font-weight: 800; min-height: 1.6em; }
+.bc-say .ark-result { font-size: 1.8rem; }
+
+/* ---- phone ---- */
+.bc-phone { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 6px 14px; }
+.bc-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.bc-ptop b { color: var(--text); }
+.bc-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 1.4em; }
+.bc-msg .won { color: var(--good); font-weight: 900; }
+.bc-msg .lost { color: var(--bad); font-weight: 900; }
+.bc-msg .big { font-size: 1.5rem; }
+.bc-event { margin: 0; text-align: center; color: var(--muted); font-size: 0.9rem; min-height: 1.3em; }
+.bc-mine { display: flex; justify-content: center; gap: 10px; --card-w: 7.4rem; }
+.bc-mine button { padding: 0; border: 0; background: none; border-radius: var(--r-md); }
+.bc-them { display: flex; justify-content: center; align-items: center; gap: 6px; --card-w: 2.6rem; color: var(--muted); font-size: 0.9rem; }
+.bc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bc-acts button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; text-align: left; font-weight: 800; }
+.bc-acts button small { font-weight: 600; opacity: 0.8; font-size: 0.78rem; }
+.bc-acts button.mine { box-shadow: inset 0 0 0 2px var(--good); }
+.bc-acts .wide { grid-column: 1 / -1; align-items: center; text-align: center; }
+.bc-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; --card-w: 5.2rem; }
+.bc-pick button { padding: 0; border: 0; background: none; border-radius: var(--r-md); }
+.bc-mine button:disabled { opacity: 1; }

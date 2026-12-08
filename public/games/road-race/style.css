@@ -1,0 +1,50 @@
+/* Road Race: distance cards blue, hazards red, fixes green, safeties gold (the colours say what a card
+   does), on a road. Text and panels follow the theme. */
+.rr-card { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; width: var(--card-w, 4.6rem); aspect-ratio: 5 / 7; padding: 5%; box-sizing: border-box; border-radius: 10%; background: #fdfaf2; border: 3px solid var(--k); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); color: #222; vertical-align: top; flex-shrink: 0; }
+.rr-card i { font-style: normal; font-size: calc(var(--card-w, 4.6rem) * 0.38); line-height: 1.1; }
+.rr-card b { font-size: calc(var(--card-w, 4.6rem) * 0.14); text-align: center; line-height: 1.1; color: var(--k); filter: brightness(0.75); }
+.rr-card.distance { --k: #2f6fc2; } .rr-card.hazard { --k: #cf3434; } .rr-card.remedy { --k: #2a9a52; } .rr-card.safety { --k: #c99a12; background: #fff3c4; }
+.rr-card.new { animation: rr-in 0.4s ease-out; }
+@keyframes rr-in { from { transform: translateY(-16px) scale(1.2); } }
+
+/* ---- TV ---- */
+.rr-host { flex: 1; display: flex; min-height: 0; }
+.rr-table { flex: 1; display: grid; grid-template-rows: 1fr auto 1fr; gap: 0.8rem; padding: 1rem; border-radius: var(--radius); background: linear-gradient(#3d6b34, #2f5528); color: #fff; }
+.rr-lane { display: grid; grid-template-columns: 15rem 1fr; gap: 1rem; align-items: center; padding: 0.8rem 1rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.28); }
+.rr-lane.p1.turn { box-shadow: 0 0 0 3px var(--p1); }
+.rr-lane.p2.turn { box-shadow: 0 0 0 3px var(--p2); }
+.rr-who { display: flex; flex-direction: column; gap: 0.3rem; }
+.rr-who header { font-size: 1.35rem; font-weight: 900; }
+.rr-who .state { font-weight: 800; }
+.rr-who .safes { display: flex; gap: 0.3rem; --card-w: 2.6rem; min-height: 1.5rem; }
+.rr-road { position: relative; height: 5.5rem; border-radius: var(--r-md); background: repeating-linear-gradient(90deg, #555 0 9.8%, #777 9.8% 10%), #555; box-shadow: inset 0 0 0 4px #333; }
+.rr-road::after { content: '🏁'; position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%); font-size: 2.2rem; }
+.rr-road .dash { position: absolute; left: 0; right: 0; top: 50%; border-top: 4px dashed rgba(255, 255, 255, 0.6); }
+.rr-road .car { position: absolute; top: 50%; transform: translate(-50%, -50%) scaleX(-1); font-size: 3rem; transition: left 0.8s ease-out; }
+.rr-road .kmtag { position: absolute; bottom: -1.6rem; transform: translateX(-50%); font-weight: 900; font-size: 1.1rem; }
+.rr-mid { display: flex; align-items: center; justify-content: center; gap: 1.6rem; --card-w: 5.6rem; text-align: center; }
+.rr-mid .deck { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.rr-say { font-size: 1.3rem; font-weight: 800; max-width: 34rem; }
+.rr-say .ark-result { font-size: 1.8rem; }
+.rr-scores { border-collapse: collapse; font-size: 0.95rem; background: rgba(0, 0, 0, 0.35); border-radius: var(--r-md); }
+.rr-scores td, .rr-scores th { padding: 0.15rem 0.6rem; }
+.rr-scores tr.total { font-weight: 900; }
+
+/* ---- phone ---- */
+.rr-phone { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 6px 14px; }
+.rr-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.rr-ptop b { color: var(--text); }
+.rr-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 1.4em; }
+.rr-msg .won { color: var(--good); font-weight: 900; }
+.rr-msg .lost { color: var(--bad); font-weight: 900; }
+.rr-msg .big { font-size: 1.5rem; }
+.rr-cars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rr-cars > div { padding: 6px 8px; border-radius: var(--r-md); background: var(--panel); font-size: 0.85rem; }
+.rr-cars b { font-size: 1.1rem; }
+.rr-hand { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; justify-items: center; --card-w: 4.9rem; }
+.rr-hand button { padding: 0; border: 0; background: none; border-radius: var(--r-sm); }
+.rr-hand button.ok .rr-card { box-shadow: 0 0 0 3px var(--good), 0 3px 6px rgba(0, 0, 0, 0.4); }
+.rr-hand button.on .rr-card { outline: 4px solid var(--me, var(--warn)); transform: translateY(-4px); }
+.rr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rr-actions button { padding: 14px 4px; font-weight: 800; }
+.rr-help { margin: 0; text-align: center; color: var(--muted); font-size: 0.82rem; }

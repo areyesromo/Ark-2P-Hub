@@ -1,0 +1,38 @@
+/* Slap Stack: a pile of playing cards on a red table; red suits stay red (that's the card). */
+.ss-card { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; width: var(--card-w, 9rem); aspect-ratio: 5 / 7; border-radius: 9%; background: #fbf8ef; color: #1b1b1b; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); line-height: 1; }
+.ss-card.red { color: #c62828; }
+.ss-card b { font-size: calc(var(--card-w, 9rem) * 0.4); font-weight: 900; }
+.ss-card i { font-style: normal; font-size: calc(var(--card-w, 9rem) * 0.36); }
+.ss-card.new { animation: ss-in 0.25s ease-out; }
+@keyframes ss-in { from { margin-top: -30%; opacity: 0.4; } }
+.ss-pile { position: relative; width: var(--card-w, 9rem); aspect-ratio: 5 / 7; }
+.ss-pile.empty { display: flex; align-items: center; justify-content: center; border: 3px dashed rgba(255, 255, 255, 0.35); border-radius: 9%; color: rgba(255, 255, 255, 0.6); }
+.ss-stack { width: 4.5rem; aspect-ratio: 5 / 7; border-radius: 9%; background: repeating-linear-gradient(45deg, #2a3f8f 0 6px, #34509f 6px 12px); box-shadow: 0 2px 0 #1c2a60, 0 4px 0 #1c2a60, 0 6px 0 #1c2a60, 0 8px 12px rgba(0, 0, 0, 0.5); }
+.ss-stack.none { visibility: hidden; }
+
+/* ---- TV ---- */
+.ss-host { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 26rem minmax(0, 1fr); gap: 1.5rem; align-items: center; padding: 1rem; border-radius: var(--radius); background: radial-gradient(#8a2a2a, #521515); color: #fff; --card-w: 11rem; }
+.ss-side { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; padding: 1rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.28); text-align: center; }
+.ss-side.p1.turn { box-shadow: 0 0 0 3px var(--p1); }
+.ss-side.p2.turn { box-shadow: 0 0 0 3px var(--p2); }
+.ss-side header { font-size: 1.5rem; font-weight: 900; }
+.ss-side .count { font-size: 2.2rem; font-weight: 900; }
+.ss-mid { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+.ss-say { min-height: 4.4rem; text-align: center; font-size: 1.45rem; font-weight: 900; }
+.ss-say .big { display: block; font-size: 2.4rem; letter-spacing: 0.04em; }
+.ss-say .ark-result { font-size: 2rem; }
+.ss-info { opacity: 0.85; font-weight: 700; }
+
+/* ---- phone ---- */
+.ss-phone { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px 8px 14px; --card-w: 5.2rem; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.ss-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.ss-ptop b { color: var(--text); }
+.ss-table { display: flex; align-items: center; justify-content: center; padding: 12px 0 8px; border-radius: var(--radius); background: radial-gradient(#8a2a2a, #521515); color: #fff; }
+.ss-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 2.6em; }
+.ss-msg .won { color: var(--good); font-weight: 900; }
+.ss-msg .lost { color: var(--bad); font-weight: 900; }
+.ss-msg .big { font-size: 1.5rem; }
+.ss-slap { flex: 1; min-height: 9rem; font-size: 2.6rem; font-weight: 900; letter-spacing: 0.06em; border-radius: var(--radius); background: var(--me, var(--p1)); color: var(--on-bright); border: 0; }
+.ss-slap:active { transform: scale(0.97); }
+.ss-slap[disabled] { opacity: 0.45; }
+.ss-flip { padding: 18px 4px; font-size: 1.3rem; font-weight: 900; }

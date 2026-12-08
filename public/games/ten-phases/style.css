@@ -1,0 +1,67 @@
+/* Ten Phases: number cards in four colours (red, blue, green, yellow: the colour is the card),
+   wilds in a rainbow, skips in black. Text and panels follow the theme. */
+.tp-card { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: var(--card-w, 3.6rem); aspect-ratio: 5 / 7; box-sizing: border-box; border-radius: 12%; border: 3px solid #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45); color: #fff; vertical-align: top; flex-shrink: 0; font-size: calc(var(--card-w, 3.6rem) * 0.5); font-weight: 900; line-height: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.tp-card small { font-size: calc(var(--card-w, 3.6rem) * 0.17); font-weight: 800; margin-top: 6%; }
+.tp-card.c-r { background: #d93030; } .tp-card.c-b { background: #2766c9; } .tp-card.c-g { background: #2c9a48; }
+.tp-card.c-y { background: #f2c21b; color: #3a2a00; text-shadow: none; }
+.tp-card.wild { background: conic-gradient(#d93030, #f2c21b, #2c9a48, #2766c9, #d93030); }
+.tp-card.skip { background: #1d1d24; }
+.tp-card.back { background: repeating-linear-gradient(45deg, #3b2a6b 0 6px, #4d3889 6px 12px); }
+.tp-card.new { animation: tp-in 0.4s ease-out; }
+@keyframes tp-in { from { transform: translateY(-14px) scale(1.15); } }
+.tp-group { display: inline-flex; flex-direction: column; gap: 3px; padding: 5px 6px; border-radius: var(--r-sm); background: rgba(0, 0, 0, 0.25); }
+.tp-group .cards { display: flex; }
+.tp-group .cards .tp-card + .tp-card { margin-left: calc(var(--card-w, 3.6rem) * -0.25); }
+.tp-group header { font-size: 0.8rem; font-weight: 800; opacity: 0.85; }
+
+/* ---- TV ---- */
+.tp-host { flex: 1; display: flex; min-height: 0; }
+.tp-table { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 0.8rem; padding: 1rem; border-radius: var(--radius); background: radial-gradient(#3b3570, #241f4a); color: #fff; }
+.tp-seats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tp-seat { padding: 0.7rem 1rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; gap: 0.35rem; }
+.tp-seat.p1.turn { box-shadow: 0 0 0 3px var(--p1); }
+.tp-seat.p2.turn { box-shadow: 0 0 0 3px var(--p2); }
+.tp-seat header { display: flex; justify-content: space-between; font-size: 1.35rem; font-weight: 900; }
+.tp-seat .ph { font-size: 1.1rem; font-weight: 800; }
+.tp-seat .ph em { font-style: normal; opacity: 0.8; font-weight: 600; }
+.tp-seat .back-row { display: flex; --card-w: 1.8rem; }
+.tp-seat .back-row .tp-card + .tp-card { margin-left: -1.1rem; }
+.tp-ladder { display: flex; gap: 3px; }
+.tp-ladder i { flex: 1; height: 0.45rem; border-radius: 3px; background: rgba(255, 255, 255, 0.18); }
+.tp-ladder i.done { background: var(--good); }
+.tp-ladder i.now { background: var(--warn); }
+.tp-board { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; min-height: 0; }
+.tp-laid { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; align-content: center; --card-w: 3.3rem; }
+.tp-laid .none { opacity: 0.55; }
+.tp-mid { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; --card-w: 5.2rem; }
+.tp-mid .piles { display: flex; gap: 1rem; align-items: flex-end; }
+.tp-mid .piles > div { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.tp-say { text-align: center; font-size: 1.3rem; font-weight: 800; min-height: 1.6em; }
+.tp-say .ark-result { font-size: 1.8rem; }
+.tp-scores { border-collapse: collapse; background: rgba(0, 0, 0, 0.35); border-radius: var(--r-md); font-size: 1rem; }
+.tp-scores td, .tp-scores th { padding: 0.2rem 0.7rem; }
+
+/* ---- phone ---- */
+.tp-phone { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 6px 14px; }
+.tp-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.tp-ptop b { color: var(--text); }
+.tp-goal { padding: 6px 10px; border-radius: var(--r-md); background: var(--panel); text-align: center; font-weight: 800; }
+.tp-goal small { display: block; font-weight: 600; color: var(--muted); }
+.tp-msg { margin: 0; text-align: center; font-size: 1.05rem; min-height: 1.4em; }
+.tp-msg .won { color: var(--good); font-weight: 900; }
+.tp-msg .lost { color: var(--bad); font-weight: 900; }
+.tp-msg .big { font-size: 1.5rem; }
+.tp-pgroups { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; --card-w: 2.3rem; }
+.tp-pgroups button { padding: 0; border: 0; background: none; color: inherit; text-align: left; border-radius: var(--r-sm); }
+.tp-pgroups button.ok .tp-group { box-shadow: 0 0 0 3px var(--good); }
+.tp-pgroups .tp-group { background: var(--panel); }
+.tp-draw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tp-draw button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 4px; font-weight: 800; --card-w: 2.2rem; }
+.tp-draw button[disabled] { opacity: 0.55; }
+.tp-hand { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; justify-items: center; --card-w: 3.4rem; }
+.tp-hand button { padding: 0; border: 0; background: none; border-radius: var(--r-sm); opacity: 1; }
+.tp-hand button.on .tp-card { outline: 4px solid var(--me, var(--warn)); transform: translateY(-5px); }
+.tp-hand button.drew .tp-card { box-shadow: 0 0 0 3px var(--text), 0 2px 5px rgba(0, 0, 0, 0.45); }
+.tp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tp-actions button { padding: 14px 4px; font-weight: 800; }
+.tp-help { margin: 0; text-align: center; color: var(--muted); font-size: 0.82rem; }

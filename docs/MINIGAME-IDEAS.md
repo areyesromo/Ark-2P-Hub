@@ -66,13 +66,8 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Idea | Based on | How it plays | Look |
 |---|---|---|---|
 | Double Match | Dos | Match by number onto two centre rows; a double match makes the other draw and adds a row. | 2D |
-| Ten Phases | Phase 10 | Ten phases in order (two sets of 3, a run of 7, seven of one colour...); first through phase 10 wins. Skips and wilds. | 2D |
-| Road Race | Mille Bornes | Play distance cards to reach 1000 km; hit the other with flat tyres, stop lights, speed limits; play the fix or a safety. | 2D, 3D art cars |
 | Five Crowns style | Five Crowns | Rummy over eleven hands, the wild rank changes each hand. | 2D |
 | Old Maid | Old Maid | Pair off and pass; don't get stuck with the odd card. For kids. | 2D |
-| Slap Stack | Egyptian Ratscrew / Slapjack | Flip in turn, slap a Jack, a double or a sandwich first to take the pile. Reaction game. | 2D |
-| Bluff Court | Coup | Two hidden roles each; claim any role's power, the other can call your bluff. | 2D |
-| Sequence style | Sequence | Play a card to take its space on a card-grid board; five in a row. | 2D |
 | Canasta / Pinochle | Classics | The 2-player versions of the traditional melding games. | 2D |
 
 ## Board games
@@ -88,7 +83,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack.
 
 # More full games
 
