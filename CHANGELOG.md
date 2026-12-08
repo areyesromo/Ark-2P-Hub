@@ -15,6 +15,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 💌 Palace Letters: one secret card each and a deck of sixteen. Guess, peek, duel and swap to reach the Princess.
 - ⭐ Build Piles: count up from 1 to 12 on four shared piles, with wilds, and be the first to empty your stock.
 - 🧺 Picnic Draft: keep one card, pass the rest. Pair the fries, stack the dumplings and save some cake for the end.
+- 🚗 Road Race: drive exactly 1000 km first. Red lights, flat tyres and empty tanks for them, and a safety up your sleeve for a 300-point counter.
 
 ## 0.1.79
 

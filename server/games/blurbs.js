@@ -79,6 +79,7 @@ export const BLURBS = {
   'build-piles': 'Count to 12 and empty your stock.',
   'picnic-draft': 'Keep one, pass the rest: a picnic draft.',
   'bluff-court': 'Two secret roles: claim, block, bluff.',
+  'road-race': 'Drive 1000 km; flat tyres for them.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
