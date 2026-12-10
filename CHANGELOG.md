@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.82
 
 - 💎 Gem Market: take gem chips, buy cards that make every later one cheaper, and win the patrons over. First to 15.
+- 👑 Wild Crowns: rummy over eleven hands, one card more each time, and the wild rank moves up with them. Lowest total wins.
 
 ## 0.1.81
 

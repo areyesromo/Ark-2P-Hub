@@ -61,6 +61,7 @@ const NUDGE = {
   'lineup': botMoves(24, 1000),
   'slap-stack': botMoves(12, 700),
   'gem-market': botMoves(22, 1000),
+  'wild-crowns': botMoves(14, 1000),
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
