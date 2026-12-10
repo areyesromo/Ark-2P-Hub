@@ -86,6 +86,7 @@ export const BLURBS = {
   'gem-market': 'Gem chips buy cards; cards make gems.',
   'wild-crowns': 'Rummy where the wild card moves up.',
   'double-match': 'Match by number, or two that add up.',
+  'old-maid': 'Pull cards, make pairs, dodge the Old Maid.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

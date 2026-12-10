@@ -65,7 +65,6 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 
 | Idea | Based on | How it plays | Look |
 |---|---|---|---|
-| Old Maid | Old Maid | Pair off and pass; don't get stuck with the odd card. For kids. | 2D |
 | Canasta / Pinochle | Classics | The 2-player versions of the traditional melding games. | 2D |
 
 ## Board games
@@ -80,7 +79,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid.
 
 # More full games
 

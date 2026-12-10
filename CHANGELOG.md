@@ -9,6 +9,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 💎 Gem Market: take gem chips, buy cards that make every later one cheaper, and win the patrons over. First to 15.
 - 👑 Wild Crowns: rummy over eleven hands, one card more each time, and the wild rank moves up with them. Lowest total wins.
 - 🌈 Double Match: shed your hand onto the row by matching numbers, or two cards that add up. Match the colour for a bonus.
+- 👵 Old Maid: pull cards from each other's hand and pair them off. Don't get stuck with the Old Maid (shuffle when they know where she is).
 
 ## 0.1.81
 
