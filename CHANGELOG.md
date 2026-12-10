@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.82
+
+- 💎 Gem Market: take gem chips, buy cards that make every later one cheaper, and win the patrons over. First to 15.
+
 ## 0.1.81
 
 - ⚜️ Bluff Court: two secret roles each. Claim any power you like, block, and call their bluff before they call yours.

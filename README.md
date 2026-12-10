@@ -37,7 +37,7 @@ run is scored (the best to beat shows on the lobby card, in the game and on the 
 
 No one to play with? Games labelled **🤖 Vs computer** can be played against the computer:
 Battleship (Classic and Ultimate), Connect Four, Chess, Checkers, Reversi, Backgammon, Ludo, Dominoes, Five in a Row, Hex, Ultimate Tic-tac-toe, Nine Men's Morris, Heads-up Hold'em, Cribbage, Speed, Lucky Seven, Video Poker, Go Fish, Spades, Hearts, Red Dog, Baccarat, Mine Duel, Blackjack, Gin Rummy, Colour Clash, Dots and Boxes, Mancala, Rock Paper
-Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Pong, Air Hockey, Snake Battle,
+Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Pong, Air Hockey, Snake Battle,
 Light Cycles, Tank Duel, Word Hunt, Volley Blobs, Brick Breaker Duel, Rally Tennis, Sumo, Asteroid
 Duel, Mini Golf, Falling Blocks Battle, Bomb Duel, Kart Race (and 3D, races and balloon battles),
 Tower Defence Duel, Crazy Eights, Liar's Dice, Anagram Duel, Word Race, Five Letters, Code Breaker, Hangman Duel, Make 24, Party Board, Party
@@ -158,6 +158,7 @@ scans in from the lobby takes its seat.
 | **Ten Phases** | Ten cards each from a deck of numbers 1 to 12 in four colours, wilds and skips. On your turn draw (the deck or the discard), lay down this hand's **phase** if you can (two sets of 3, a set and a run, a run of 7, seven of one colour…), add cards to any group on the table once yours is down, and throw one away. A skip thrown away makes them miss a turn. When one of you runs out of cards the hand ends: lay your phase and you move on to the next, and the cards left in hand cost points. Finish all ten first to win (both at once: fewer points). 🤖 Against the computer: Normal takes the discard when it helps and throws away what it needs least; Hard also never feeds your groups and keeps a skip for when you're close. |
 | **Lineup** | A 10 by 10 board of playing cards, two of every card but the Jacks, with a free ★ in each corner. Seven cards each: on your turn play one and put a chip on one of its two spaces, then draw. Five chips in a row make a line (a corner counts for both of you); two lines win (two may share one chip). A two-eyed Jack (♦ ♣) is wild, a one-eyed Jack (♥ ♠) takes one of their chips off (not from a finished line), and a card whose spaces are both taken can be swapped. 🤖 Against the computer: Normal blocks your runs and keeps its Jacks for a good use; Hard always stops a four, builds where its other cards can follow and takes your chip off the run closest to five. |
 | **Slap Stack** | The deck dealt face down, 26 each. Take turns flipping your top card onto the pile, and hit the big **SLAP** button on your phone the moment the top two cards match (a double) or the top and third do (a sandwich): first slap takes the pile. A wrong slap costs a card. A face card or Ace is a challenge: the other must flip a face card within 1 (Jack), 2 (Queen), 3 (King) or 4 (Ace) cards, or the pile goes to whoever played it. Out of cards? Slap your way back in. Take all 52 to win. 🤖 Against the computer: it's all about quick hands. Easy is slow and gets fooled now and then, Normal slaps about as fast as a person, Hard in under half a second. |
+| **Gem Market** | Collect gem chips and buy cards: every card you own is a gem of its colour for good, so each one makes the next cheaper, and the better ones carry points. On your turn take three chips of different colours (or two of one, if four are left), reserve a card for later and take a gold wild (three at most), or buy a card from the table or your reserved ones. Ten chips at most. A patron visits whoever first owns the cards they ask for (3 points). First to 15 points (or 10) ends it once the round is done. 🤖 Against the computer: Normal aims at the best card for the turns it'd take; Hard weighs points more as its collection grows, and reserves the card you're about to buy. |
 
 ### 🎨 Casual
 
@@ -328,6 +329,7 @@ starts). The numbers above are the defaults; you can change, for example:
 | Ten Phases | All ten phases or quick (five); timed (45 s a turn) or no timer |
 | Lineup | Two lines to win or one (quick); timed (30 s a turn) or no timer |
 | Slap Stack | Slap on doubles and sandwiches, or doubles only; timed (4 s a flip, then it flips itself) or no timer |
+| Gem Market | First to 15 points or 10 (quick); timed (45 s a turn) or no timer |
 | Chess | 10, 5 or 15 minutes each, or no clock; one game, or first to 2 or 3 |
 | Ludo | One game, or first to 2 or 3; timed (12 s to roll, 15 s to move) or no timer |
 | Dominoes | First to 100, 50 or 150 points; timed (30 s a turn) or no timer |
@@ -413,7 +415,7 @@ PC on HDMI, the Raspberry Pi, or the Google TV box. Then:
 | Farkle | **B** rolls · **◀ ▶** picks a die, **A** marks it · **X** keeps them and rolls on · **Y** keeps them and banks | |
 | Nine Men's Morris | **◀ ▶** (or **▲ ▼**) steps through what you can pick · **A** picks it · **B** puts a piece back | Code Breaker and Hangman Duel need phones (the code and the word are secret) |
 | Blackjack | Bet: **← →** picks a chip, **A** bets it · Play: **A** hit, **B** stand, **X** double, **Y** split | |
-| Lucky Seven | **A** flip a card · **B** stop and bank | Heads-up Hold'em, Speed, Cribbage, Video Poker, Go Fish, Spades, Hearts, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup and Slap Stack need phones (the cards are secret) |
+| Lucky Seven | **A** flip a card · **B** stop and bank | Heads-up Hold'em, Speed, Cribbage, Video Poker, Go Fish, Spades, Hearts, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack and Gem Market need phones (the cards are secret) |
 | Red Dog | **B** stay · **A** raise one ante · **Y** raise two | |
 | Baccarat | **X** Player · **B** Banker · **Y** Tie · **◀ ▶** the amount · **A** places the bet | |
 | Lobby | **B** | Leave your seat |

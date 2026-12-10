@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (146)
+## Games (147)
 
 ### ⚔️ Competitive (38)
 
@@ -54,7 +54,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Which Box | `which-box` | Hide the prize in one of three boxes; the other guesses which. Swap and swap again: read them, fool them. | `server/games/which-box.js`, `server/games/guess-bots.js`, `public/games/which-box/`, `test/which-box.test.js` |
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 
-### 🎲 Dice & Board (53)
+### 🎲 Dice & Board (54)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -110,6 +110,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Ten Phases | `ten-phases` | Sets, runs and a colour: lay down each hand's phase and be first through all ten. | `server/games/ten-phases-bot.js`, `server/games/ten-phases.js`, `public/games/ten-phases/`, `test/ten-phases.test.js` |
 | Lineup | `lineup` | Play a card, claim its space on the board. Two lines of five win; Jacks are wild, or wipe a chip away. | `server/games/lineup-bot.js`, `server/games/lineup.js`, `public/games/lineup/`, `test/lineup.test.js` |
 | Slap Stack | `slap-stack` | Flip in turn, slap a double or a sandwich first, and win every card in the deck. | `server/games/slap-stack-bot.js`, `server/games/slap-stack.js`, `public/games/slap-stack/`, `test/slap-stack.test.js` |
+| Gem Market | `gem-market` | Collect gem chips, buy the cards that make every later one cheaper, and win the patrons over. First to 15. | `server/games/gem-market-bot.js`, `server/games/gem-market.js`, `public/games/gem-market/`, `test/gem-market.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
 ### 🤝 Co-op & casual (8)

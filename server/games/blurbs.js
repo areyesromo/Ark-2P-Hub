@@ -83,6 +83,7 @@ export const BLURBS = {
   'ten-phases': 'Sets, runs, a colour: ten phases to go.',
   lineup: 'Play a card, take its space: five in a row.',
   'slap-stack': 'Flip, watch, slap first. Take all 52.',
+  'gem-market': 'Gem chips buy cards; cards make gems.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
