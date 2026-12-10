@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (154)
+## Games (155)
 
-### ⚔️ Competitive (39)
+### ⚔️ Competitive (40)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -54,6 +54,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Which Box | `which-box` | Hide the prize in one of three boxes; the other guesses which. Swap and swap again: read them, fool them. | `server/games/which-box.js`, `server/games/guess-bots.js`, `public/games/which-box/`, `test/which-box.test.js` |
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 | Price Guess | `price-guess` | A made-up shop item and its extras: what does it cost? Nearest without going over takes the round. | `server/games/price-guess-bot.js`, `server/games/price-guess-items.js`, `server/games/price-guess.js`, `public/games/price-guess/`, `test/price-guess.test.js` |
+| Colour Clues | `colour-clues` | One word for a secret colour; the other picks it from 160. A sharp clue and a sharp eye both score. | `server/games/colour-clues-bot.js`, `server/games/colour-clues-words.js`, `server/games/colour-clues.js`, `public/games/colour-clues/`, `test/colour-clues.test.js` |
 
 ### 🎲 Dice & Board (60)
 

@@ -91,6 +91,7 @@ export const BLURBS = {
   war: 'Turn a card, the higher takes both.',
   slots: 'Hold the reels you like, spin the rest.',
   'price-guess': 'Nearest price without going over.',
+  'colour-clues': 'One word for a colour; pick it from 160.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

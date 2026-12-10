@@ -178,6 +178,8 @@ import slots from './slots.js';
 import { slotsBot } from './slots-bot.js';
 import priceGuess from './price-guess.js';
 import { priceGuessBot } from './price-guess-bot.js';
+import colourClues from './colour-clues.js';
+import { colourCluesBot } from './colour-clues-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -531,6 +533,10 @@ const GAMES = [
   withSetup({ ...priceGuess, bot: priceGuessBot }, {
     rounds: { title: 'Match', values: [8, 6, 10], label: (n) => `${n} items` },
     ...timer('timed', '25 s to guess'),
+  }),
+  withSetup({ ...colourClues, bot: colourCluesBot }, {
+    rounds: { title: 'Match', values: [3, 2, 4], label: (n) => `${n} clues each (${n * 2} in all)` },
+    ...timer('timed', '40 s to give a clue, 30 s to pick'),
   }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {
