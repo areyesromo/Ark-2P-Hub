@@ -37,7 +37,7 @@ run is scored (the best to beat shows on the lobby card, in the game and on the 
 
 No one to play with? Games labelled **🤖 Vs computer** can be played against the computer:
 Battleship (Classic and Ultimate), Connect Four, Chess, Checkers, Reversi, Backgammon, Ludo, Dominoes, Five in a Row, Hex, Ultimate Tic-tac-toe, Nine Men's Morris, Heads-up Hold'em, Cribbage, Speed, Lucky Seven, Video Poker, Go Fish, Spades, Hearts, Red Dog, Baccarat, Mine Duel, Blackjack, Gin Rummy, Colour Clash, Dots and Boxes, Mancala, Rock Paper
-Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Pong, Air Hockey, Snake Battle,
+Scissors, Which Box, Odd or Even, Memory Match, Dice Party, Shut the Box, Farkle, Go, Wall Race, Chinese Checkers, Who Is It, Snakes & Ladders, Pawn Race, Hidden Ranks, Word Tiles, Number Tiles, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Pong, Air Hockey, Snake Battle,
 Light Cycles, Tank Duel, Word Hunt, Volley Blobs, Brick Breaker Duel, Rally Tennis, Sumo, Asteroid
 Duel, Mini Golf, Falling Blocks Battle, Bomb Duel, Kart Race (and 3D, races and balloon battles),
 Tower Defence Duel, Crazy Eights, Liar's Dice, Anagram Duel, Word Race, Five Letters, Code Breaker, Hangman Duel, Make 24, Party Board, Party
@@ -164,6 +164,7 @@ scans in from the lobby takes its seat.
 | **Old Maid** | A deck of 52 and one Old Maid card, all dealt out, and every pair goes down at once. Take turns pulling a card face down from the other's hand: tap a card to point at it (everyone sees), tap again to take it. Make a pair and it goes down. The card you take lands at the end of your hand, so if they took your Old Maid your phone shows where it went, until they shuffle their hand. Whoever's left holding the Old Maid loses. One game or best of three. 🤖 Against the computer: Easy sometimes forgets where its Old Maid went; Normal never takes it back; Hard also shuffles when you know where it is. |
 | **Canasta** | The classic for two: two decks and four jokers, fifteen cards each, 2s and jokers wild. On your turn draw two, or take the whole discard pile by using its top card in a meld, then lay down melds (three or more of a rank, at least two natural, three wilds at most) and throw one away. Seven in a meld is a canasta: 500 with no wilds, 300 with. Your first lay-down of a hand must be worth 50 points (more as your score climbs); your phone adds it up for you. Red 3s go down by themselves for 100 each. A wild in the pile freezes it (only a natural pair takes it), and a black 3 on top blocks it. Go out with two canastas. Score your melds, canastas and red 3s, minus what's left in your hand; first to 5000 (or 2500). 🤖 Against the computer: Normal takes the pile whenever it can and finishes canastas with its wilds; Hard waits for a pile worth taking and blocks yours with black 3s. |
 | **War** | The classic for little ones: the deck is split between you, both turn a card over at once, and the higher (Ace high) takes both. The same card is war: three cards down each, then turn again, and the winner takes the lot. Run out of cards and you lose; the quick game stops after 60 turns and most cards wins. Or pick from your top three instead of turning the top card. 🤖 Against the computer: picking from three, Easy plays any card and Normal and Hard play their highest (War is luck at heart). |
+| **Slots Duel** | One slot machine, ten pulls each, taking turns (play chips only). Pull, then collect what's showing, or hold any reels you like and spin the rest once more. Three of a kind pays (💎 200 down to 🍒 15), cherries pay a little on their own, and three 🎁 open the bonus round: pick one of three boxes for 25, 50 or 150. Most chips after the pulls wins. 🤖 Against the computer: Easy collects any win and spins blind otherwise, Normal holds pairs and cherries, and Hard works out the odds of every hold from the reels. |
 
 ### 🎨 Casual
 
@@ -340,6 +341,7 @@ starts). The numbers above are the defaults; you can change, for example:
 | Old Maid | One game or best of three; timed (20 s to take a card) or no timer |
 | Canasta | First to 5000 or 2500 (quick); timed (60 s a turn) or no timer |
 | War | Classic (turn the top card) or pick from your top three; quick (60 turns) or until someone has every card; timed (12 s a turn) or no timer |
+| Slots Duel | Ten pulls each or quick (five); timed (15 s to pull or hold) or no timer |
 | Chess | 10, 5 or 15 minutes each, or no clock; one game, or first to 2 or 3 |
 | Ludo | One game, or first to 2 or 3; timed (12 s to roll, 15 s to move) or no timer |
 | Dominoes | First to 100, 50 or 150 points; timed (30 s a turn) or no timer |
@@ -425,6 +427,7 @@ PC on HDMI, the Raspberry Pi, or the Google TV box. Then:
 | Farkle | **B** rolls · **◀ ▶** picks a die, **A** marks it · **X** keeps them and rolls on · **Y** keeps them and banks | |
 | Nine Men's Morris | **◀ ▶** (or **▲ ▼**) steps through what you can pick · **A** picks it · **B** puts a piece back | Code Breaker and Hangman Duel need phones (the code and the word are secret) |
 | Blackjack | Bet: **← →** picks a chip, **A** bets it · Play: **A** hit, **B** stand, **X** double, **Y** split | |
+| Slots Duel | **A** pull, or collect · **X Y B** (or ◀ ▲ ▶) hold a reel, or pick a bonus box · **▼** spin the rest | |
 | Lucky Seven | **A** flip a card · **B** stop and bank | Heads-up Hold'em, Speed, Cribbage, Video Poker, Go Fish, Spades, Hearts, Expeditions, Market Trade, Bomb Cards, Property Deal, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta and War need phones (the cards are secret) |
 | Red Dog | **B** stay · **A** raise one ante · **Y** raise two | |
 | Baccarat | **X** Player · **B** Banker · **Y** Tie · **◀ ▶** the amount · **A** places the bet | |

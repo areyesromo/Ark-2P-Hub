@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.83
 
 - ⚔️ War: turn a card each, the higher takes both, and a tie is WAR! A classic for little ones (or pick from your top three).
+- 🎰 Slots Duel: one machine, ten pulls each. Hold the reels you like, spin the rest, and hit three 🎁 for the bonus boxes. Play chips only.
 
 ## 0.1.82
 

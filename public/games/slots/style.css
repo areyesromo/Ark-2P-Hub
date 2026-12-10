@@ -1,0 +1,52 @@
+/* Slots Duel: a red and gold cabinet with white reels. Text and panels follow the theme. */
+.sl-reels { display: flex; gap: calc(var(--cell) * 0.18); padding: calc(var(--cell) * 0.2); border-radius: var(--r-md); background: linear-gradient(#7a0f1d, #4a0812); border: 4px solid #e0b43a; position: relative; }
+.sl-reels::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: rgba(224, 180, 58, 0.85); pointer-events: none; }
+.sl-reel { width: calc(var(--cell) * 1.15); height: calc(var(--cell) * 3); overflow: hidden; border-radius: 10px; background: linear-gradient(#cfcfcf, #fff 30%, #fff 70%, #cfcfcf); position: relative; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35); }
+.sl-reel.held { box-shadow: inset 0 0 0 4px #e0b43a, inset 0 0 12px rgba(0, 0, 0, 0.35); }
+.sl-reel.held::before { content: 'HELD'; position: absolute; z-index: 1; left: 0; right: 0; top: 0; background: #e0b43a; text-align: center; font-size: calc(var(--cell) * 0.2); font-weight: 900; color: #4a0812; }
+.sl-col { display: flex; flex-direction: column; }
+.sl-col.spin { transform: translateY(calc(var(--to) * var(--cell))); animation: sl-spin var(--dur) cubic-bezier(0.2, 0.7, 0.3, 1.04); }
+@keyframes sl-spin { from { transform: translateY(calc(var(--from) * var(--cell))); filter: blur(2px); } 70% { filter: blur(1px); } to { transform: translateY(calc(var(--to) * var(--cell))); filter: none; } }
+.sl-sym { height: var(--cell); display: flex; align-items: center; justify-content: center; font-size: calc(var(--cell) * 0.66); line-height: 1; }
+.sl-7 { color: #d3132e; font-weight: 900; font-family: Georgia, serif; font-style: italic; text-shadow: 0 2px 0 #7a0f1d; font-size: calc(var(--cell) * 0.8); }
+.sl-win .sl-reels { animation: sl-glow 0.5s ease-in-out 3 alternate; }
+@keyframes sl-glow { to { box-shadow: 0 0 30px 8px #ffd23f; } }
+.sl-pays { display: grid; grid-template-columns: repeat(3, auto); gap: 0.2em 1.4em; font-weight: 800; }
+.sl-pays span { display: flex; justify-content: space-between; gap: 0.6em; }
+.sl-pays i { font-style: normal; }
+.sl-pays b { color: #ffd23f; }
+.sl-pays .sl-7 { font-size: 1.2em; }
+.sl-boxes { display: flex; gap: 1rem; justify-content: center; }
+.sl-box { font-size: var(--box, 4rem); width: 1.5em; height: 1.5em; display: flex; align-items: center; justify-content: center; border-radius: var(--r-md); background: rgba(255, 255, 255, 0.08); border: 3px solid transparent; }
+.sl-box.open { font-size: calc(var(--box, 4rem) * 0.55); font-weight: 900; color: #ffd23f; }
+.sl-box.mine { border-color: #ffd23f; }
+
+/* ---- TV ---- */
+.sl-host { flex: 1; display: flex; min-height: 0; }
+.sl-table { flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; padding: 1.5rem; border-radius: var(--radius); background: radial-gradient(#3a1830, #160a14); color: #fff; }
+.sl-side { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-weight: 900; font-size: 1.5rem; padding: 1rem; border-radius: var(--radius); border: 3px solid transparent; }
+.sl-side.on { border-color: #ffd23f; background: rgba(255, 210, 63, 0.08); }
+.sl-side .chips { font-size: 3.2rem; color: #ffd23f; }
+.sl-side .left { font-size: 1.1rem; opacity: 0.85; }
+.sl-mid { display: flex; flex-direction: column; align-items: center; gap: 1rem; --cell: 6.5rem; }
+.sl-say { font-size: 1.6rem; font-weight: 800; text-align: center; min-height: 2.2em; }
+.sl-say .ark-result { font-size: 2.2rem; }
+.sl-say .big { color: #ffd23f; font-size: 2.2rem; }
+.sl-paytv { font-size: 1.15rem; }
+
+/* ---- phone ---- */
+.sl-phone { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 8px 16px; --cell: min(17vw, 5rem); }
+.sl-ptop { width: 100%; display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.sl-ptop b { color: var(--text); }
+.sl-msg { margin: 0; text-align: center; font-size: 1.15rem; min-height: 1.4em; }
+.sl-msg .won { color: var(--good); font-weight: 900; }
+.sl-msg .lost { color: var(--bad); font-weight: 900; }
+.sl-msg .big { font-size: 1.6rem; }
+.sl-holds { display: flex; gap: calc(var(--cell) * 0.18); }
+.sl-holds button { width: calc(var(--cell) * 1.15); padding: 10px 0; font-weight: 900; }
+.sl-holds button.on { background: #e0b43a; color: var(--on-bright); }
+.sl-acts { display: flex; gap: 10px; width: 100%; justify-content: center; }
+.sl-acts button { flex: 1; max-width: 11rem; padding: 14px 6px; font-size: 1.1rem; font-weight: 900; }
+.sl-pull { width: min(60vw, 14rem); padding: 22px 0; font-size: 2rem; font-weight: 900; border-radius: var(--r-pill); background: linear-gradient(#e0263f, #8e0f22); color: #fff; border: 4px solid #e0b43a; }
+.sl-phone .sl-boxes { --box: 3.2rem; }
+.sl-phone .sl-box { color: inherit; padding: 0; }

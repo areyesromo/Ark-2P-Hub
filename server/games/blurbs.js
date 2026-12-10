@@ -89,6 +89,7 @@ export const BLURBS = {
   'old-maid': 'Pull cards, make pairs, dodge the Old Maid.',
   canasta: 'Meld by rank, build canastas, take the pile.',
   war: 'Turn a card, the higher takes both.',
+  slots: 'Hold the reels you like, spin the rest.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
