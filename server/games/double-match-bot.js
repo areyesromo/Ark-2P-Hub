@@ -49,12 +49,12 @@ export function doubleMatchBot(view, level, rng = Math.random) {
 
   if (easy) {
     for (const { r, slot } of open) {
-      const opts = optionsFor(r.card);
+      const opts = optionsFor(r.card).filter((idx) => view.step !== 'drawn' || idx.includes(view.drew));
       if (opts.length) return say({ type: 'match', slot, cards: opts[Math.floor(rng() * opts.length)] });
     }
   } else {
     // The best set of matches over the open row cards (each hand card used once).
-    const per = open.map(({ r, slot }) => ({ slot, opts: optionsFor(r.card).map((idx) => ({ idx, v: value(r.card, idx) })).sort((a, b) => b.v - a.v).slice(0, 10) }));
+    const per = open.map(({ r, slot }) => ({ slot, opts: optionsFor(r.card).filter((idx) => view.step !== 'drawn' || idx.includes(view.drew)).map((idx) => ({ idx, v: value(r.card, idx) })).sort((a, b) => b.v - a.v).slice(0, 10) }));
     let best = { v: 0, first: null };
     const search = (k, used, v, first) => {
       if (k === per.length) {

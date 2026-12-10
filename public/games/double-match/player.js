@@ -11,6 +11,8 @@
 
   const myGo = (v) => v.phase === 'play' && v.turn === v.you && v.hand;
   const canMatch = (v) => v.step === 'match' || v.step === 'drawn';
+  // After drawing, a match has to use the drawn card.
+  const withDrawn = (v) => v.step !== 'drawn' || sel.includes(v.drew);
   const picked = (v) => sel.map(function (i) { return v.hand[i]; });
 
   function onClick(e) {
@@ -48,7 +50,7 @@
     if (v.phase === 'handEnd') return v.result.winner === me ? 'Hand won! +' + v.result.gain + ' points' : 'They emptied their hand first';
     if (!myGo(v)) return 'Their turn…';
     if (v.step === 'bonus') return '<strong>Colour bonus:</strong> put ' + (v.bonus === 1 ? 'a card' : v.bonus + ' cards') + ' into the row';
-    if (v.step === 'drawn') return 'Match with what you drew, or put a card into the row';
+    if (v.step === 'drawn') return 'Match with the card you drew (outlined), or put a card into the row';
     if (v.matched) return 'Match more, or tap Done';
     return '<strong>Your turn:</strong> pick a row card and one or two of yours';
   }
@@ -64,7 +66,7 @@
     html += '<p class="dm-msg">' + message(v) + '</p>';
     if (v.phase === 'play' || v.phase === 'played') {
       html += '<div class="dm-prow">' + v.row.map(function (r, k) {
-        const ok = go && canMatch(v) && !r.by && cards.length && D.fits(r.card, cards);
+        const ok = go && canMatch(v) && !r.by && cards.length && D.fits(r.card, cards) && withDrawn(v);
         const inner = '<span class="dm-spot' + (r.by ? ' used' : '') + '">' + D.card(r.card) + (r.by ? '<span class="on-top">' + r.by.map(function (c) { return D.card(c); }).join('') + '</span>' : '') + '</span>';
         return '<button type="button" data-slot="' + k + '" class="' + (spot === k ? 'on' : '') + (ok ? ' ok' : '') + '"' + (go && canMatch(v) && !r.by ? '' : ' disabled') + '>' + inner + '</button>';
       }).join('') + '</div>';
@@ -74,7 +76,7 @@
     }).join('') + '</div>';
     if (go) {
       const target = spot !== null && v.row[spot] && !v.row[spot].by ? v.row[spot].card : null;
-      const can = canMatch(v) && target && cards.length && D.fits(target, cards);
+      const can = canMatch(v) && target && cards.length && D.fits(target, cards) && withDrawn(v);
       const bonus = can ? D.colourBonus(target, cards) : 0;
       let left;
       if (v.step === 'bonus' || v.step === 'drawn') left = '<button type="button" class="do-place"' + (sel.length === 1 ? '' : ' disabled') + '>⬇ Into the row</button>';

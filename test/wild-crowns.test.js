@@ -105,3 +105,11 @@ test('the computer takes a card that helps and goes out; Easy beats a player who
     assert.equal(play('wild-crowns', cpu ? [null, 'easy'] : ['easy', null], { seed, limitMs: 6 * 3600 * 1000 }).view.winner, cpu, 'seed ' + seed);
   }
 });
+
+test('everyone sees the card each took off the discard', () => {
+  const { g } = setup({ timer: 'off' });
+  const s = g.turn;
+  const top = g.discard[g.discard.length - 1];
+  g.onInput(s, { type: 'draw', from: 'discard' });
+  assert.equal(g.hostView().took[s], top);
+});

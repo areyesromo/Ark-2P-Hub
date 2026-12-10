@@ -7,7 +7,8 @@
 //   - Colour bonus: when your card (or both your cards) are the row card's colour, put one more card
 //     from your hand into the row at the end of your turn. Two of the colour (a double colour match)
 //     also makes the other player draw a card.
-//   - No match? Draw a card, and match with it if you can. Still nothing? Put a card into the row.
+//   - No match? Draw a card, and match with it if you can (that ends your turn). Still nothing? Put a
+//     card into the row.
 //   - The matched cards go away and the row fills back up to two.
 //   - Empty your hand to win the hand, and score what's left in the other's (a number its value, a
 //     wild 20). First to 100 points (or 50) wins.
@@ -141,6 +142,7 @@ export class DoubleMatch {
     const cards = idx.map((i) => h[i]);
     if (!fits(spot.card, cards)) return;
     const bonus = colourBonus(spot.card, cards);
+    const afterDraw = this.step === 'drawn';
     spot.by = cards;
     for (const i of [...idx].sort((a, b) => b - a)) h.splice(i, 1);
     this.matched++;
@@ -150,7 +152,7 @@ export class DoubleMatch {
     this.step = 'match';
     this.drew = null;
     this.log({ by: s, kind: 'match', slot, row: spot.card, cards, bonus, made });
-    if (!h.length) return this.endTurn(s);
+    if (!h.length || afterDraw) return this.endTurn(s);
     this.ctx.update();
   }
 
@@ -254,6 +256,7 @@ export class DoubleMatch {
       const idx = input.cards;
       if (!Array.isArray(idx) || idx.length < 1 || idx.length > 2 || !idx.every(okIndex) || new Set(idx).size !== idx.length) return;
       if (!Number.isInteger(input.slot)) return;
+      if (this.step === 'drawn' && !idx.includes(this.drew)) return; // after drawing, only with the drawn card
       return this.match(slot, input.slot, idx);
     }
     if (input.type === 'draw' && this.step === 'match' && !this.matched) return this.drawFor(slot);

@@ -118,3 +118,16 @@ test('the phones and TV draw the same cards and patrons as the server deals', as
   assert.deepEqual(JSON.parse(JSON.stringify(window.ArkGems.CARDS)), CARDS);
   assert.deepEqual(JSON.parse(JSON.stringify(window.ArkGems.PATRONS)), PATRONS);
 });
+
+test('giving chips back: only real colours count (no way round the ten-chip limit)', () => {
+  const { g } = setup();
+  const s = g.turn;
+  g.players[s].chips = chips({ r: 3, b: 3, g: 3 });
+  g.onInput(s, { type: 'take', gems: ['w', 'k', 'r'] });
+  assert.equal(g.phase, 'return');
+  g.onInput(s, { type: 'return', gems: ['__proto__', '__proto__'] });
+  g.onInput(s, { type: 'return', gems: ['constructor', 'toString'] });
+  assert.equal(g.phase, 'return');
+  g.onInput(s, { type: 'return', gems: ['r', 'b'] });
+  assert.equal(g.phase, 'played');
+});

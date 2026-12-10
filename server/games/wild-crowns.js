@@ -154,6 +154,7 @@ export class WildCrowns {
     this.discard = [this.deck.pop()];
     this.turn = this.starter;
     this.out = null; // who went out
+    this.took = [null, null]; // the card each last took off the discard (everyone saw it)
     this.result = null;
     this.lastMove = null;
     this.n = 0;
@@ -199,6 +200,7 @@ export class WildCrowns {
     sortHand(h, this.wild);
     this.drew = h.indexOf(c);
     this.step = 'discard';
+    this.took[s] = from === 'discard' ? c : null;
     this.log({ by: s, kind: 'draw', from, card: from === 'discard' ? c : null });
     this.ctx.update();
   }
@@ -299,6 +301,7 @@ export class WildCrowns {
       turn: this.turn,
       out: this.out,
       lastMove: this.lastMove,
+      took: this.took,
       result: this.result,
       totals: this.totals,
       history: this.history,

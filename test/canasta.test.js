@@ -166,3 +166,12 @@ test('the phones check melds and count cards the same as the server', async () =
     for (const r of [1, 3, 7, 13]) assert.equal(C.meldOk(r, cards), meldOk(r, cards), r + ' ' + cards);
   }
 });
+
+test('one card left, nothing to draw: the hand ends instead of sticking', () => {
+  const { g } = setup();
+  const s = hand(g, ['9c']);
+  g.stock = [];
+  g.onInput(s, { type: 'discard', i: 0 });
+  assert.equal(g.phase === 'handEnd' || g.phase === 'over', true);
+  assert.equal(g.result.out, null);
+});

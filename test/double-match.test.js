@@ -144,3 +144,17 @@ test('the phones match by the same rule as the server', async () => {
     }
   }
 });
+
+test('after drawing, only the drawn card can match, and that ends the turn', () => {
+  const { g } = setup();
+  const s = g.turn;
+  g.row = [{ card: 'r7', by: null }, { card: 'b5', by: null }];
+  g.hands[s] = ['g7'];
+  g.deck.push('y5');
+  g.onInput(s, { type: 'draw' });
+  const drew = g.drew;
+  g.onInput(s, { type: 'match', slot: 0, cards: [1 - drew] }); // the 7 was there before: not now
+  assert.equal(g.matched, 0);
+  g.onInput(s, { type: 'match', slot: 1, cards: [drew] });
+  assert.equal(g.turn, 1 - s);
+});

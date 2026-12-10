@@ -290,9 +290,12 @@ export class GemMarket {
     if (this.phase === 'return') {
       const g = input.gems;
       if (input.type !== 'return' || !Array.isArray(g) || g.length !== count(p.chips) - MAX_CHIPS) return;
-      const need = {};
-      for (const c of g) need[c] = (need[c] || 0) + 1;
-      if (Object.entries(need).some(([c, n]) => !(c in p.chips) || p.chips[c] < n)) return;
+      const need = Object.create(null);
+      for (const c of g) {
+        if (c !== GOLD && !COLOURS.includes(c)) return;
+        need[c] = (need[c] || 0) + 1;
+      }
+      if (Object.entries(need).some(([c, n]) => p.chips[c] < n)) return;
       return this.giveBack(slot, g);
     }
     if (this.phase !== 'play') return;

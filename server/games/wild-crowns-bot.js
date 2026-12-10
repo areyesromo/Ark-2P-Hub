@@ -58,8 +58,7 @@ export function wildCrownsBot(view, level, rng = Math.random) {
       for (const k of kinds) if (bestThrow([...rest, k]).dead < o.dead) outs++;
       o.score = o.dead - outs * 1.2;
       // Not the card next to the one you just took off the discard.
-      const m = view.lastMove;
-      const yours = m && m.by !== view.you && m.kind === 'draw' && m.from === 'discard' && m.card;
+      const yours = view.took && view.took[1 - view.you];
       if (yours && !isWild(yours, wild) && (rankOf(yours) === rankOf(o.c) || (suitOf(yours) === suitOf(o.c) && Math.abs(rankOf(yours) - rankOf(o.c)) <= 2))) o.score += 8;
     }
     pool.sort((a, b) => a.score - b.score);

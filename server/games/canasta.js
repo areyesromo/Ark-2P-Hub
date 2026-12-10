@@ -203,7 +203,8 @@ export class Canasta {
     if (!this.opened[s] && [top, ...cards].reduce((t, c) => t + value(c), 0) < this.need[s]) return;
     // Keep a card to throw away, as when melding.
     const made = mine ? [] : [{ cards: [top, ...cards] }];
-    if (!this.leavesOk(s, h.length - idx.length + this.pile.length - 1, made, mine, 1 + cards.length)) return;
+    const rest = this.pile.length - 1 - this.pile.filter(isRed3).length; // (red 3s in it go straight down)
+    if (!this.leavesOk(s, h.length - idx.length + rest, made, mine, 1 + cards.length)) return;
     // Lay the meld, then the rest of the pile into your hand.
     if (mine) mine.cards.push(top, ...cards);
     else this.melds[s].push({ rank: r, cards: [top, ...cards] });
@@ -270,7 +271,11 @@ export class Canasta {
 
   discard(s, i, late) {
     const h = this.hands[s];
-    if (h.length === 1 && this.canastas(s) < NEED_CANASTAS) return;
+    if (h.length === 1 && this.canastas(s) < NEED_CANASTAS) {
+      // Stuck with one card and nothing left to draw (red 3s took the last of it): the hand ends.
+      if (!this.stock.length) this.endHand(null);
+      return;
+    }
     const c = h.splice(i, 1)[0];
     this.pile.push(c);
     if (isWild(c)) this.frozen = true;
