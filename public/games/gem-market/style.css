@@ -1,0 +1,70 @@
+/* Gem Market: the gems keep their own colours (a ruby is red whatever the theme); cards are
+   cream with the gem's colour as their band. Text and panels follow the theme. */
+.c-r { --gem: #d9304a; } .c-b { --gem: #2f6fd6; } .c-g { --gem: #1f9e55; } .c-w { --gem: #eef2f7; --gem-ink: #333; } .c-k { --gem: #2b2b33; } .c-gold { --gem: #f2c21b; --gem-ink: #3a2a00; }
+.gm-chip { display: inline-flex; align-items: center; justify-content: center; width: var(--chip, 2.2rem); height: var(--chip, 2.2rem); border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.45), transparent 45%), var(--gem); color: var(--gem-ink, #fff); font-weight: 900; font-size: calc(var(--chip, 2.2rem) * 0.48); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0, 0, 0, 0.45); flex-shrink: 0; }
+.gm-card { position: relative; display: inline-flex; flex-direction: column; justify-content: space-between; width: var(--card-w, 5rem); aspect-ratio: 5 / 7; box-sizing: border-box; border-radius: 9%; background: #fbf6e9; color: #222; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); overflow: hidden; flex-shrink: 0; }
+.gm-card header { display: flex; justify-content: space-between; align-items: center; padding: 4% 7%; background: var(--gem); color: var(--gem-ink, #fff); min-height: 26%; }
+.gm-card header b { font-size: calc(var(--card-w, 5rem) * 0.3); font-weight: 900; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.gm-card .gem { width: calc(var(--card-w, 5rem) * 0.24); aspect-ratio: 1; background: var(--gem); border: 2px solid rgba(255, 255, 255, 0.85); transform: rotate(45deg); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3); }
+.gm-card.t1 { border-bottom: 4px solid #6fb36f; } .gm-card.t2 { border-bottom: 4px solid #d8a530; } .gm-card.t3 { border-bottom: 4px solid #4d7fd1; }
+.gm-card.back { background: repeating-linear-gradient(45deg, #3c2e5c 0 7px, #4a3a70 7px 14px); }
+.gm-card .cost, .gm-patron .cost { list-style: none; margin: 0; padding: 4% 6%; display: flex; flex-wrap: wrap; gap: 3px; align-content: flex-end; }
+.gm-card .cost li, .gm-patron .cost li { width: calc(var(--card-w, 5rem) * 0.24); height: calc(var(--card-w, 5rem) * 0.24); border-radius: 50%; background: var(--gem); color: var(--gem-ink, #fff); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: calc(var(--card-w, 5rem) * 0.15); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.gm-patron { display: inline-flex; flex-direction: column; align-items: center; width: calc(var(--card-w, 5rem) * 0.95); aspect-ratio: 1; box-sizing: border-box; padding: 4%; border-radius: 10%; background: linear-gradient(#f6e3b0, #e6c77a); color: #3a2a00; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+.gm-patron b { align-self: flex-start; font-size: calc(var(--card-w, 5rem) * 0.24); font-weight: 900; line-height: 1; }
+.gm-patron .face { font-size: calc(var(--card-w, 5rem) * 0.26); line-height: 1; }
+.gm-patron .cost.need { flex-wrap: nowrap; justify-content: center; gap: 2px; padding: 4% 0 0; }
+.gm-patron .cost.need li { border-radius: 18%; width: calc(var(--card-w, 5rem) * 0.22); height: calc(var(--card-w, 5rem) * 0.22); }
+
+/* ---- TV ---- */
+.gm-host { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: center; padding: 0.6rem; min-height: 0; --card-w: min(6.4rem, 8.4vh); --chip: min(2.8rem, 4.4vh); }
+.gm-market { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.8rem; border-radius: var(--radius); background: radial-gradient(#2f4b3c, #1b2c23); }
+.gm-patrons { display: flex; gap: 0.6rem; justify-content: center; }
+.gm-row { display: flex; gap: 0.5rem; align-items: center; }
+.gm-row .deck { position: relative; }
+.gm-row .deck .n { position: absolute; inset: auto 0 8% 0; text-align: center; color: #fff; font-weight: 900; }
+.gm-supply { display: flex; gap: 0.5rem; justify-content: center; }
+.gm-seat { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem; border-radius: var(--radius); background: var(--panel); }
+.gm-seat.p1.turn { box-shadow: 0 0 0 3px var(--p1); }
+.gm-seat.p2.turn { box-shadow: 0 0 0 3px var(--p2); }
+.gm-seat header { display: flex; justify-content: space-between; font-size: 1.4rem; font-weight: 900; }
+.gm-seat .pts { font-size: 2rem; }
+.gm-wealth { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; justify-items: center; --chip: 2.1rem; }
+.gm-wealth .owned { display: flex; align-items: center; justify-content: center; width: 2rem; height: 2.6rem; border-radius: 6px; background: var(--gem); color: var(--gem-ink, #fff); font-weight: 900; font-size: 1.1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+.gm-wealth .owned.c-gold { visibility: hidden; }
+.gm-wealth .zero { opacity: 0.3; }
+.gm-seat .hand { display: flex; gap: 0.3rem; --card-w: 3.4rem; min-height: 1rem; }
+.gm-seat .won { display: flex; gap: 0.3rem; --card-w: 3rem; }
+.gm-say { font-weight: 800; min-height: 2.6em; }
+.gm-say .ark-result { font-size: 1.5rem; }
+.gm-card.new, .gm-chip.new { animation: gm-in 0.5s ease-out; }
+@keyframes gm-in { from { transform: scale(1.25); filter: brightness(1.6); } }
+
+/* ---- phone ---- */
+.gm-phone { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 6px 14px; --card-w: min(19vw, 5rem); --chip: 2.3rem; }
+.gm-ptop { display: flex; justify-content: space-between; color: var(--muted); padding: 0 4px; }
+.gm-ptop b { color: var(--text); }
+.gm-msg { margin: 0; text-align: center; min-height: 1.4em; }
+.gm-msg .won { color: var(--good); font-weight: 900; }
+.gm-msg .lost { color: var(--bad); font-weight: 900; }
+.gm-msg .big { font-size: 1.5rem; }
+.gm-phone .gm-wealth { padding: 6px; border-radius: var(--r-md); background: var(--panel); }
+.gm-phone .gm-wealth button { padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.gm-phone .gm-wealth button.on .gm-chip { outline: 3px solid var(--bad); }
+.gm-pmarket { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 5px; justify-items: center; align-items: center; }
+.gm-pmarket button, .gm-hand button { padding: 0; border: 0; background: none; border-radius: var(--r-sm); opacity: 1; }
+.gm-pmarket .deck { --card-w: min(11vw, 2.8rem); position: relative; color: #fff; font-weight: 900; }
+.gm-pmarket button.can .gm-card { box-shadow: 0 0 0 3px var(--good); }
+.gm-pmarket button.on .gm-card, .gm-hand button.on .gm-card { outline: 4px solid var(--me, var(--warn)); transform: translateY(-3px); }
+.gm-take { display: flex; justify-content: center; gap: 8px; }
+.gm-take button { padding: 0; border: 0; background: none; position: relative; opacity: 1; }
+.gm-take button[disabled] { opacity: 0.35; }
+.gm-take button.on .gm-chip { outline: 4px solid var(--me, var(--warn)); }
+.gm-take button .twice { position: absolute; top: -6px; right: -6px; background: var(--me, var(--warn)); color: var(--on-bright); border-radius: var(--r-pill); font-size: 0.7rem; font-weight: 900; padding: 1px 5px; }
+.gm-take .left { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; color: var(--muted); }
+.gm-hand { display: flex; gap: 6px; justify-content: center; align-items: center; min-height: 1rem; }
+.gm-hand small { color: var(--muted); }
+.gm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gm-actions button { padding: 13px 4px; font-weight: 800; }
+.gm-help { margin: 0; text-align: center; color: var(--muted); font-size: 0.8rem; }
+.gm-patrons.small { --card-w: min(14vw, 3.6rem); }

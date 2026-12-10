@@ -65,17 +65,13 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 
 | Idea | Based on | How it plays | Look |
 |---|---|---|---|
-| Double Match | Dos | Match by number onto two centre rows; a double match makes the other draw and adds a row. | 2D |
-| Five Crowns style | Five Crowns | Rummy over eleven hands, the wild rank changes each hand. | 2D |
-| Old Maid | Old Maid | Pair off and pass; don't get stuck with the odd card. For kids. | 2D |
-| Canasta / Pinochle | Classics | The 2-player versions of the traditional melding games. | 2D |
+| Pinochle | Classics | The 2-player version of the traditional melding game. | 2D |
 
 ## Board games
 
 | Idea | How it plays | Look |
 |---|---|---|
 | Yacht (five dice) | Five dice, three rolls, fill the score card. (Close to Dice Party: maybe drop.) | 3D base dice |
-| Gem Market (Splendor-style) | Take gem chips, buy cards that give lasting discounts and points; nobles visit the richest. First to 15. | 2D |
 | Castles & Roads (Carcassonne-style) | Draw a land tile, fit it to the map, and claim roads, castles and fields with your few followers. | 2D, 3D art board |
 | Train Routes (Ticket to Ride-style) | Collect coloured train cards to claim routes between cities; secret tickets score for the links you complete. | 2D, 3D art map |
 | Hex Island (Catan-style) | Settle a hex island: roll for resources, trade, build roads, villages and towns. First to 10 points. A two-player version with a fixed board and dice. | 2D, 3D art board |
@@ -83,7 +79,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta.
 
 # More full games
 
