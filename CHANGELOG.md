@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.83
+
+- ⚔️ War: turn a card each, the higher takes both, and a tie is WAR! A classic for little ones (or pick from your top three).
+
 ## 0.1.82
 
 - 💎 Gem Market: take gem chips, buy cards that make every later one cheaper, and win the patrons over. First to 15.
