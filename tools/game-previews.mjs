@@ -65,6 +65,11 @@ const NUDGE = {
   'double-match': botMoves(6, 1000),
   'old-maid': botMoves(8, 1000),
   'canasta': botMoves(16, 1000),
+  'war': botMoves(6, 1000),
+  'slots': botMoves(5, 1200),
+  'price-guess': botMoves(3, 1000),
+  'colour-clues': botMoves(2, 1000),
+  'pinochle': botMoves(9, 1000),
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

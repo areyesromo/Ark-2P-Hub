@@ -1,0 +1,44 @@
+/* Price Guess: a shop tag in yellow and a price board. Text and panels follow the theme. */
+.pg-item { display: flex; flex-direction: column; align-items: center; gap: 0.3em; text-align: center; }
+.pg-emoji { font-size: 5rem; line-height: 1; }
+.pg-name { font-size: 2rem; font-weight: 900; }
+.pg-extras { font-size: 1.2rem; color: var(--muted); }
+.pg-extras b { color: var(--text); }
+.pg-tag { display: inline-block; padding: 0.15em 0.6em; border-radius: var(--r-sm); background: #ffd23f; color: #2b2300; font-weight: 900; font-variant-numeric: tabular-nums; }
+.pg-tag.over { background: var(--bad); color: #fff; text-decoration: line-through; }
+.pg-tag.won { box-shadow: 0 0 0 4px var(--good); }
+.pg-tag.none { background: var(--panel); color: var(--muted); }
+
+/* ---- TV ---- */
+.pg-host { flex: 1; display: flex; flex-direction: column; gap: 1rem; min-height: 0; padding: 1rem; }
+.pg-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 1.2rem; font-weight: 700; }
+.pg-stage { flex: 1; display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: center; gap: 1.5rem; }
+.pg-seat { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1.2rem; border-radius: var(--radius); background: var(--panel); border: 3px solid transparent; font-size: 1.5rem; font-weight: 900; }
+.pg-seat.on { border-color: #ffd23f; }
+.pg-seat .score { font-size: 2.6rem; }
+.pg-seat .pg-tag { font-size: 2rem; min-width: 4ch; text-align: center; }
+.pg-seat .hint { font-size: 1rem; color: var(--muted); font-weight: 700; min-height: 1.2em; }
+.pg-centre { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.pg-price { font-size: 4rem; font-weight: 900; color: #ffd23f; font-variant-numeric: tabular-nums; animation: pg-pop 0.5s ease-out; }
+@keyframes pg-pop { from { transform: scale(0.3); opacity: 0; } }
+.pg-sum { font-size: 1.1rem; color: var(--muted); text-align: center; }
+.pg-say { text-align: center; font-size: 1.6rem; font-weight: 800; min-height: 2em; }
+.pg-say .ark-result { font-size: 2.2rem; }
+.pg-history { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; font-size: 1rem; }
+.pg-history span { padding: 0.2em 0.6em; border-radius: var(--r-pill); background: var(--panel); }
+
+/* ---- phone ---- */
+.pg-phone { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 10px 16px; }
+.pg-ptop { width: 100%; display: flex; justify-content: space-between; color: var(--muted); }
+.pg-ptop b { color: var(--text); }
+.pg-phone .pg-emoji { font-size: 3.2rem; }
+.pg-phone .pg-name { font-size: 1.3rem; }
+.pg-phone .pg-extras { font-size: 1rem; }
+.pg-msg { margin: 0; text-align: center; font-size: 1.1rem; min-height: 1.4em; }
+.pg-msg .won { color: var(--good); font-weight: 900; }
+.pg-msg .lost { color: var(--bad); font-weight: 900; }
+.pg-msg .big { font-size: 1.5rem; }
+.pg-entry { font-size: 2.2rem; font-weight: 900; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+.pg-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 20rem); }
+.pg-keys button { padding: 14px 0; font-size: 1.5rem; font-weight: 900; }
+.pg-go { width: min(100%, 20rem); padding: 14px 0; font-size: 1.2rem; font-weight: 900; }

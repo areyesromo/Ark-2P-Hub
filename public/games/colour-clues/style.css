@@ -1,0 +1,39 @@
+/* Colour Clues: the chart is the colours themselves; marks and text follow the theme. */
+.cc-chart { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; width: 100%; }
+.cc-cell { position: relative; aspect-ratio: var(--cell-ratio, 1); border-radius: 3px; padding: 0; border: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.cc-cell.sel { outline: 3px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 5px #000; z-index: 2; }
+.cc-mark { position: absolute; inset: -4px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-style: normal; font-weight: 900; pointer-events: none; z-index: 1; }
+.cc-mark.target { border: 4px solid #fff; box-shadow: 0 0 0 3px #000; border-radius: 6px; }
+.cc-mark.guess { border: 4px solid #000; box-shadow: 0 0 0 3px #fff; }
+.cc-mark.word { inset: auto; top: -0.7em; right: -0.5em; font-size: 1.1em; z-index: 3; filter: drop-shadow(0 1px 1px #000); }
+.cc-swatch { width: 4rem; height: 4rem; border-radius: var(--r-md); border: 3px solid #fff; box-shadow: 0 0 0 2px #000; }
+
+/* ---- TV ---- */
+.cc-host { flex: 1; display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; padding: 0.8rem 1.2rem; }
+.cc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.4rem; font-weight: 800; }
+.cc-score { display: flex; gap: 0.6rem; align-items: baseline; }
+.cc-score b { font-size: 2.2rem; }
+.cc-clue { font-size: 3rem; font-weight: 900; letter-spacing: 0.02em; text-align: center; min-height: 1.2em; }
+.cc-clue.waiting { font-size: 1.6rem; color: var(--muted); }
+.cc-host .cc-chart { --cell-ratio: 1.15; max-width: 1150px; margin: 0 auto; gap: 3px; font-size: 1.2rem; }
+.cc-say { text-align: center; font-size: 1.4rem; font-weight: 800; min-height: 1.6em; }
+.cc-say .ark-result { font-size: 2.2rem; }
+
+/* ---- phone ---- */
+.cc-phone { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 8px 16px; }
+.cc-ptop { width: 100%; display: flex; justify-content: space-between; color: var(--muted); }
+.cc-ptop b { color: var(--text); }
+.cc-phone .cc-chart { --cell-ratio: 0.5; gap: 1px; font-size: 0.75rem; }
+.cc-phone .cc-mark { inset: -2px; border-width: 3px; }
+.cc-msg { margin: 0; text-align: center; font-size: 1.1rem; }
+.cc-msg .won { color: var(--good); font-weight: 900; }
+.cc-msg .lost { color: var(--bad); font-weight: 900; }
+.cc-msg .big { font-size: 1.5rem; }
+.cc-bigclue { font-size: 2rem; font-weight: 900; }
+.cc-form { display: flex; gap: 8px; width: 100%; }
+.cc-form input { flex: 1; min-width: 0; font-size: 1.2rem; padding: 10px; border-radius: var(--r-sm); border: 2px solid var(--line); background: var(--bg-2); color: var(--text); }
+.cc-form button { padding: 0 16px; font-weight: 900; }
+.cc-words { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.cc-words button { padding: 6px 12px; border-radius: var(--r-pill); font-size: 0.95rem; }
+.cc-go { width: 100%; padding: 14px 0; font-size: 1.15rem; font-weight: 900; }
+.cc-secret { display: flex; align-items: center; gap: 12px; }

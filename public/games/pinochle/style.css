@@ -1,0 +1,57 @@
+/* Pinochle: Blackjack's cards (loaded with it) on a deep blue table. The cards keep their own
+   colours; text and panels follow the theme. */
+
+/* ---- TV ---- */
+.pn-host { flex: 1; display: flex; flex-direction: column; gap: 0.6rem; min-height: 0; }
+.pn-head { text-align: center; color: var(--muted); font-size: 1.15rem; }
+.pn-head strong { color: var(--text); }
+.pn-table { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 1rem; align-items: center; padding: 1rem; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 40%, #24508a, #122a4d 75%); box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5); color: #fff; --card-w: 5rem; }
+.pn-seat { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.8rem; border-radius: var(--radius); background: rgba(0, 0, 0, 0.22); --card-w: 2.4rem; min-width: 0; }
+.pn-seat.p1.turn { box-shadow: 0 0 0 3px var(--p1); }
+.pn-seat.p2.turn { box-shadow: 0 0 0 3px var(--p2); }
+.pn-seat header { display: flex; flex-direction: column; align-items: center; font-size: 1.3rem; font-weight: 800; }
+.pn-score { font-size: 2.2rem; font-variant-numeric: tabular-nums; }
+.pn-dealer { font-size: 0.7em; padding: 0.05em 0.5em; border-radius: var(--r-pill); background: #f2cf6b; color: #3b2412; }
+.pn-backs { display: flex; justify-content: center; min-height: 3.5rem; }
+.pn-backs .bj-card + .bj-card { margin-left: -1.8rem; }
+.pn-melds { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 3.5rem; --card-w: 2.3rem; }
+.pn-melds .bj-card + .bj-card { margin: 0; }
+.pn-label { font-size: 0.95rem; opacity: 0.8; }
+.pn-seat footer { min-height: 1.3rem; font-weight: 700; }
+.pn-middle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; }
+.pn-trumps { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; --card-w: 3.4rem; }
+.pn-trumps .stock { position: relative; }
+.pn-trumps .stock b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; text-shadow: 0 2px 4px #000; }
+.pn-trumps .bj-card + .bj-card { margin: 0; }
+.pn-trick { display: flex; gap: 1.4rem; min-height: 7.2rem; }
+.pn-trick .bj-card + .bj-card { margin: 0; }
+.pn-play { animation: bj-pop 0.25s both; border-radius: 0.5rem; }
+.pn-play.p1 { box-shadow: 0 0 0 3px var(--p1); }
+.pn-play.p2 { box-shadow: 0 0 0 3px var(--p2); }
+.pn-note { font-size: 1.15rem; opacity: 0.9; text-align: center; min-height: 1.4em; }
+.pn-note b { color: #f2cf6b; }
+.pn-sum { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 1.3rem; }
+.pn-sum b { color: #f2cf6b; }
+.pn-sum .ark-result { font-size: 1.9rem; margin-top: 0.4rem; }
+
+/* ---- phone ---- */
+.pn-phone { flex: 1; display: flex; flex-direction: column; gap: 9px; padding: 10px 10px 14px; --card-w: 3rem; }
+.pn-ptop { display: flex; justify-content: space-between; color: var(--muted); }
+.pn-ptop b { color: var(--text); }
+.pn-pinfo { text-align: center; color: var(--muted); font-size: var(--fs-sm); }
+.pn-pinfo b { color: var(--text); }
+.pn-ptrick { display: flex; justify-content: center; gap: 10px; padding: 8px; border-radius: var(--r-md); background: #1b3d6b; }
+.pn-ptrick .bj-card + .bj-card { margin: 0; }
+.pn-msg { margin: 0; text-align: center; font-size: 1.1rem; min-height: 1.5em; }
+.pn-msg .won { color: var(--good); font-weight: 900; }
+.pn-msg .lost { color: var(--bad); font-weight: 900; }
+.pn-msg .big { font-size: 1.5rem; }
+.pn-options { display: flex; flex-direction: column; gap: 6px; }
+.pn-options button { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; text-align: left; --card-w: 1.7rem; }
+.pn-options button .bj-cards { display: flex; }
+.pn-options button .bj-card + .bj-card { margin-left: -0.6rem; }
+.pn-phand { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; --card-w: calc((100vw - 52px) / 7); }
+.pn-pcard { position: relative; padding: 0; border: 0; background: none; border-radius: 0.4rem; }
+.pn-pcard:disabled { opacity: 0.45; }
+.pn-pcard.ok { box-shadow: 0 0 0 2px #4ade80; }
+.pn-pcard.melded::after { content: '✦'; position: absolute; top: -6px; right: -4px; font-size: 0.9rem; color: #f2cf6b; text-shadow: 0 1px 2px #000; }

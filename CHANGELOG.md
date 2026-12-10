@@ -4,6 +4,14 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.83
+
+- ⚔️ War: turn a card each, the higher takes both, and a tie is WAR! A classic for little ones (or pick from your top three).
+- 🎰 Slots Duel: one machine, ten pulls each. Hold the reels you like, spin the rest, and hit three 🎁 for the bonus boxes. Play chips only.
+- 🏷️ Price Guess: a made-up shop item and its extras. Guess the price; nearest without going over takes the round.
+- 🎨 Colour Clues: one word for a secret colour, and the other picks it from a chart of 160. A sharp clue and a sharp eye both score.
+- 🃏 Pinochle: the two-handed classic. Take tricks to lay down melds while the stock lasts, then fight for the aces, tens and kings.
+
 ## 0.1.82
 
 - 💎 Gem Market: take gem chips, buy cards that make every later one cheaper, and win the patrons over. First to 15.
