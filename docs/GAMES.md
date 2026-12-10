@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (148)
+## Games (149)
 
 ### ⚔️ Competitive (38)
 
@@ -54,7 +54,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Which Box | `which-box` | Hide the prize in one of three boxes; the other guesses which. Swap and swap again: read them, fool them. | `server/games/which-box.js`, `server/games/guess-bots.js`, `public/games/which-box/`, `test/which-box.test.js` |
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 
-### 🎲 Dice & Board (55)
+### 🎲 Dice & Board (56)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -112,6 +112,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Slap Stack | `slap-stack` | Flip in turn, slap a double or a sandwich first, and win every card in the deck. | `server/games/slap-stack-bot.js`, `server/games/slap-stack.js`, `public/games/slap-stack/`, `test/slap-stack.test.js` |
 | Gem Market | `gem-market` | Collect gem chips, buy the cards that make every later one cheaper, and win the patrons over. First to 15. | `server/games/gem-market-bot.js`, `server/games/gem-market.js`, `public/games/gem-market/`, `test/gem-market.test.js` |
 | Wild Crowns | `wild-crowns` | Rummy over eleven hands, one card more each time, and the wild card moves up with them. | `server/games/wild-crowns-bot.js`, `server/games/wild-crowns.js`, `public/games/wild-crowns/`, `test/wild-crowns.test.js` |
+| Double Match | `double-match` | Match the cards in the row by number, or two that add up to one. Same colour? Bonus. | `server/games/double-match-bot.js`, `server/games/double-match.js`, `public/games/double-match/`, `test/double-match.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
 ### 🤝 Co-op & casual (8)

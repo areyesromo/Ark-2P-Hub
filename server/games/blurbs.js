@@ -85,6 +85,7 @@ export const BLURBS = {
   'slap-stack': 'Flip, watch, slap first. Take all 52.',
   'gem-market': 'Gem chips buy cards; cards make gems.',
   'wild-crowns': 'Rummy where the wild card moves up.',
+  'double-match': 'Match by number, or two that add up.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
