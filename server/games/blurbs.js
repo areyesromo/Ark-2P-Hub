@@ -87,6 +87,7 @@ export const BLURBS = {
   'wild-crowns': 'Rummy where the wild card moves up.',
   'double-match': 'Match by number, or two that add up.',
   'old-maid': 'Pull cards, make pairs, dodge the Old Maid.',
+  canasta: 'Meld by rank, build canastas, take the pile.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
