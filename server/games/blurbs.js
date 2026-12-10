@@ -90,6 +90,7 @@ export const BLURBS = {
   canasta: 'Meld by rank, build canastas, take the pile.',
   war: 'Turn a card, the higher takes both.',
   slots: 'Hold the reels you like, spin the rest.',
+  'price-guess': 'Nearest price without going over.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

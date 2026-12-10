@@ -8,6 +8,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 
 - ⚔️ War: turn a card each, the higher takes both, and a tie is WAR! A classic for little ones (or pick from your top three).
 - 🎰 Slots Duel: one machine, ten pulls each. Hold the reels you like, spin the rest, and hit three 🎁 for the bonus boxes. Play chips only.
+- 🏷️ Price Guess: a made-up shop item and its extras. Guess the price; nearest without going over takes the round.
 
 ## 0.1.82
 

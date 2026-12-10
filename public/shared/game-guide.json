@@ -184,6 +184,11 @@
   "settings": "Points to win: 5, 3 or 7; timed (12 s to pick) or no timer",
   "controls": "<strong>◀</strong> or <strong>X</strong> 1 · <strong>▲</strong> or <strong>Y</strong> 2 · <strong>▶</strong> or <strong>B</strong> 3 · <strong>▼</strong> 4 · <strong>A</strong> 5 · Show your fingers (secret till the reveal)"
  },
+ "price-guess": {
+  "rules": "A made-up shop item and its extras (a robot dog with fetch mode and a glow collar): what does it cost? One of you guesses first, the other sees that guess and guesses too (not the same number). The nearest without going over takes the round, for a point, or two if you're within 10%; both over, nobody scores. Who goes first swaps each item; most points after eight items wins. 🤖 Against the computer: it knows the shop's price ranges; Easy's feel for a price is rough and ignores yours, Normal shades its guess low and goes one above a low first guess, and Hard weighs the odds every time.",
+  "settings": "8, 6 or 10 items; timed (25 s to guess) or no timer",
+  "controls": "<strong>▲ ▼</strong> change your guess · <strong>◀ ▶</strong> by 1, 10, 100… · <strong>A</strong> lock it in"
+ },
  "liars-dice": {
   "rules": "Your dice are hidden under a cup on your phone (the TV shows only how many each of you has). Take turns bidding how many of a face there are across *both* players' dice (\"three 5s\"): raise the count, or keep it and bid a higher face. Or call <strong>Liar!</strong>: the cups lift on the TV and both phones, and if there are fewer than bid, the bidder loses a die; otherwise the caller does. Ones are wild (they count as every face). Lose all your dice and you lose. Needs two phones (or one against the computer). Before the first match the TV plays a short example round (📖 How to play, a setting); during the game your phone explains each bid in plain words and shows the chance it's true. 🤖 Against the computer (one phone is enough): it only knows its own dice and plays the odds; Hard reads your bids and bluffs now and then.",
   "settings": "The how-to-play example round first, or skip it; 5, 3 or 4 dice each; ones wild or not"

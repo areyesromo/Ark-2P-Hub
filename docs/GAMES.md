@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (153)
+## Games (154)
 
-### ⚔️ Competitive (38)
+### ⚔️ Competitive (39)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Memory Match | `memory-match` | Take turns flipping two cards: find a pair and go again. Remember what your rival turned over. Most pairs wins. Or Race: your own board each, first to clear it. | `server/games/memory-match-bot.js`, `server/games/memory-match.js`, `public/games/memory-match/`, `test/memory-match.test.js`, `test/solo-looks.test.js`, `test/solo-memory.test.js` |
 | Which Box | `which-box` | Hide the prize in one of three boxes; the other guesses which. Swap and swap again: read them, fool them. | `server/games/which-box.js`, `server/games/guess-bots.js`, `public/games/which-box/`, `test/which-box.test.js` |
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
+| Price Guess | `price-guess` | A made-up shop item and its extras: what does it cost? Nearest without going over takes the round. | `server/games/price-guess-bot.js`, `server/games/price-guess-items.js`, `server/games/price-guess.js`, `public/games/price-guess/`, `test/price-guess.test.js` |
 
 ### 🎲 Dice & Board (60)
 
