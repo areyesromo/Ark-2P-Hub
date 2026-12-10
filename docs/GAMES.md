@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (155)
+## Games (156)
 
 ### ⚔️ Competitive (40)
 
@@ -56,7 +56,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Price Guess | `price-guess` | A made-up shop item and its extras: what does it cost? Nearest without going over takes the round. | `server/games/price-guess-bot.js`, `server/games/price-guess-items.js`, `server/games/price-guess.js`, `public/games/price-guess/`, `test/price-guess.test.js` |
 | Colour Clues | `colour-clues` | One word for a secret colour; the other picks it from 160. A sharp clue and a sharp eye both score. | `server/games/colour-clues-bot.js`, `server/games/colour-clues-words.js`, `server/games/colour-clues.js`, `public/games/colour-clues/`, `test/colour-clues.test.js` |
 
-### 🎲 Dice & Board (60)
+### 🎲 Dice & Board (61)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -104,6 +104,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Property Deal | `property-deal` | Bank money, collect property sets, charge rent and steal deals. First to three full sets wins. | `server/games/property-deal-bot.js`, `server/games/property-deal-cards.js`, `server/games/property-deal.js`, `public/games/property-deal/`, `test/property-deal.test.js` |
 | War | `war` | Turn over a card, the higher takes both. A tie is war! Win every card to win. | `server/games/war-bot.js`, `server/games/war.js`, `public/games/war/`, `test/war.test.js` |
 | Slots Duel | `slots` | One machine, ten pulls each. Hold the reels you like and spin the rest. Most chips wins. | `server/games/slots-bot.js`, `server/games/slots.js`, `public/games/slots/`, `test/slots.test.js` |
+| Pinochle | `pinochle` | The two-handed classic: take tricks to lay down melds while the stock lasts, then fight for the aces, tens and kings. First to 1000. | `server/games/pinochle-bot.js`, `server/games/pinochle.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/pinochle/`, `test/pinochle.test.js` |
 | Cheat | `cheat` | Lay cards face down and say what they are. Lie when you must, call "Cheat!" when they do. First to empty their hand wins. | `server/games/cheat-bot.js`, `server/games/cheat.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/cheat/`, `test/cheat.test.js` |
 | Card Golf | `card-golf` | Six cards face down: swap and turn them up to get the lowest score. Twos are minus two, pairs in a column cancel. | `server/games/card-golf-bot.js`, `server/games/card-golf.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/card-golf/`, `test/card-golf.test.js` |
 | Palace Letters | `palace-letters` | One card in your hand, sixteen in the deck. Guess, peek, duel and swap to knock the other out, or hold the highest card at the end. | `server/games/palace-letters-bot.js`, `server/games/palace-letters.js`, `public/games/palace-letters/`, `test/palace-letters.test.js` |

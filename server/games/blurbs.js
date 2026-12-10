@@ -92,6 +92,7 @@ export const BLURBS = {
   slots: 'Hold the reels you like, spin the rest.',
   'price-guess': 'Nearest price without going over.',
   'colour-clues': 'One word for a colour; pick it from 160.',
+  pinochle: 'Meld while the stock lasts, then fight for tricks.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
