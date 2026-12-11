@@ -71,7 +71,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel.
 
 # More full games
 
@@ -88,7 +88,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 | Gem Swap Duel | Match-3 | Swap gems; combos send blockers to the other's board. | 2D |
 | Maze Chase | Pac-Man | One runs eating dots, the other is the ghost; swap each round. | 2D |
 | Road Crossing Race | Frogger | Both cross the same roads and rivers; first to five crossings. | 2D, 3D base |
-| Lander Duel | Lunar Lander | Land softly on a pad with fuel to spare; wind and gravity change. | 2D |
 | Worm Artillery | Worms | Teams of three on a breakable island, weapons and wind. Bigger than Tank Duel. | 2D |
 | Horse Race Bets | Derby | Bet on a luck race with tips and odds; most money after six races. | 2D, 3D art |
 | Skee-Ball | Skee-ball | Roll up the ramp into the rings; nine balls each. | 3D base |

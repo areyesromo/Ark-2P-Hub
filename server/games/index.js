@@ -210,6 +210,8 @@ import darts from './darts.js';
 import { dartsBot } from './darts-bot.js';
 import bubbleDuel from './bubble-duel.js';
 import { bubbleDuelBot } from './bubble-duel-bot.js';
+import landerDuel from './lander-duel.js';
+import { landerDuelBot } from './lander-duel-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -599,6 +601,7 @@ const GAMES = [
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
   }),
+  withSetup({ ...landerDuel, bot: landerDuelBot, steers: true }, firstTo(ROUNDS_WON, [3, 2, 5])),
   withSetup({ ...bubbleDuel, bot: bubbleDuelBot }, {
     rounds: { title: 'Match', values: [2, 1, 3], label: (n) => (n === 1 ? 'One round' : 'First to ' + n + ' rounds') },
   }),
@@ -705,7 +708,7 @@ const BOT_SOON = new Set([
 /** Fast action games: over the internet a moment's delay shows, so they're best in the same room. */
 const FAST = new Set([
   'pong', 'air-hockey', 'snake', 'tron', 'tanks', 'volley-blobs', 'brick-duel', 'asteroid-duel', 'rally-tennis', 'sumo',
-  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem',
+  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel',
 ]);
 
 /**
