@@ -182,6 +182,16 @@ import colourClues from './colour-clues.js';
 import { colourCluesBot } from './colour-clues-bot.js';
 import pinochle from './pinochle.js';
 import { pinochleBot } from './pinochle-bot.js';
+import sudokuRace from './sudoku-race.js';
+import { sudokuRaceBot } from './sudoku-race-bot.js';
+import pictureLogic from './picture-logic.js';
+import { pictureLogicBot } from './picture-logic-bot.js';
+import numbersRound from './numbers-round.js';
+import { numbersRoundBot } from './numbers-round-bot.js';
+import timeline from './timeline.js';
+import { timelineBot } from './timeline-bot.js';
+import roulette from './roulette.js';
+import { rouletteBot } from './roulette-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -544,6 +554,25 @@ const GAMES = [
     target: { title: 'Game', values: [1000, 500], label: (n) => (n === 1000 ? 'First to 1000' : 'Quick: first to 500') },
     ...timer('timed', '25 s a card, 20 s to meld'),
   }),
+  withSetup({ ...sudokuRace, bot: sudokuRaceBot }, {
+    level: { title: 'Puzzle', values: ['easy', 'medium', 'hard'], label: (v) => ({ easy: 'Easy (40 given)', medium: 'Medium (32 given)', hard: 'Hard (26 given)' })[v] },
+    games: { title: 'Match', values: [1, 2], label: (n) => (n === 1 ? 'One puzzle' : 'First to two puzzles') },
+    ...timer('timed', '900 s a puzzle (15 minutes)'),
+  }),
+  withSetup({ ...pictureLogic, bot: pictureLogicBot }, {
+    size: { title: 'Picture', values: [10, 15], label: (n) => n + ' × ' + n },
+    games: { title: 'Match', values: [1, 2], label: (n) => (n === 1 ? 'One puzzle' : 'First to two puzzles') },
+    ...timer('timed', '900 s a puzzle (15 minutes)'),
+  }),
+  withSetup({ ...numbersRound, bot: numbersRoundBot }, {
+    rounds: { title: 'Rounds', values: [5, 3, 7], label: (n) => n + ' rounds, most points' },
+    ...timer('timed', '45 s a round'),
+  }),
+  withSetup({ ...timeline, bot: timelineBot }, { ...firstTo('Rounds to win', [3, 2, 5]), ...timer('timed', '30 s a card') }),
+  withSetup({ ...roulette, bot: rouletteBot }, {
+    spins: { title: 'Spins', values: [10, 5, 15], label: (n) => n + ' spins, most chips' },
+    ...timer('timed', '30 s to bet'),
+  }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {
     holes: { title: 'Holes', values: [5, 3, 9], label: (n) => `${n} holes, lowest total` },
@@ -639,12 +668,12 @@ const FAST = new Set([
  * and casino games, the long ones you sit down for. The room saves them while they wait for a
  * move (see Room#saveGame and saves.js); a game with a turn clock gives resumed() to restart it.
  */
-export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle'];
+export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette'];
 for (const g of GAMES) if (RESUMES.includes(g.id)) g.resumes = true;
 
 export const FOLDERS = {
   board: ['chess', 'checkers', 'chinese-checkers', 'connect-four', 'five-in-a-row', 'go', 'hex', 'ultimate-ttt', 'wall-race', 'morris', 'reversi', 'backgammon', 'ludo', 'dominoes', 'mine-duel', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'shut-the-box', 'farkle', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'number-tiles', 'lineup', 'gem-market'],
-  cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'slap-stack', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle'],
+  cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'slap-stack', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette'],
 };
 const folderOf = (id) => Object.keys(FOLDERS).find((k) => FOLDERS[k].includes(id)) || null;
 

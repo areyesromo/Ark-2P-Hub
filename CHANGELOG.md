@@ -4,6 +4,14 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.84
+
+- 🔢 Sudoku Race: the same Sudoku on both phones. First to fill it wins, and a wrong number locks your keypad for 5 seconds.
+- 🖼️ Picture Logic: a nonogram race. The same picture puzzle on both phones, worked out from the numbers; a wrong square locks you out for 5 seconds.
+- 🧮 Numbers Round: six numbers and a target. Add, take away, times and divide your way to it on your phone; the closer of you scores.
+- 📅 Timeline: take turns putting events, inventions and films in order. Put one in the wrong place and the round is your rival's.
+- 🎡 Roulette: one wheel, and you both bet on the same spin in secret. Most chips after ten spins wins.
+
 ## 0.1.83
 
 - ⚔️ War: turn a card each, the higher takes both, and a tie is WAR! A classic for little ones (or pick from your top three).
