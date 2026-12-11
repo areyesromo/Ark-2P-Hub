@@ -206,6 +206,8 @@ import mapPin from './map-pin.js';
 import { mapPinBot } from './map-pin-bot.js';
 import quizBoard from './quiz-board.js';
 import { quizBoardBot } from './quiz-board-bot.js';
+import darts from './darts.js';
+import { dartsBot } from './darts-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -594,6 +596,10 @@ const GAMES = [
   }),
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
+  }),
+  withSetup({ ...darts, bot: dartsBot }, {
+    mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
+    legs: { title: 'Match', values: [1, 2, 3], label: (n) => (n === 1 ? 'One leg' : 'First to ' + n + ' legs') },
   }),
   withSetup({ ...quizBoard, bot: quizBoardBot }, {
     size: { title: 'Board', values: [4, 5, 3], label: (n) => n + ' categories, ' + n * 4 + ' clues' },

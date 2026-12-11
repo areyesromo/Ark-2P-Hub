@@ -114,6 +114,7 @@ Each of these works today. Art would lift them; none of it changes play.
 | Bumper Cars, Ice Sumo, Glass Bridge, Paint Grab, Penalty (minis) | Simple shapes | Car and player models, a goalkeeper who dives, scenery for each arena |
 | Dungeon Duo | Box walls, shape heroes | Hero, slime and Warden models with walk and swing animations; tile sets per floor (Ice Caves, Armory) |
 | Marble Maze | Box walls, a sphere | A wooden board, a glass marble, gates and conveyors with moving parts |
+| Darts (`darts`) | A flat SVG board, dots for darts, a dot for the swaying hand | A 3D board on a pub wall with a chalk scoreboard, dart models that fly in and stick, a first-person hand that sways with the sway (`swayAt` in `public/games/darts/board.js`, same sum as the server) |
 
 ### New ideas
 

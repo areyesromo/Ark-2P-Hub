@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (168)
+## Games (169)
 
-### ⚔️ Competitive (49)
+### ⚔️ Competitive (50)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -60,6 +60,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Numbers Round | `numbers-round` | Six numbers, one target: add, take away, times and divide your way to it. Closer scores. | `server/games/numbers-round-bot.js`, `server/games/numbers-round.js`, `public/games/numbers-round/`, `test/numbers-round.test.js` |
 | Timeline | `timeline` | Take turns putting events, inventions and films in order. One in the wrong place and the round is your rival's. | `server/games/timeline-bot.js`, `server/games/timeline-events.js`, `server/games/timeline.js`, `public/games/timeline/`, `test/timeline.test.js` |
 | Slide Puzzle Race | `slide-race` | The same scrambled sliding puzzle for both of you. First to put the tiles back in order wins. | `server/games/slide-race-bot.js`, `server/games/slide-race.js`, `server/solo/games/slide.js`, `public/games/slide/`, `public/games/slide-race/`, `test/slide-race.test.js` |
+| Darts | `darts` | Aim, watch the sway, throw. 301, 501 (finish on a double) or Round the Clock. | `server/games/darts-bot.js`, `server/games/darts.js`, `public/games/darts/`, `test/darts.test.js` |
 | Quiz Board | `quiz-board` | Pick a clue from the board, answer first, steal their misses, then wager it all on the final. | `server/games/quiz-board-bot.js`, `server/games/quiz-board.js`, `server/games/quiz-questions.js`, `public/games/quiz-board/`, `test/quiz-board.test.js` |
 | Map Pin | `map-pin` | A city or a landmark: drop your pin on the world map. Nearer pin takes the round. | `server/games/map-pin-bot.js`, `server/games/map-pin-places.js`, `server/games/map-pin.js`, `public/games/map-pin/`, `test/map-pin.test.js` |
 | Craps | `craps` | Take turns with the dice and bet on every roll: Pass or Don't Pass, then back it with odds. More chips wins. | `server/games/craps-bot.js`, `server/games/craps.js`, `public/games/craps/`, `test/craps.test.js` |
