@@ -194,6 +194,8 @@ import roulette from './roulette.js';
 import { rouletteBot } from './roulette-bot.js';
 import slideRace from './slide-race.js';
 import { slideRaceBot } from './slide-race-bot.js';
+import silentCount from './silent-count.js';
+import { silentCountBot } from './silent-count-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -579,6 +581,9 @@ const GAMES = [
     size: { title: 'Puzzle', values: [4, 3], label: (n) => n + ' × ' + n + (n === 4 ? ' (15 tiles)' : ' (8 tiles)') },
     ...firstTo('Puzzles to win', [2, 1, 3]),
     ...timer('timed', '300 s a puzzle (5 minutes)'),
+  }),
+  withSetup({ ...silentCount, bot: silentCountBot }, {
+    levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
   }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {

@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.85
 
 - 🧩 Slide Puzzle Race: the same scrambled sliding puzzle for both of you. First to put the tiles back in order wins, and the TV shows both boards.
+- 🤫 Silent Count: a co-op card game with no talking. Play all your cards onto one pile in rising order, without taking turns. Feel the moment!
 
 ## 0.1.84
 

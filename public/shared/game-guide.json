@@ -256,7 +256,7 @@
  "morris": {
   "rules": "Nine pieces each on a board of three squares joined at the sides. Take turns placing your pieces, then slide them along a line to the next empty point. Three of yours in a line is a <strong>mill</strong>: take one of theirs off (not one in a mill, unless they all are). Down to three, your pieces <strong>fly</strong> to any empty point. Leave them with two, or with no move, and you win; fifty moves without a mill is a draw. Who starts swaps every game. 30 s a move.",
   "settings": "One game, or first to 2 or 3; timed (30 s a move) or no timer",
-  "controls": "<strong>◀ ▶</strong> (or <strong>▲ ▼</strong>) steps through what you can pick · <strong>A</strong> picks it · <strong>B</strong> puts a piece back · Code Breaker, Hangman Duel, Sudoku Race, Picture Logic, Numbers Round and Roulette need phones (the code, the word, your grid, your sums and your bets are secret)"
+  "controls": "<strong>◀ ▶</strong> (or <strong>▲ ▼</strong>) steps through what you can pick · <strong>A</strong> picks it · <strong>B</strong> puts a piece back · Code Breaker, Hangman Duel, Sudoku Race, Picture Logic, Numbers Round, Roulette and Silent Count need phones (the code, the word, your grid, your sums, your bets and your cards are secret)"
  },
  "reversi": {
   "rules": "Othello rules on an 8×8 felt board, dark (Player 1) against light. Place a disc so it traps a straight line of your rival's discs between it and one of yours (across, down or diagonally), and they all flip to your colour. You must flip at least one; with no move you pass. When neither of you can move, most discs wins. The squares you can play glow on your phone; the TV keeps the count. 30 s per move (a random legal move if you run out); who starts swaps every game. 🤖 Against the computer: Easy goes for good squares, Hard looks four moves ahead and plays the ending out perfectly.",
@@ -521,6 +521,10 @@
   "rules": "Co-op guessing on a scale, Wavelength-style. The TV shows a scale like *Cold ↔ Hot*; the clue-giver's phone shows a secret target on it, and they type a clue (\"tea\"). The other turns the dial (drag it on the phone, or the stick on a controller) and locks in: dead on is ⭐⭐⭐, close is ⭐⭐ or ⭐. 60 scales; you swap who gives the clue every round (a controller player always guesses).",
   "settings": "4, 6, 8 or 10 rounds; no timer (the usual) or timed (90 s for the clue, 60 s to guess)",
   "controls": "<strong>Left stick</strong> or <strong>D-pad ← →</strong> turns the dial, <strong>A</strong> locks in · Controller players always guess; the clue-giver needs a phone to type"
+ },
+ "silent-count": {
+  "rules": "Co-op, and no talking. Each level deals you both as many secret cards as the level number (level 3: three each), from 1 to 100, on your phones. Together you play every card onto one pile on the TV in rising order, but nobody takes turns: you play your lowest card whenever it feels like its moment, so you count in your heads and read each other's pauses. Play a card while your partner still holds a lower one and you lose a life (you start with 3), and those lower cards are thrown away. Both press <strong>Ready</strong> before each level; a bonus life after levels 3, 6 and 9. Play 6, 8, 10 or 12 levels; stars for how far you got (all of them for ⭐⭐⭐). 🤖 With the computer as your teammate: it counts up from the pile at a steady beat you can learn, wandering a lot on Easy and keeping very steady time on Hard.",
+  "settings": "6, 8, 10 or 12 levels"
  },
  "sketch-guess": {
   "rules": "One of you picks a secret word (easy, medium or hard, from 400) and draws it on your phone with colours, undo and an eraser; the other watches it appear on the TV and their own phone and types guesses (near misses get a \"so close!\"). Letters are hinted as time runs out. Team up for stars: faster and harder words earn more. 6 rounds, taking turns to draw.",

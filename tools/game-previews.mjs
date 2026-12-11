@@ -124,6 +124,16 @@ const NUDGE = {
   },
   // Slide Puzzle Race: both a few slides in.
   'slide-race': botMoves(8, 200),
+  // Silent Count: level 4, a few cards down in order.
+  'silent-count': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.nextLevel(); g.nextLevel(); g.nextLevel();
+    g.onInput(0, { type: 'ready' });
+    g.onInput(1, { type: 'ready' });
+    for (let i = 0; i < 3; i++) g.onInput(g.hands[0][0] < g.hands[1][0] ? 0 : 1, { type: 'play' });
+    await sleep(600);
+  },
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

@@ -99,6 +99,7 @@ export const BLURBS = {
   timeline: 'Put history in order. One slip loses the round.',
   roulette: 'Same wheel, secret bets: most chips wins.',
   'slide-race': 'Same scrambled tiles: first to sort them wins.',
+  'silent-count': 'No talking: play your cards in rising order.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

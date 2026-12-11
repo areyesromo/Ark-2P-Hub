@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (162)
+## Games (163)
 
 ### ⚔️ Competitive (45)
 
@@ -128,7 +128,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Canasta | `canasta` | Meld your cards by rank, build canastas of seven, and take the pile when it pays. | `server/games/canasta-bot.js`, `server/games/canasta.js`, `public/games/canasta/`, `test/canasta.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
-### 🤝 Co-op & casual (8)
+### 🤝 Co-op & casual (9)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -139,6 +139,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Bomb Squad | `bomb-squad` | Co-op: one of you has a bomb on your phone, the other has the manual (new rules every bomb). Talk it through and defuse it before the timer runs out. Swap every bomb. | `server/games/bomb-squad-modules.js`, `server/games/bomb-squad.js`, `public/games/bomb-squad/`, `test/bomb-squad.test.js` |
 | Marble Maze | `marble-maze` | Co-op 3D: tilt the board together to roll the marble to the goal. One of you tilts left and right, the other forwards and back. Mind the holes! | `server/games/marble-maze-bot.js`, `server/games/marble-maze.js`, `public/games/marble-maze/`, `test/marble-maze.test.js` |
 | Mind Meld | `mind-meld` | Co-op: one of you secretly sees a spot on a scale (Cold ↔ Hot) and gives a clue; the other turns the dial to it. Closer means more stars. | `server/games/mind-meld.js`, `public/games/mind-meld/`, `test/mind-meld.test.js` |
+| Silent Count | `silent-count` | Co-op, no talking: play all your cards onto one pile in rising order, without taking turns. Feel the moment. | `server/games/silent-count-bot.js`, `server/games/silent-count.js`, `public/games/silent-count/`, `test/silent-count.test.js` |
 | Sketch & Guess | `sketch-guess` | One of you draws a secret word on your phone, the other guesses. Play as a team and collect stars. 6 rounds. | `server/games/sketch-guess.js`, `server/games/sketch-words.js`, `public/games/sketch-guess/`, `test/sketch-guess.test.js`, `test/sounds.test.js` |
 
 ### 👤 Solo: 🕹️ Arcade (11)
