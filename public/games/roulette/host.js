@@ -31,7 +31,7 @@
 
   function player(v, s) {
     let body = '';
-    if (v.phase === 'bet') body = '<span class="state">' + (v.done[s] ? '✓ Bets down' : '🪙 Placing bets…') + '</span>';
+    if (v.phase === 'bet') body = '<span class="state">' + (v.done[s] ? '✓ Bets down' : '🪙 Placing bets…') + (v.betCount[s] ? ' (' + v.betCount[s] + (v.betCount[s] === 1 ? ' bet)' : ' bets)') : '') + '</span>';
     else if (v.result) {
       const r = v.result;
       const bets = Object.keys(r.bets[s]).map(function (spot) {

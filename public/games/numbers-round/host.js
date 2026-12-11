@@ -14,7 +14,7 @@
   function player(v, s) {
     let body = '';
     if (v.phase === 'pick') body = '<span class="state">' + (v.chooser === s ? 'Picking the numbers…' : '') + '</span>';
-    else if (v.phase === 'play') body = '<span class="state">' + (v.done[s] ? '✓ Done' : '✏️ Working it out…') + '</span>';
+    else if (v.phase === 'play') body = '<span class="state">' + (v.done[s] ? '✓ Done' : '✏️ Working it out…') + (v.stepCount[s] ? ' · ' + v.stepCount[s] + (v.stepCount[s] === 1 ? ' sum' : ' sums') : '') + '</span>';
     else if (v.result) {
       const r = v.result;
       body = '<span class="val">' + r.values[s] + ' <small>' + (r.off[s] === 0 ? 'spot on!' : r.off[s] + ' away') + '</small></span>' +

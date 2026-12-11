@@ -161,6 +161,8 @@ export class Roulette {
       spins: this.spins,
       chips: this.chips,
       done: this.done,
+      // How many bets each has down (not where or how much: that's secret until the ball rolls).
+      betCount: this.bets.map((b) => Object.keys(b).length),
       history: this.history,
       // The bets stay secret until the ball's rolling (then they're in result).
       result: this.result,

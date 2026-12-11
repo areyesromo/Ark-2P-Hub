@@ -253,6 +253,8 @@ export class NumbersRound {
       numbers: this.numbers,
       target: this.target,
       done: this.done || [false, false],
+      // How many sums each has done so far (not which).
+      stepCount: this.steps && this.phase === 'play' ? this.steps.map((x) => x.length) : [0, 0],
       scores: this.scores,
       timed: this.clock,
       // The pick always has a clock; the working time only with the timer on.
