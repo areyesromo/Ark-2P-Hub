@@ -102,6 +102,7 @@ export const BLURBS = {
   'silent-count': 'No talking: play your cards in rising order.',
   'fireworks-show': "See your partner's cards, never your own.",
   'flags-capitals': 'Name the flag or the capital, first one wins.',
+  craps: "Pass or Don't Pass: bet on every roll.",
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

@@ -200,6 +200,8 @@ import fireworksShow from './fireworks-show.js';
 import { fireworksShowBot } from './fireworks-show-bot.js';
 import flagsCapitals from './flags-capitals.js';
 import { flagsCapitalsBot } from './flags-capitals-bot.js';
+import craps from './craps.js';
+import { crapsBot } from './craps-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -589,6 +591,9 @@ const GAMES = [
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
   }),
+  withSetup({ ...craps, bot: crapsBot }, {
+    rounds: { title: 'Rounds', values: [10, 6, 14], label: (n) => n + ' rounds (the dice change hands each round)' },
+  }),
   withSetup({ ...flagsCapitals, bot: flagsCapitalsBot }, {
     quiz: { title: 'Questions on', values: ['mix', 'flags', 'capitals'], label: (k) => ({ mix: 'Flags and capitals, mixed', flags: 'Flags only', capitals: 'Capitals only' })[k] },
     questions: { title: 'Questions', values: [10, 15, 20], label: (n) => n + ' questions' },
@@ -691,12 +696,12 @@ const FAST = new Set([
  * and casino games, the long ones you sit down for. The room saves them while they wait for a
  * move (see Room#saveGame and saves.js); a game with a turn clock gives resumed() to restart it.
  */
-export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette'];
+export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'craps'];
 for (const g of GAMES) if (RESUMES.includes(g.id)) g.resumes = true;
 
 export const FOLDERS = {
   board: ['chess', 'checkers', 'chinese-checkers', 'connect-four', 'five-in-a-row', 'go', 'hex', 'ultimate-ttt', 'wall-race', 'morris', 'reversi', 'backgammon', 'ludo', 'dominoes', 'mine-duel', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'shut-the-box', 'farkle', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'number-tiles', 'lineup', 'gem-market'],
-  cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'slap-stack', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette'],
+  cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'slap-stack', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'craps'],
 };
 const folderOf = (id) => Object.keys(FOLDERS).find((k) => FOLDERS[k].includes(id)) || null;
 

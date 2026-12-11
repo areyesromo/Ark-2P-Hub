@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -124,6 +124,23 @@ const NUDGE = {
   },
   // Slide Puzzle Race: both a few slides in.
   'slide-race': botMoves(8, 200),
+  // Craps: the point's on, both bets showing, one backed with odds.
+  craps: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.chips = [1120, 940];
+    g.round = 3;
+    g.onInput(0, { type: 'bet', side: 'pass', amount: 100 });
+    g.onInput(1, { type: 'bet', side: 'dont', amount: 50 });
+    const seq = [0.5, 0.2, 0.8, 0.4];
+    g.rng = () => seq.shift() ?? 0.5;
+    g.onInput(g.shooter, { type: 'roll' });
+    await sleep(1800);
+    g.onInput(0, { type: 'odds', times: 1 });
+    g.onInput(1, { type: 'odds', times: 0 });
+    g.onInput(g.shooter, { type: 'roll' });
+    await sleep(1800);
+  },
   // Flags and Capitals: a flag up, Ben's wrong answer crossed off.
   'flags-capitals': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
