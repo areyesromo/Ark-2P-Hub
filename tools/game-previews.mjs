@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -140,6 +140,68 @@ const NUDGE = {
     g.onInput(1, { type: 'odds', times: 0 });
     g.onInput(g.shooter, { type: 'roll' });
     await sleep(1800);
+  },
+  // Lander Duel: both landers on their way down, engines lit.
+  'lander-duel': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'play'; w++) await sleep(100);
+    const memory = [{}, {}];
+    for (let k = 0; k < 120; k++) {
+      for (const slot of [0, 1]) {
+        const move = liveRoom.gameDef.bot(g.botView(slot), slot ? 'easy' : 'hard', Math.random, 0, memory[slot]);
+        if (move) g.onInput(slot, k > 110 ? { ...move, thrust: true } : move);
+      }
+      await sleep(33);
+    }
+  },
+  // Bubble Duel: a few shots in on both boards.
+  'bubble-duel': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'play'; w++) await sleep(100);
+    for (let k = 0; k < 7; k++) {
+      for (const slot of [0, 1]) {
+        const move = liveRoom.gameDef.bot(g.playerView(slot), 'hard');
+        if (move) g.onInput(slot, move);
+      }
+      await sleep(450);
+    }
+    await sleep(900);
+  },
+  // Darts: mid-turn, two darts in, aiming at the treble 20.
+  darts: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'aim'; w++) await sleep(100);
+    g.left = g.turn === 0 ? [121, 160] : [160, 121];
+    g.last[1 - g.turn] = [{ x: 0.02, y: -0.6, n: 20, mult: 3, score: 60, label: 'T20', good: true }, { x: -0.1, y: -0.45, n: 5, mult: 1, score: 5, label: '5', good: true }, { x: 0.05, y: -0.4, n: 20, mult: 1, score: 20, label: '20', good: true }];
+    g.darts = [{ x: 0.01, y: -0.61, n: 20, mult: 3, score: 60, label: 'T20', good: true }, { x: 0.08, y: -0.5, n: 1, mult: 1, score: 1, label: '1', good: true }];
+    g.aim = { x: 0, y: -0.6 };
+    g.ctx.update();
+    await sleep(500);
+  },
+  // Quiz Board: a clue up, Ana's wrong answer crossed off, Ben to steal.
+  'quiz-board': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'pick'; w++) await sleep(100);
+    g.cats.forEach((c, i) => { c.cells[0].used = true; c.cells[0].by = i % 2; if (i < 2) { c.cells[1].used = true; c.cells[1].by = 1 - (i % 2); } });
+    g.scores = [300, 400];
+    g.onInput(g.picker, { type: 'pick', col: 2, row: 2 });
+    const q = g.cats[2].cells[2].q;
+    g.onInput(0, { type: 'answer', choice: (q.correct + 1) % 4 });
+    await sleep(600);
+  },
+  // Map Pin: a reveal, both pins and the real spot.
+  'map-pin': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'aim'; w++) await sleep(100);
+    const p = g.places[0];
+    g.onInput(0, { type: 'pin', lat: Math.min(80, p.lat + 4), lon: p.lon - 6, lock: true });
+    g.onInput(1, { type: 'pin', lat: Math.max(-55, p.lat - 9), lon: p.lon + 14, lock: true });
+    await sleep(900);
   },
   // Flags and Capitals: a flag up, Ben's wrong answer crossed off.
   'flags-capitals': async () => {

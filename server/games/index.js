@@ -202,6 +202,16 @@ import flagsCapitals from './flags-capitals.js';
 import { flagsCapitalsBot } from './flags-capitals-bot.js';
 import craps from './craps.js';
 import { crapsBot } from './craps-bot.js';
+import mapPin from './map-pin.js';
+import { mapPinBot } from './map-pin-bot.js';
+import quizBoard from './quiz-board.js';
+import { quizBoardBot } from './quiz-board-bot.js';
+import darts from './darts.js';
+import { dartsBot } from './darts-bot.js';
+import bubbleDuel from './bubble-duel.js';
+import { bubbleDuelBot } from './bubble-duel-bot.js';
+import landerDuel from './lander-duel.js';
+import { landerDuelBot } from './lander-duel-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -591,6 +601,21 @@ const GAMES = [
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
   }),
+  withSetup({ ...landerDuel, bot: landerDuelBot, steers: true }, firstTo(ROUNDS_WON, [3, 2, 5])),
+  withSetup({ ...bubbleDuel, bot: bubbleDuelBot }, {
+    rounds: { title: 'Match', values: [2, 1, 3], label: (n) => (n === 1 ? 'One round' : 'First to ' + n + ' rounds') },
+  }),
+  withSetup({ ...darts, bot: dartsBot }, {
+    mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
+    legs: { title: 'Match', values: [1, 2, 3], label: (n) => (n === 1 ? 'One leg' : 'First to ' + n + ' legs') },
+  }),
+  withSetup({ ...quizBoard, bot: quizBoardBot }, {
+    size: { title: 'Board', values: [4, 5, 3], label: (n) => n + ' categories, ' + n * 4 + ' clues' },
+  }),
+  withSetup({ ...mapPin, bot: mapPinBot }, {
+    places: { title: 'Places', values: ['mix', 'city', 'landmark'], label: (k) => ({ mix: 'Cities and landmarks', city: 'Cities only', landmark: 'Landmarks only' })[k] },
+    rounds: { title: 'Rounds', values: [8, 5, 12], label: (n) => n + ' places' },
+  }),
   withSetup({ ...craps, bot: crapsBot }, {
     rounds: { title: 'Rounds', values: [10, 6, 14], label: (n) => n + ' rounds (the dice change hands each round)' },
   }),
@@ -683,7 +708,7 @@ const BOT_SOON = new Set([
 /** Fast action games: over the internet a moment's delay shows, so they're best in the same room. */
 const FAST = new Set([
   'pong', 'air-hockey', 'snake', 'tron', 'tanks', 'volley-blobs', 'brick-duel', 'asteroid-duel', 'rally-tennis', 'sumo',
-  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem',
+  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel',
 ]);
 
 /**

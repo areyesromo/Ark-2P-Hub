@@ -19,7 +19,6 @@ we discuss more. Take an idea off the list when it ships.
 | Idea | How it plays | Look |
 |---|---|---|
 | Hammer Bell | Swing (shake or a timed tap) to send the puck up the tower; ring the bell, best of three. | 3D base |
-| Darts | The hand sways like Archery but faster; three darts each, real dart scoring (doubles, trebles, bull). | 3D base |
 | Shuffleboard | Slide pucks down a table into the scoring zones, knocking the other's off. Curling's physics, short table. | 3D base |
 | Basket Shot | Swipe to shoot from spots round the arc; the hoop moves in the last round. | 3D art |
 | Paper Plane | Throw angle and power, then tilt (or buttons) to ride the wind; furthest wins. | 3D art |
@@ -72,7 +71,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel.
 
 # More full games
 
@@ -84,14 +83,11 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 | Pool (8-ball and 9-ball) | Pool | Aim and power on the phone, real ball physics, fouls and ball-in-hand. | 3D base, 3D art table |
 | Table Football | Foosball | Two rods each on the phone (slide to move, flick to kick). | 3D base |
 | Pinball Duel | Pinball | One table split in two: drain balls to the other side, flippers on the phone. | 2D |
-| Darts 501 | Darts | The full game: 501 down, finish on a double; the hand sways. | 3D base |
 | Basketball 1v1 | Street ball | Half court, first to 11; shoot, drive, block. | 3D art |
 | Dodgeball | Dodgeball | Throw, catch on time, dodge; three hits and out. | 2D |
-| Bubble Duel | Puzzle Bobble | Shoot bubbles, match three; drops send rows to the other. | 2D |
 | Gem Swap Duel | Match-3 | Swap gems; combos send blockers to the other's board. | 2D |
 | Maze Chase | Pac-Man | One runs eating dots, the other is the ghost; swap each round. | 2D |
 | Road Crossing Race | Frogger | Both cross the same roads and rivers; first to five crossings. | 2D, 3D base |
-| Lander Duel | Lunar Lander | Land softly on a pad with fuel to spare; wind and gravity change. | 2D |
 | Worm Artillery | Worms | Teams of three on a breakable island, weapons and wind. Bigger than Tank Duel. | 2D |
 | Horse Race Bets | Derby | Bet on a luck race with tips and odds; most money after six races. | 2D, 3D art |
 | Skee-Ball | Skee-ball | Roll up the ramp into the rings; nine balls each. | 3D base |
@@ -106,9 +102,7 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Quiz Board | Jeopardy-style board of categories and values; steal, a final wager. | 2D |
 | Money Ladder | Climb 15 questions with lifelines; walk away or risk it. Head-to-head ladders. | 2D |
-| Map Pin | Drop a pin on the world map for a city or landmark; nearest wins. | 2D |
 | Higher or Lower Stats | Which is bigger: populations, heights, box office. | 2D |
 
 ## Co-op

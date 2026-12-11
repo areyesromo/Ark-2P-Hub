@@ -1,0 +1,13 @@
+.bd-host { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: 1vh; padding: 1vh 2vw 2vh; box-sizing: border-box; }
+.bd-boards { flex: 1; min-height: 0; display: flex; gap: 4vw; justify-content: center; }
+.bd-side { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.8vh; max-width: 44vw; }
+.bd-stats { text-align: center; font-size: var(--fs-lg); }
+.bd-stats strong { font-size: 1.4em; margin: 0 0.4em; }
+.bd-stats small { color: var(--muted); font-size: var(--fs-md); }
+.bd-stats .bad { color: var(--bad); }
+.bd-arena { flex: 1; min-height: 0; }
+.bd-arena canvas.p1 { border-color: var(--p1); }
+.bd-arena canvas.p2 { border-color: var(--p2); }
+.bd-say { text-align: center; font-size: var(--fs-xl); min-height: 5vh; }
+.bd-big { font-size: var(--fs-2xl); font-weight: 800; margin: 3vh 0; }
+.bd-play { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
