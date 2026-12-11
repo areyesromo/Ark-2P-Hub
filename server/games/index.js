@@ -196,6 +196,8 @@ import slideRace from './slide-race.js';
 import { slideRaceBot } from './slide-race-bot.js';
 import silentCount from './silent-count.js';
 import { silentCountBot } from './silent-count-bot.js';
+import fireworksShow from './fireworks-show.js';
+import { fireworksShowBot } from './fireworks-show-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -584,6 +586,9 @@ const GAMES = [
   }),
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
+  }),
+  withSetup({ ...fireworksShow, bot: fireworksShowBot }, {
+    colours: { title: 'Colours', values: [5, 4], label: (n) => (n === 5 ? '5 colours (the full show, 25 cards)' : '4 colours (a shorter show, 20 cards)') },
   }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {

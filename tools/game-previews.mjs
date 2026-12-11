@@ -124,6 +124,8 @@ const NUDGE = {
   },
   // Slide Puzzle Race: both a few slides in.
   'slide-race': botMoves(8, 200),
+  // Fireworks Show: a few turns in, some fireworks going up.
+  'fireworks-show': botMoves(10, 200),
   // Silent Count: level 4, a few cards down in order.
   'silent-count': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

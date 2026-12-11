@@ -1,0 +1,57 @@
+.fw-host { display: flex; flex-direction: column; align-items: center; gap: 2vh; padding: 2.5vh 3vw; height: 100%; box-sizing: border-box; text-align: center; }
+.fw-top { display: flex; justify-content: space-between; width: 100%; font-size: var(--fs-xl); }
+.fw-card { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 5.2vw; height: 10vh; border-radius: var(--r-sm); border: 3px solid rgba(255, 255, 255, 0.25); color: #1a1a1a; font-weight: 800; box-sizing: border-box; }
+.fw-card b { font-size: 4.6vh; line-height: 1; }
+.fw-card i { font-style: normal; font-size: 2.4vh; }
+.fw-red { background: #e5484d; } .fw-yellow { background: #f5c63c; } .fw-green { background: #3fb871; }
+.fw-blue { background: #4a8fe7; } .fw-white { background: #f2f2f2; }
+.fw-back { background: repeating-linear-gradient(45deg, #2d2f4a 0 8px, #25263d 8px 16px); color: var(--text); }
+.fw-back.fw-red, .fw-back.fw-yellow, .fw-back.fw-green, .fw-back.fw-blue, .fw-back.fw-white { color: #1a1a1a; }
+.fw-back.fw-red { background: #e5484d; } .fw-back.fw-yellow { background: #f5c63c; } .fw-back.fw-green { background: #3fb871; }
+.fw-back.fw-blue { background: #4a8fe7; } .fw-back.fw-white { background: #f2f2f2; }
+.fw-empty { opacity: 0.35; border-style: dashed; }
+.fw-shows { display: flex; gap: 3vw; }
+.fw-show .fw-card { width: 9vw; height: 19vh; }
+.fw-show .fw-card b { font-size: 9vh; }
+.fw-show .fw-card i { font-size: 4vh; }
+.fw-card.done { box-shadow: 0 0 24px 6px rgba(255, 230, 120, 0.8); }
+.fw-line { min-height: 8vh; font-size: var(--fs-xl); }
+.fw-warn { color: var(--warn); font-size: var(--fs-lg); }
+.fw-big { font-size: var(--fs-2xl); font-weight: 800; }
+.fw-stars { font-size: 6vh; }
+.fw-seats { display: flex; gap: 3vw; width: 100%; justify-content: center; }
+.fw-seat { background: var(--panel); border: 2px solid var(--line); border-radius: var(--radius); padding: 1.2vh 1.2vw; }
+.fw-seat.p1.turn { border-color: var(--p1); } .fw-seat.p2.turn { border-color: var(--p2); }
+.fw-name { font-size: var(--fs-lg); font-weight: 700; margin-bottom: 1vh; }
+.fw-hand { display: flex; gap: 0.6vw; justify-content: center; }
+.fw-thrown { display: flex; flex-wrap: wrap; gap: 1vw; align-items: center; justify-content: center; font-size: var(--fs-md); }
+.fw-thrown-row { display: inline-flex; gap: 2px; }
+.fw-card.mini { width: 2.2vw; height: 4.4vh; border-width: 2px; }
+.fw-card.mini b { font-size: 2.2vh; } .fw-card.mini i { display: none; }
+
+.fw-phone { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 16px 16px; text-align: center; }
+.fw-ptop { display: flex; justify-content: space-between; font-size: var(--fs-md); }
+.fw-pshows { display: flex; justify-content: center; gap: 6px; }
+.fw-phone .fw-card { width: 52px; height: 72px; }
+.fw-phone .fw-card b { font-size: 28px; } .fw-phone .fw-card i { font-size: 14px; }
+.fw-phone .fw-card.mini { width: 38px; height: 50px; }
+.fw-phone .fw-card.mini b { font-size: 20px; }
+.fw-phone .fw-card.tiny { width: 30px; height: 36px; border-width: 2px; margin-top: 4px; }
+.fw-phone .fw-card.tiny b { font-size: 15px; } .fw-phone .fw-card.tiny i { font-size: 9px; }
+.fw-phone .fw-hand { gap: 6px; }
+.fw-slot { display: flex; flex-direction: column; align-items: center; }
+.fw-card.hit { outline: 4px solid var(--me); outline-offset: 2px; transform: translateY(-4px); }
+.fw-card.picked { outline: 4px solid var(--me); outline-offset: 2px; transform: translateY(-6px); }
+.fw-label { font-size: var(--fs-sm); margin-top: 6px; }
+.fw-pmsg { margin: 2px 0; }
+.fw-hints { display: flex; gap: 6px; justify-content: center; }
+.fw-hbtn { width: 48px; height: 44px; font-size: 20px; font-weight: 800; padding: 0; color: #1a1a1a; }
+.fw-hbtn:not(.fw-red):not(.fw-yellow):not(.fw-green):not(.fw-blue):not(.fw-white) { color: var(--text); }
+.fw-hbtn.on { outline: 3px solid var(--me); outline-offset: 2px; }
+.fw-hbtn:disabled { opacity: 0.25; }
+.fw-acts { display: flex; gap: 8px; }
+.fw-act { flex: 1; font-size: var(--fs-lg); padding: 14px 0; }
+.fw-said, .fw-tip { font-size: var(--fs-sm); margin: 2px 0; }
+.fw-host .fw-said { font-size: var(--fs-xl); margin: 0; }
+.fw-host .fw-seat .fw-card { width: 6.4vw; height: 13vh; }
+.fw-host .fw-seat .fw-card b { font-size: 6vh; }

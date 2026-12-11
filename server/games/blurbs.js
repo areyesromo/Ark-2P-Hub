@@ -100,6 +100,7 @@ export const BLURBS = {
   roulette: 'Same wheel, secret bets: most chips wins.',
   'slide-race': 'Same scrambled tiles: first to sort them wins.',
   'silent-count': 'No talking: play your cards in rising order.',
+  'fireworks-show': "See your partner's cards, never your own.",
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

@@ -8,6 +8,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 
 - 🧩 Slide Puzzle Race: the same scrambled sliding puzzle for both of you. First to put the tiles back in order wins, and the TV shows both boards.
 - 🤫 Silent Count: a co-op card game with no talking. Play all your cards onto one pile in rising order, without taking turns. Feel the moment!
+- 🎆 Fireworks Show: a co-op card game where you see your partner's cards but never your own. Give hints and play the colours in order, 1 to 5.
 
 ## 0.1.84
 
