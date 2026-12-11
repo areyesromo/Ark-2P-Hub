@@ -186,6 +186,8 @@ import sudokuRace from './sudoku-race.js';
 import { sudokuRaceBot } from './sudoku-race-bot.js';
 import pictureLogic from './picture-logic.js';
 import { pictureLogicBot } from './picture-logic-bot.js';
+import numbersRound from './numbers-round.js';
+import { numbersRoundBot } from './numbers-round-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -557,6 +559,10 @@ const GAMES = [
     size: { title: 'Picture', values: [10, 15], label: (n) => n + ' × ' + n },
     games: { title: 'Match', values: [1, 2], label: (n) => (n === 1 ? 'One puzzle' : 'First to two puzzles') },
     ...timer('timed', '900 s a puzzle (15 minutes)'),
+  }),
+  withSetup({ ...numbersRound, bot: numbersRoundBot }, {
+    rounds: { title: 'Rounds', values: [5, 3, 7], label: (n) => n + ' rounds, most points' },
+    ...timer('timed', '45 s a round'),
   }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {

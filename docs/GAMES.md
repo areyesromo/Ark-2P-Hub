@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (158)
+## Games (159)
 
-### ⚔️ Competitive (42)
+### ⚔️ Competitive (43)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -57,6 +57,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Colour Clues | `colour-clues` | One word for a secret colour; the other picks it from 160. A sharp clue and a sharp eye both score. | `server/games/colour-clues-bot.js`, `server/games/colour-clues-words.js`, `server/games/colour-clues.js`, `public/games/colour-clues/`, `test/colour-clues.test.js` |
 | Sudoku Race | `sudoku-race` | The same Sudoku on both phones, solved at once. A wrong number costs 5 seconds. First to fill the grid wins. | `server/games/sudoku-race-bot.js`, `server/games/sudoku-race.js`, `public/games/sudoku-race/`, `test/sudoku-race.test.js` |
 | Picture Logic | `picture-logic` | The same picture puzzle on both phones: the numbers say how many squares are filled in each line. First to fill the picture wins. | `server/games/picture-logic-bot.js`, `server/games/picture-logic.js`, `public/games/picture-logic/`, `test/picture-logic.test.js` |
+| Numbers Round | `numbers-round` | Six numbers, one target: add, take away, times and divide your way to it. Closer scores. | `server/games/numbers-round-bot.js`, `server/games/numbers-round.js`, `public/games/numbers-round/`, `test/numbers-round.test.js` |
 
 ### 🎲 Dice & Board (61)
 

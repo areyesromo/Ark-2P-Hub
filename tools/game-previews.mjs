@@ -90,6 +90,13 @@ const NUDGE = {
     });
     g.ctx.update();
   },
+  // Numbers Round: the numbers picked and both at work.
+  'numbers-round': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.onInput(0, { type: 'big', n: 2 });
+    g.onInput(1, { type: 'done' });
+  },
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

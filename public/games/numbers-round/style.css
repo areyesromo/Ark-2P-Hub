@@ -1,0 +1,47 @@
+/* Numbers Round: the target, the six numbers, and each of you (working, done, then your sums). */
+.nr-host { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 0.5rem 1rem; text-align: center; }
+.nr-top { display: flex; gap: 2rem; align-items: baseline; color: var(--muted); font-size: 1.2rem; }
+.nr-top b { color: var(--text); font-size: 1.4em; }
+.nr-target { font-size: 6rem; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.06em; padding: 0.1em 0.5em; border-radius: var(--radius); background: #10183a; color: #ffd84a; border: 3px solid #2c3a7a; line-height: 1.15; }
+.nr-target.wait { color: var(--muted); }
+.nr-tiles { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+.nr-tile { min-width: 4.6rem; padding: 0.4rem 0.6rem; border-radius: var(--r-md); background: #2563eb; color: #fff; font-size: 2.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.nr-tile.big { background: #7c3aed; }
+.nr-tile.blank { background: var(--panel); color: var(--muted); }
+.nr-clock { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+.nr-players { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; width: min(100%, 70rem); }
+.nr-player { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-height: 6rem; }
+.nr-player header { display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 900; }
+.nr-player .state { color: var(--muted); font-size: 1.2rem; }
+.nr-player .val { font-size: 2.2rem; font-weight: 900; }
+.nr-player .val small { font-size: 0.5em; color: var(--muted); font-weight: 700; }
+.nr-player .pts { color: var(--good); font-weight: 900; }
+.nr-steps { color: var(--text); font-size: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; justify-content: center; }
+.nr-way { color: var(--muted); font-size: 1.2rem; }
+.nr-way b { color: var(--text); }
+.nr-say { font-size: 1.6rem; font-weight: 800; }
+.nr-say .ark-result { font-size: 2.2rem; }
+
+/* ---- phone ---- */
+.nr-phone { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 8px 10px 12px; text-align: center; }
+.nr-phone .nr-target { font-size: 3rem; align-self: center; }
+.nr-ptop { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--fs-sm); }
+.nr-ptop b { color: var(--text); }
+.nr-msg { margin: 0; font-size: 1.1rem; min-height: 1.4em; }
+.nr-msg .won { color: var(--good); font-weight: 900; }
+.nr-msg .lost { color: var(--bad); font-weight: 900; }
+.nr-msg .big { font-size: 1.5rem; }
+.nr-ptiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nr-ptiles button { font-size: 1.7rem; font-weight: 900; padding: 12px 4px; background: #2563eb; color: #fff; border-color: transparent; }
+.nr-ptiles button.sel { background: var(--me); color: var(--on-bright); box-shadow: 0 0 0 3px var(--text); }
+.nr-ptiles button.near { outline: 3px solid #ffd84a; }
+.nr-ops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.nr-ops button { font-size: 1.8rem; font-weight: 900; padding: 8px 0; }
+.nr-ops button.on { background: var(--me); color: var(--on-bright); border-color: var(--me); }
+.nr-tools { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
+.nr-tools button { padding: 12px 4px; font-size: var(--fs-md); }
+.nr-psteps { color: var(--muted); font-size: 1rem; min-height: 1.3em; }
+.nr-best { font-size: 1.15rem; }
+.nr-best b { font-size: 1.3em; }
+.nr-pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.nr-pick button { font-size: 1.6rem; font-weight: 900; padding: 14px 0; }
