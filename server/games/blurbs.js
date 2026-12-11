@@ -98,6 +98,7 @@ export const BLURBS = {
   'numbers-round': 'Six numbers, one target: closest sum scores.',
   timeline: 'Put history in order. One slip loses the round.',
   roulette: 'Same wheel, secret bets: most chips wins.',
+  'slide-race': 'Same scrambled tiles: first to sort them wins.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

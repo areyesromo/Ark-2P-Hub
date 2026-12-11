@@ -192,6 +192,8 @@ import timeline from './timeline.js';
 import { timelineBot } from './timeline-bot.js';
 import roulette from './roulette.js';
 import { rouletteBot } from './roulette-bot.js';
+import slideRace from './slide-race.js';
+import { slideRaceBot } from './slide-race-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -572,6 +574,11 @@ const GAMES = [
   withSetup({ ...roulette, bot: rouletteBot }, {
     spins: { title: 'Spins', values: [10, 5, 15], label: (n) => n + ' spins, most chips' },
     ...timer('timed', '30 s to bet'),
+  }),
+  withSetup({ ...slideRace, bot: slideRaceBot }, {
+    size: { title: 'Puzzle', values: [4, 3], label: (n) => n + ' × ' + n + (n === 4 ? ' (15 tiles)' : ' (8 tiles)') },
+    ...firstTo('Puzzles to win', [2, 1, 3]),
+    ...timer('timed', '300 s a puzzle (5 minutes)'),
   }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {

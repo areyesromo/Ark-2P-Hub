@@ -122,6 +122,8 @@ const NUDGE = {
     g.onInput(1, { type: 'done' });
     await sleep(6500);
   },
+  // Slide Puzzle Race: both a few slides in.
+  'slide-race': botMoves(8, 200),
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

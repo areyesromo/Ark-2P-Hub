@@ -1,0 +1,25 @@
+/* Slide Puzzle Race: the solo Sliding Puzzle's board (loaded with it), one for each of you on the TV. */
+.sl-host { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; padding: 0.5rem 1rem; }
+.sl-side { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; min-width: 0; }
+.sl-side header { font-size: 1.5rem; font-weight: 900; display: flex; gap: 0.8rem; align-items: baseline; }
+.sl-side .slide-frame { width: min(36vw, 62vh); font-size: min(2.6vw, 4.4vh); }
+.sl-side.p1 .slide-frame { border-color: var(--p1); }
+.sl-side.p2 .slide-frame { border-color: var(--p2); }
+.sl-side .count { color: var(--muted); font-size: 1.1rem; }
+.sl-side .count strong { color: var(--text); }
+.sl-side.won .slide-frame { box-shadow: 0 0 0 4px var(--good); }
+.sl-mid { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; text-align: center; max-width: 13rem; }
+.sl-clock { font-size: 2.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.sl-note { color: var(--muted); font-size: 1.05rem; }
+.sl-say { font-size: 1.4rem; font-weight: 800; }
+.sl-say .ark-result { font-size: 1.9rem; }
+
+/* ---- phone ---- */
+.sl-phone { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 10px 12px 14px; text-align: center; }
+.sl-ptop { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--fs-sm); }
+.sl-ptop b { color: var(--text); }
+.sl-phone .slide-frame { width: 100%; font-size: 1.6rem; }
+.sl-msg { margin: 0; font-size: 1.1rem; min-height: 1.4em; }
+.sl-msg .won { color: var(--good); font-weight: 900; }
+.sl-msg .lost { color: var(--bad); font-weight: 900; }
+.sl-msg .big { font-size: 1.5rem; }

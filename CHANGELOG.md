@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.85
+
+- 🧩 Slide Puzzle Race: the same scrambled sliding puzzle for both of you. First to put the tiles back in order wins, and the TV shows both boards.
+
 ## 0.1.84
 
 - 🔢 Sudoku Race: the same Sudoku on both phones. First to fill it wins, and a wrong number locks your keypad for 5 seconds.

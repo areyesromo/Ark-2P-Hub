@@ -210,6 +210,11 @@
   "settings": "First to 2, 3 or 5 rounds, 30 s a card or no timer",
   "controls": "<strong>◀ ▶</strong> pick a gap in the row · <strong>A</strong> puts the card there"
  },
+ "slide-race": {
+  "rules": "The same scrambled sliding puzzle for both of you, each on your own board: slide the numbered tiles back into order, 1, 2, 3… with the gap at the bottom right. Tap a tile in line with the gap to slide it (and any between), swipe, or use a controller's D-pad. The TV shows both boards side by side, with how many slides each of you has made and how many tiles are home. First to finish takes the puzzle; first to 2 (or 1, or 3) wins. 4 × 4 (15 tiles) or 3 × 3 (8 tiles). After 5 minutes, more tiles in their place takes it. 🤖 Against the computer: it plans its way like a person, about a slide every 1.4 s on Easy with a looser plan, 0.8 s on Normal and under half a second on Hard. On your own? <strong>Sliding Puzzle</strong> in the 1 player lobby.",
+  "settings": "4 × 4 or 3 × 3, first to 1, 2 or 3 puzzles, 5 minutes a puzzle or no timer",
+  "controls": "<strong>D-pad</strong> slides a tile into the gap (the way you press)"
+ },
  "liars-dice": {
   "rules": "Your dice are hidden under a cup on your phone (the TV shows only how many each of you has). Take turns bidding how many of a face there are across *both* players' dice (\"three 5s\"): raise the count, or keep it and bid a higher face. Or call <strong>Liar!</strong>: the cups lift on the TV and both phones, and if there are fewer than bid, the bidder loses a die; otherwise the caller does. Ones are wild (they count as every face). Lose all your dice and you lose. Needs two phones (or one against the computer). Before the first match the TV plays a short example round (📖 How to play, a setting); during the game your phone explains each bid in plain words and shows the chance it's true. 🤖 Against the computer (one phone is enough): it only knows its own dice and plays the odds; Hard reads your bids and bluffs now and then.",
   "settings": "The how-to-play example round first, or skip it; 5, 3 or 4 dice each; ones wild or not"
