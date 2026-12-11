@@ -226,7 +226,7 @@ export class Darts {
 
 export default {
   id: 'darts',
-  music: 'chill',
+  music: 'casual',
   name: 'Darts',
   tagline: 'Aim, watch the sway, throw. 301, 501 (finish on a double) or Round the Clock.',
   create: (ctx) => new Darts(ctx),
