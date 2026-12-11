@@ -104,6 +104,7 @@ export const BLURBS = {
   'flags-capitals': 'Name the flag or the capital, first one wins.',
   craps: "Pass or Don't Pass: bet on every roll.",
   'map-pin': 'Drop your pin: nearer to the spot wins.',
+  'quiz-board': 'Pick a clue, steal their misses, wager big.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

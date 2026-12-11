@@ -204,6 +204,8 @@ import craps from './craps.js';
 import { crapsBot } from './craps-bot.js';
 import mapPin from './map-pin.js';
 import { mapPinBot } from './map-pin-bot.js';
+import quizBoard from './quiz-board.js';
+import { quizBoardBot } from './quiz-board-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -592,6 +594,9 @@ const GAMES = [
   }),
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
+  }),
+  withSetup({ ...quizBoard, bot: quizBoardBot }, {
+    size: { title: 'Board', values: [4, 5, 3], label: (n) => n + ' categories, ' + n * 4 + ' clues' },
   }),
   withSetup({ ...mapPin, bot: mapPinBot }, {
     places: { title: 'Places', values: ['mix', 'city', 'landmark'], label: (k) => ({ mix: 'Cities and landmarks', city: 'Cities only', landmark: 'Landmarks only' })[k] },

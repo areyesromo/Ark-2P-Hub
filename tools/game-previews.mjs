@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -140,6 +140,18 @@ const NUDGE = {
     g.onInput(1, { type: 'odds', times: 0 });
     g.onInput(g.shooter, { type: 'roll' });
     await sleep(1800);
+  },
+  // Quiz Board: a clue up, Ana's wrong answer crossed off, Ben to steal.
+  'quiz-board': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'pick'; w++) await sleep(100);
+    g.cats.forEach((c, i) => { c.cells[0].used = true; c.cells[0].by = i % 2; if (i < 2) { c.cells[1].used = true; c.cells[1].by = 1 - (i % 2); } });
+    g.scores = [300, 400];
+    g.onInput(g.picker, { type: 'pick', col: 2, row: 2 });
+    const q = g.cats[2].cells[2].q;
+    g.onInput(0, { type: 'answer', choice: (q.correct + 1) % 4 });
+    await sleep(600);
   },
   // Map Pin: a reveal, both pins and the real spot.
   'map-pin': async () => {

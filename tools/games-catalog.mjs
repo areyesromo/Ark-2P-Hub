@@ -14,6 +14,7 @@ export const IDEAS_MARK = '<!-- ideas: hand-written below this line, kept when t
 const CATEGORY = { competitive: '⚔️ Competitive', board: '🎲 Dice & Board', casual: '🤝 Co-op & casual', arcade: '👤 Solo: 🕹️ Arcade', puzzle: '👤 Solo: 🧩 Puzzle', brain: '👤 Solo: 🧠 Brain' };
 // Helper files a game uses that don't start with its id.
 const EXTRA = {
+  'quiz-board': ['server/games/quiz-questions.js'],
   'slide-race': ['server/solo/games/slide.js', 'public/games/slide/'],
   'sudoku-race': ['server/solo/games/sudoku.js', 'public/games/sudoku/'],
   'picture-logic': ['server/solo/games/nonogram.js', 'public/games/nonogram/'],

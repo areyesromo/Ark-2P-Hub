@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.86
 
 - 📍 Map Pin: a city or a landmark, and you both drop a secret pin on the world map. The nearer pin takes the round.
+- ❓ Quiz Board: a quiz show for two. Pick clues off the board, answer first, steal the other's misses, then wager on the final clue.
 
 ## 0.1.85
 
