@@ -202,6 +202,8 @@ import flagsCapitals from './flags-capitals.js';
 import { flagsCapitalsBot } from './flags-capitals-bot.js';
 import craps from './craps.js';
 import { crapsBot } from './craps-bot.js';
+import mapPin from './map-pin.js';
+import { mapPinBot } from './map-pin-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -590,6 +592,10 @@ const GAMES = [
   }),
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
+  }),
+  withSetup({ ...mapPin, bot: mapPinBot }, {
+    places: { title: 'Places', values: ['mix', 'city', 'landmark'], label: (k) => ({ mix: 'Cities and landmarks', city: 'Cities only', landmark: 'Landmarks only' })[k] },
+    rounds: { title: 'Rounds', values: [8, 5, 12], label: (n) => n + ' places' },
   }),
   withSetup({ ...craps, bot: crapsBot }, {
     rounds: { title: 'Rounds', values: [10, 6, 14], label: (n) => n + ' rounds (the dice change hands each round)' },
