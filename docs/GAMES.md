@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (160)
+## Games (161)
 
 ### ⚔️ Competitive (44)
 
@@ -55,12 +55,12 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 | Price Guess | `price-guess` | A made-up shop item and its extras: what does it cost? Nearest without going over takes the round. | `server/games/price-guess-bot.js`, `server/games/price-guess-items.js`, `server/games/price-guess.js`, `public/games/price-guess/`, `test/price-guess.test.js` |
 | Colour Clues | `colour-clues` | One word for a secret colour; the other picks it from 160. A sharp clue and a sharp eye both score. | `server/games/colour-clues-bot.js`, `server/games/colour-clues-words.js`, `server/games/colour-clues.js`, `public/games/colour-clues/`, `test/colour-clues.test.js` |
-| Sudoku Race | `sudoku-race` | The same Sudoku on both phones, solved at once. A wrong number costs 5 seconds. First to fill the grid wins. | `server/games/sudoku-race-bot.js`, `server/games/sudoku-race.js`, `public/games/sudoku-race/`, `test/sudoku-race.test.js` |
-| Picture Logic | `picture-logic` | The same picture puzzle on both phones: the numbers say how many squares are filled in each line. First to fill the picture wins. | `server/games/picture-logic-bot.js`, `server/games/picture-logic.js`, `public/games/picture-logic/`, `test/picture-logic.test.js` |
+| Sudoku Race | `sudoku-race` | The same Sudoku on both phones, solved at once. A wrong number costs 5 seconds. First to fill the grid wins. | `server/games/sudoku-race-bot.js`, `server/games/sudoku-race.js`, `server/solo/games/sudoku.js`, `public/games/sudoku/`, `public/games/sudoku-race/`, `test/sudoku-race.test.js` |
+| Picture Logic | `picture-logic` | The same picture puzzle on both phones: the numbers say how many squares are filled in each line. First to fill the picture wins. | `server/games/picture-logic-bot.js`, `server/games/picture-logic.js`, `server/solo/games/nonogram.js`, `public/games/nonogram/`, `public/games/picture-logic/`, `test/picture-logic.test.js` |
 | Numbers Round | `numbers-round` | Six numbers, one target: add, take away, times and divide your way to it. Closer scores. | `server/games/numbers-round-bot.js`, `server/games/numbers-round.js`, `public/games/numbers-round/`, `test/numbers-round.test.js` |
 | Timeline | `timeline` | Take turns putting events, inventions and films in order. One in the wrong place and the round is your rival's. | `server/games/timeline-bot.js`, `server/games/timeline-events.js`, `server/games/timeline.js`, `public/games/timeline/`, `test/timeline.test.js` |
 
-### 🎲 Dice & Board (61)
+### 🎲 Dice & Board (62)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -109,6 +109,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | War | `war` | Turn over a card, the higher takes both. A tie is war! Win every card to win. | `server/games/war-bot.js`, `server/games/war.js`, `public/games/war/`, `test/war.test.js` |
 | Slots Duel | `slots` | One machine, ten pulls each. Hold the reels you like and spin the rest. Most chips wins. | `server/games/slots-bot.js`, `server/games/slots.js`, `public/games/slots/`, `test/slots.test.js` |
 | Pinochle | `pinochle` | The two-handed classic: take tricks to lay down melds while the stock lasts, then fight for the aces, tens and kings. First to 1000. | `server/games/pinochle-bot.js`, `server/games/pinochle.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/pinochle/`, `test/pinochle.test.js` |
+| Roulette | `roulette` | One wheel, both betting on the same spin, in secret. Most chips after ten spins wins. | `server/games/roulette-bot.js`, `server/games/roulette.js`, `public/games/roulette/`, `test/roulette.test.js` |
 | Cheat | `cheat` | Lay cards face down and say what they are. Lie when you must, call "Cheat!" when they do. First to empty their hand wins. | `server/games/cheat-bot.js`, `server/games/cheat.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/cheat/`, `test/cheat.test.js` |
 | Card Golf | `card-golf` | Six cards face down: swap and turn them up to get the lowest score. Twos are minus two, pairs in a column cancel. | `server/games/card-golf-bot.js`, `server/games/card-golf.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/card-golf/`, `test/card-golf.test.js` |
 | Palace Letters | `palace-letters` | One card in your hand, sixteen in the deck. Guess, peek, duel and swap to knock the other out, or hold the highest card at the end. | `server/games/palace-letters-bot.js`, `server/games/palace-letters.js`, `public/games/palace-letters/`, `test/palace-letters.test.js` |

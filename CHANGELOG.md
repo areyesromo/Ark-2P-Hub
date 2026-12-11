@@ -10,6 +10,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🖼️ Picture Logic: a nonogram race. The same picture puzzle on both phones, worked out from the numbers; a wrong square locks you out for 5 seconds.
 - 🧮 Numbers Round: six numbers and a target. Add, take away, times and divide your way to it on your phone; the closer of you scores.
 - 📅 Timeline: take turns putting events, inventions and films in order. Put one in the wrong place and the round is your rival's.
+- 🎡 Roulette: one wheel, and you both bet on the same spin in secret. Most chips after ten spins wins.
 
 ## 0.1.83
 

@@ -108,6 +108,20 @@ const NUDGE = {
       g.nextTurn();
     }
   },
+  // Roulette: a spin landed, both bets showing.
+  roulette: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.chips = [1150, 880];
+    g.spin = 4;
+    g.history = [17, 0, 32];
+    g.onInput(0, { type: 'bet', spot: 'n17', amount: 50 });
+    g.onInput(0, { type: 'bet', spot: 'red', amount: 100 });
+    g.onInput(1, { type: 'bet', spot: 'odd', amount: 100 });
+    g.onInput(0, { type: 'done' });
+    g.onInput(1, { type: 'done' });
+    await sleep(6500);
+  },
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
