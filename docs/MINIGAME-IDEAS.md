@@ -73,7 +73,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals.
 
 # More full games
 
@@ -110,7 +110,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 | Quiz Board | Jeopardy-style board of categories and values; steal, a final wager. | 2D |
 | Money Ladder | Climb 15 questions with lifelines; walk away or risk it. Head-to-head ladders. | 2D |
 | Map Pin | Drop a pin on the world map for a city or landmark; nearest wins. | 2D |
-| Flags and Capitals | Fast rounds of flags, capitals, shapes of countries. | 2D |
 | Higher or Lower Stats | Which is bigger: populations, heights, box office. | 2D |
 
 ## Co-op

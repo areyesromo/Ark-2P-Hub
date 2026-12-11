@@ -198,6 +198,8 @@ import silentCount from './silent-count.js';
 import { silentCountBot } from './silent-count-bot.js';
 import fireworksShow from './fireworks-show.js';
 import { fireworksShowBot } from './fireworks-show-bot.js';
+import flagsCapitals from './flags-capitals.js';
+import { flagsCapitalsBot } from './flags-capitals-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -586,6 +588,10 @@ const GAMES = [
   }),
   withSetup({ ...silentCount, bot: silentCountBot }, {
     levels: { title: 'Levels', values: [10, 6, 8, 12], label: (n) => n + ' levels' },
+  }),
+  withSetup({ ...flagsCapitals, bot: flagsCapitalsBot }, {
+    quiz: { title: 'Questions on', values: ['mix', 'flags', 'capitals'], label: (k) => ({ mix: 'Flags and capitals, mixed', flags: 'Flags only', capitals: 'Capitals only' })[k] },
+    questions: { title: 'Questions', values: [10, 15, 20], label: (n) => n + ' questions' },
   }),
   withSetup({ ...fireworksShow, bot: fireworksShowBot }, {
     colours: { title: 'Colours', values: [5, 4], label: (n) => (n === 5 ? '5 colours (the full show, 25 cards)' : '4 colours (a shorter show, 20 cards)') },

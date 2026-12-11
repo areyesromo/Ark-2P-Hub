@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (164)
+## Games (165)
 
-### ⚔️ Competitive (45)
+### ⚔️ Competitive (46)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -60,6 +60,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Numbers Round | `numbers-round` | Six numbers, one target: add, take away, times and divide your way to it. Closer scores. | `server/games/numbers-round-bot.js`, `server/games/numbers-round.js`, `public/games/numbers-round/`, `test/numbers-round.test.js` |
 | Timeline | `timeline` | Take turns putting events, inventions and films in order. One in the wrong place and the round is your rival's. | `server/games/timeline-bot.js`, `server/games/timeline-events.js`, `server/games/timeline.js`, `public/games/timeline/`, `test/timeline.test.js` |
 | Slide Puzzle Race | `slide-race` | The same scrambled sliding puzzle for both of you. First to put the tiles back in order wins. | `server/games/slide-race-bot.js`, `server/games/slide-race.js`, `server/solo/games/slide.js`, `public/games/slide/`, `public/games/slide-race/`, `test/slide-race.test.js` |
+| Flags and Capitals | `flags-capitals` | A fast geography quiz: name the flag, the capital or the country. First right answer takes the point. | `server/games/flags-capitals-bot.js`, `server/games/flags-capitals-data.js`, `server/games/flags-capitals.js`, `public/games/flags-capitals/`, `test/flags-capitals.test.js` |
 
 ### 🎲 Dice & Board (62)
 
