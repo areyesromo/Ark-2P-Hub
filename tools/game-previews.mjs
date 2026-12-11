@@ -97,6 +97,17 @@ const NUDGE = {
     g.onInput(0, { type: 'big', n: 2 });
     g.onInput(1, { type: 'done' });
   },
+  // Timeline: a row a few cards long.
+  timeline: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let k = 0; k < 6; k++) {
+      let at = 0;
+      while (at < g.row.length && !g.fits(g.card, at)) at++;
+      g.onInput(g.turn, { type: 'place', at });
+      g.nextTurn();
+    }
+  },
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

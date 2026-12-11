@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (159)
+## Games (160)
 
-### ⚔️ Competitive (43)
+### ⚔️ Competitive (44)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -58,6 +58,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Sudoku Race | `sudoku-race` | The same Sudoku on both phones, solved at once. A wrong number costs 5 seconds. First to fill the grid wins. | `server/games/sudoku-race-bot.js`, `server/games/sudoku-race.js`, `public/games/sudoku-race/`, `test/sudoku-race.test.js` |
 | Picture Logic | `picture-logic` | The same picture puzzle on both phones: the numbers say how many squares are filled in each line. First to fill the picture wins. | `server/games/picture-logic-bot.js`, `server/games/picture-logic.js`, `public/games/picture-logic/`, `test/picture-logic.test.js` |
 | Numbers Round | `numbers-round` | Six numbers, one target: add, take away, times and divide your way to it. Closer scores. | `server/games/numbers-round-bot.js`, `server/games/numbers-round.js`, `public/games/numbers-round/`, `test/numbers-round.test.js` |
+| Timeline | `timeline` | Take turns putting events, inventions and films in order. One in the wrong place and the round is your rival's. | `server/games/timeline-bot.js`, `server/games/timeline-events.js`, `server/games/timeline.js`, `public/games/timeline/`, `test/timeline.test.js` |
 
 ### 🎲 Dice & Board (61)
 

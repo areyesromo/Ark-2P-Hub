@@ -188,6 +188,8 @@ import pictureLogic from './picture-logic.js';
 import { pictureLogicBot } from './picture-logic-bot.js';
 import numbersRound from './numbers-round.js';
 import { numbersRoundBot } from './numbers-round-bot.js';
+import timeline from './timeline.js';
+import { timelineBot } from './timeline-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -564,6 +566,7 @@ const GAMES = [
     rounds: { title: 'Rounds', values: [5, 3, 7], label: (n) => n + ' rounds, most points' },
     ...timer('timed', '45 s a round'),
   }),
+  withSetup({ ...timeline, bot: timelineBot }, { ...firstTo('Rounds to win', [3, 2, 5]), ...timer('timed', '30 s a card') }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {
     holes: { title: 'Holes', values: [5, 3, 9], label: (n) => `${n} holes, lowest total` },

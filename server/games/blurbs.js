@@ -96,6 +96,7 @@ export const BLURBS = {
   'sudoku-race': 'One Sudoku, two phones: first to fill it wins.',
   'picture-logic': 'One picture puzzle, two phones: first to fill it.',
   'numbers-round': 'Six numbers, one target: closest sum scores.',
+  timeline: 'Put history in order. One slip loses the round.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
