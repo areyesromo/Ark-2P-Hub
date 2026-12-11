@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (161)
+## Games (166)
 
-### ⚔️ Competitive (44)
+### ⚔️ Competitive (47)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -59,6 +59,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Picture Logic | `picture-logic` | The same picture puzzle on both phones: the numbers say how many squares are filled in each line. First to fill the picture wins. | `server/games/picture-logic-bot.js`, `server/games/picture-logic.js`, `server/solo/games/nonogram.js`, `public/games/nonogram/`, `public/games/picture-logic/`, `test/picture-logic.test.js` |
 | Numbers Round | `numbers-round` | Six numbers, one target: add, take away, times and divide your way to it. Closer scores. | `server/games/numbers-round-bot.js`, `server/games/numbers-round.js`, `public/games/numbers-round/`, `test/numbers-round.test.js` |
 | Timeline | `timeline` | Take turns putting events, inventions and films in order. One in the wrong place and the round is your rival's. | `server/games/timeline-bot.js`, `server/games/timeline-events.js`, `server/games/timeline.js`, `public/games/timeline/`, `test/timeline.test.js` |
+| Slide Puzzle Race | `slide-race` | The same scrambled sliding puzzle for both of you. First to put the tiles back in order wins. | `server/games/slide-race-bot.js`, `server/games/slide-race.js`, `server/solo/games/slide.js`, `public/games/slide/`, `public/games/slide-race/`, `test/slide-race.test.js` |
+| Craps | `craps` | Take turns with the dice and bet on every roll: Pass or Don't Pass, then back it with odds. More chips wins. | `server/games/craps-bot.js`, `server/games/craps.js`, `public/games/craps/`, `test/craps.test.js` |
+| Flags and Capitals | `flags-capitals` | A fast geography quiz: name the flag, the capital or the country. First right answer takes the point. | `server/games/flags-capitals-bot.js`, `server/games/flags-capitals-data.js`, `server/games/flags-capitals.js`, `public/games/flags-capitals/`, `test/flags-capitals.test.js` |
 
 ### 🎲 Dice & Board (62)
 
@@ -127,7 +130,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Canasta | `canasta` | Meld your cards by rank, build canastas of seven, and take the pile when it pays. | `server/games/canasta-bot.js`, `server/games/canasta.js`, `public/games/canasta/`, `test/canasta.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
-### 🤝 Co-op & casual (8)
+### 🤝 Co-op & casual (10)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -138,6 +141,8 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Bomb Squad | `bomb-squad` | Co-op: one of you has a bomb on your phone, the other has the manual (new rules every bomb). Talk it through and defuse it before the timer runs out. Swap every bomb. | `server/games/bomb-squad-modules.js`, `server/games/bomb-squad.js`, `public/games/bomb-squad/`, `test/bomb-squad.test.js` |
 | Marble Maze | `marble-maze` | Co-op 3D: tilt the board together to roll the marble to the goal. One of you tilts left and right, the other forwards and back. Mind the holes! | `server/games/marble-maze-bot.js`, `server/games/marble-maze.js`, `public/games/marble-maze/`, `test/marble-maze.test.js` |
 | Mind Meld | `mind-meld` | Co-op: one of you secretly sees a spot on a scale (Cold ↔ Hot) and gives a clue; the other turns the dial to it. Closer means more stars. | `server/games/mind-meld.js`, `public/games/mind-meld/`, `test/mind-meld.test.js` |
+| Silent Count | `silent-count` | Co-op, no talking: play all your cards onto one pile in rising order, without taking turns. Feel the moment. | `server/games/silent-count-bot.js`, `server/games/silent-count.js`, `public/games/silent-count/`, `test/silent-count.test.js` |
+| Fireworks Show | `fireworks-show` | Co-op: you see your partner's cards but never your own. Hint, and play the colours in order, 1 to 5. | `server/games/fireworks-show-bot.js`, `server/games/fireworks-show.js`, `public/games/fireworks-show/`, `test/fireworks-show.test.js` |
 | Sketch & Guess | `sketch-guess` | One of you draws a secret word on your phone, the other guesses. Play as a team and collect stars. 6 rounds. | `server/games/sketch-guess.js`, `server/games/sketch-words.js`, `public/games/sketch-guess/`, `test/sketch-guess.test.js`, `test/sounds.test.js` |
 
 ### 👤 Solo: 🕹️ Arcade (11)

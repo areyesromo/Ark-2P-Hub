@@ -46,7 +46,6 @@ Eights does). Never make up a card at random. Famous trademarked names get our o
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Craps | Take turns as the shooter, the other bets with or against. | 3D base dice |
 
 ## Card games
 
@@ -73,7 +72,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps.
 
 # More full games
 
@@ -101,7 +100,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Slide Puzzle Race | Same scrambled 15-puzzle; fewest moves or first done. (Slide Puzzle is a solo game now: reuse it.) | 2D |
 | Spot the Change | Two pictures, tap the differences first. | 2D |
 
 ## Quiz formats (reuse the quiz questions)
@@ -111,7 +109,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 | Quiz Board | Jeopardy-style board of categories and values; steal, a final wager. | 2D |
 | Money Ladder | Climb 15 questions with lifelines; walk away or risk it. Head-to-head ladders. | 2D |
 | Map Pin | Drop a pin on the world map for a city or landmark; nearest wins. | 2D |
-| Flags and Capitals | Fast rounds of flags, capitals, shapes of countries. | 2D |
 | Higher or Lower Stats | Which is bigger: populations, heights, box office. | 2D |
 
 ## Co-op
@@ -120,8 +117,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 |---|---|---|
 | Heist | One sees the cameras and map, the other moves through; talk your way in and out. | 2D, 3D art |
 | Starship Crew | One pilots, one shoots and fixes; survive the waves. | 2D, 3D base |
-| Silent Count | The Mind-style: play numbered cards in rising order with no talking. | 2D |
-| Fireworks Show | Hanabi-style: you see each other's cards, not your own; build the colours in order. | 2D |
 | Outbreak (Pandemic-style) | Travel a world map treating outbreaks before they spread; find four cures together. The computer plays the other role when you're on your own. | 2D |
 | Tandem Bike | Each pedals one side and leans; ride the course together. | 3D art |
 

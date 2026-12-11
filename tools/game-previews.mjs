@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -121,6 +121,46 @@ const NUDGE = {
     g.onInput(0, { type: 'done' });
     g.onInput(1, { type: 'done' });
     await sleep(6500);
+  },
+  // Slide Puzzle Race: both a few slides in.
+  'slide-race': botMoves(8, 200),
+  // Craps: the point's on, both bets showing, one backed with odds.
+  craps: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.chips = [1120, 940];
+    g.round = 3;
+    g.onInput(0, { type: 'bet', side: 'pass', amount: 100 });
+    g.onInput(1, { type: 'bet', side: 'dont', amount: 50 });
+    const seq = [0.5, 0.2, 0.8, 0.4];
+    g.rng = () => seq.shift() ?? 0.5;
+    g.onInput(g.shooter, { type: 'roll' });
+    await sleep(1800);
+    g.onInput(0, { type: 'odds', times: 1 });
+    g.onInput(1, { type: 'odds', times: 0 });
+    g.onInput(g.shooter, { type: 'roll' });
+    await sleep(1800);
+  },
+  // Flags and Capitals: a flag up, Ben's wrong answer crossed off.
+  'flags-capitals': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    const k = g.questions.findIndex((q) => q.kind === 'flag');
+    [g.questions[0], g.questions[k]] = [g.questions[k], g.questions[0]];
+    await sleep(3000);
+    g.onInput(1, { type: 'answer', choice: (g.questions[g.index].correct + 1) % 4 });
+  },
+  // Fireworks Show: a few turns in, some fireworks going up.
+  'fireworks-show': botMoves(10, 200),
+  // Silent Count: level 4, a few cards down in order.
+  'silent-count': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.nextLevel(); g.nextLevel(); g.nextLevel();
+    g.onInput(0, { type: 'ready' });
+    g.onInput(1, { type: 'ready' });
+    for (let i = 0; i < 3; i++) g.onInput(g.hands[0][0] < g.hands[1][0] ? 0 : 1, { type: 'play' });
+    await sleep(600);
   },
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {

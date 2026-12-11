@@ -4,6 +4,14 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.85
+
+- 🧩 Slide Puzzle Race: the same scrambled sliding puzzle for both of you. First to put the tiles back in order wins, and the TV shows both boards.
+- 🤫 Silent Count: a co-op card game with no talking. Play all your cards onto one pile in rising order, without taking turns. Feel the moment!
+- 🎆 Fireworks Show: a co-op card game where you see your partner's cards but never your own. Give hints and play the colours in order, 1 to 5.
+- 🌍 Flags and Capitals: a fast geography quiz. Name the flag, the capital or the country. The first right answer takes the point, and a wrong one locks you out.
+- 🎲 Craps: take turns with the dice and bet on every roll, Pass or Don't Pass, then back it with odds. More chips wins. In 🃏 Cards & Casino.
+
 ## 0.1.84
 
 - 🔢 Sudoku Race: the same Sudoku on both phones. First to fill it wins, and a wrong number locks your keypad for 5 seconds.
