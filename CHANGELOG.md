@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.84
+
+- 🔢 Sudoku Race: the same Sudoku on both phones. First to fill it wins, and a wrong number locks your keypad for 5 seconds.
+
 ## 0.1.83
 
 - ⚔️ War: turn a card each, the higher takes both, and a tie is WAR! A classic for little ones (or pick from your top three).

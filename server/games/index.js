@@ -182,6 +182,8 @@ import colourClues from './colour-clues.js';
 import { colourCluesBot } from './colour-clues-bot.js';
 import pinochle from './pinochle.js';
 import { pinochleBot } from './pinochle-bot.js';
+import sudokuRace from './sudoku-race.js';
+import { sudokuRaceBot } from './sudoku-race-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -543,6 +545,11 @@ const GAMES = [
   withSetup({ ...pinochle, bot: pinochleBot }, {
     target: { title: 'Game', values: [1000, 500], label: (n) => (n === 1000 ? 'First to 1000' : 'Quick: first to 500') },
     ...timer('timed', '25 s a card, 20 s to meld'),
+  }),
+  withSetup({ ...sudokuRace, bot: sudokuRaceBot }, {
+    level: { title: 'Puzzle', values: ['easy', 'medium', 'hard'], label: (v) => ({ easy: 'Easy (40 given)', medium: 'Medium (32 given)', hard: 'Hard (26 given)' })[v] },
+    games: { title: 'Match', values: [1, 2], label: (n) => (n === 1 ? 'One puzzle' : 'First to two puzzles') },
+    ...timer('timed', '900 s a puzzle (15 minutes)'),
   }),
   withSetup({ ...cheat, bot: cheatBot }, { ...firstTo('Rounds to win', [2, 1, 3]), ...timer('timed', '30 s a turn') }),
   withSetup({ ...cardGolf, bot: cardGolfBot }, {

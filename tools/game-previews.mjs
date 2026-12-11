@@ -70,6 +70,16 @@ const NUDGE = {
   'price-guess': botMoves(3, 1000),
   'colour-clues': botMoves(2, 1000),
   'pinochle': botMoves(9, 1000),
+  // Sudoku Race: both well into the puzzle (some squares filled from the answer).
+  'sudoku-race': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.solution.forEach((n, i) => {
+      if (!g.given[i] && i % 3 !== 1) g.grids[0][i] = n;
+      if (!g.given[i] && i % 2 === 0 && i < 60) g.grids[1][i] = n;
+    });
+    g.ctx.update();
+  },
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);

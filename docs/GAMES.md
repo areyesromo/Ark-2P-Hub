@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (156)
+## Games (157)
 
-### ⚔️ Competitive (40)
+### ⚔️ Competitive (41)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -55,6 +55,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Odd or Even | `odd-even` | Show one to five fingers in secret. Odd total, a point to Odd; even, to Even. Guess their hand. First to 5. | `server/games/odd-even.js`, `server/games/guess-bots.js`, `public/games/odd-even/`, `test/odd-even.test.js` |
 | Price Guess | `price-guess` | A made-up shop item and its extras: what does it cost? Nearest without going over takes the round. | `server/games/price-guess-bot.js`, `server/games/price-guess-items.js`, `server/games/price-guess.js`, `public/games/price-guess/`, `test/price-guess.test.js` |
 | Colour Clues | `colour-clues` | One word for a secret colour; the other picks it from 160. A sharp clue and a sharp eye both score. | `server/games/colour-clues-bot.js`, `server/games/colour-clues-words.js`, `server/games/colour-clues.js`, `public/games/colour-clues/`, `test/colour-clues.test.js` |
+| Sudoku Race | `sudoku-race` | The same Sudoku on both phones, solved at once. A wrong number costs 5 seconds. First to fill the grid wins. | `server/games/sudoku-race-bot.js`, `server/games/sudoku-race.js`, `public/games/sudoku-race/`, `test/sudoku-race.test.js` |
 
 ### 🎲 Dice & Board (61)
 
