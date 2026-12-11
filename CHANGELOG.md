@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.84
 
 - 🔢 Sudoku Race: the same Sudoku on both phones. First to fill it wins, and a wrong number locks your keypad for 5 seconds.
+- 🖼️ Picture Logic: a nonogram race. The same picture puzzle on both phones, worked out from the numbers; a wrong square locks you out for 5 seconds.
 
 ## 0.1.83
 

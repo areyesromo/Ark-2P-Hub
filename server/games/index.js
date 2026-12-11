@@ -184,6 +184,8 @@ import pinochle from './pinochle.js';
 import { pinochleBot } from './pinochle-bot.js';
 import sudokuRace from './sudoku-race.js';
 import { sudokuRaceBot } from './sudoku-race-bot.js';
+import pictureLogic from './picture-logic.js';
+import { pictureLogicBot } from './picture-logic-bot.js';
 import { blackjackBot } from './blackjack-bot.js';
 import fiveLetters from './five-letters.js';
 import { fiveLettersBot } from './five-letters-bot.js';
@@ -548,6 +550,11 @@ const GAMES = [
   }),
   withSetup({ ...sudokuRace, bot: sudokuRaceBot }, {
     level: { title: 'Puzzle', values: ['easy', 'medium', 'hard'], label: (v) => ({ easy: 'Easy (40 given)', medium: 'Medium (32 given)', hard: 'Hard (26 given)' })[v] },
+    games: { title: 'Match', values: [1, 2], label: (n) => (n === 1 ? 'One puzzle' : 'First to two puzzles') },
+    ...timer('timed', '900 s a puzzle (15 minutes)'),
+  }),
+  withSetup({ ...pictureLogic, bot: pictureLogicBot }, {
+    size: { title: 'Picture', values: [10, 15], label: (n) => n + ' × ' + n },
     games: { title: 'Match', values: [1, 2], label: (n) => (n === 1 ? 'One puzzle' : 'First to two puzzles') },
     ...timer('timed', '900 s a puzzle (15 minutes)'),
   }),

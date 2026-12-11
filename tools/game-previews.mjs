@@ -80,6 +80,16 @@ const NUDGE = {
     });
     g.ctx.update();
   },
+  // Picture Logic: both some way in (the TV shows only how far).
+  'picture-logic': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    g.picture.forEach((on, i) => {
+      if (on && i < 62) g.cells[0][i] = 1;
+      if (on && i < 35) g.cells[1][i] = 1;
+    });
+    g.ctx.update();
+  },
   // Number Tiles: a few sets already down (taken from the pool), then a couple of turns.
   'number-tiles': async () => {
     for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
