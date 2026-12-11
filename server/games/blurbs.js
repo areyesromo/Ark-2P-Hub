@@ -106,6 +106,7 @@ export const BLURBS = {
   'map-pin': 'Drop your pin: nearer to the spot wins.',
   'quiz-board': 'Pick a clue, steal their misses, wager big.',
   darts: 'Time your throw with the sway. 301 or 501.',
+  'bubble-duel': "Pop bubbles; drop them on your rival's board.",
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

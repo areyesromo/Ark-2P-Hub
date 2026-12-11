@@ -9,6 +9,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 📍 Map Pin: a city or a landmark, and you both drop a secret pin on the world map. The nearer pin takes the round.
 - ❓ Quiz Board: a quiz show for two. Pick clues off the board, answer first, steal the other's misses, then wager on the final clue.
 - 🎯 Darts: real dart scoring on a real board. Aim, time your throw with the sway, and play 301, 501 (finish on a double) or Round the Clock.
+- 🫧 Bubble Duel: Bubble Shooter for two, side by side. Pop three of a colour, and every bubble you drop lands on your rival's board.
 
 ## 0.1.85
 
