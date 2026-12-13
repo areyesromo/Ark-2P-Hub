@@ -9,6 +9,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🏰 Castles & Roads: lay land tiles to build a map together, and claim its roads, cities and cloisters with your followers.
 - 🚂 Train Routes: collect coloured cards, claim railway routes and link the towns on your secret tickets. Phones only.
 - 🏝️ Hex Island: settle a shared island of hexes, roll for timber, brick, wool, grain and ore, and build roads, villages and towns to 10 points. Phones only.
+- 🏠 Property Tycoon: roll round the town, buy streets, build houses and hotels and charge rent until one of you goes bust.
 
 ## 0.1.88
 
