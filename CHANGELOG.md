@@ -4,6 +4,14 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.89
+
+- 🏰 Castles & Roads: lay land tiles to build a map together, and claim its roads, cities and cloisters with your followers.
+- 🚂 Train Routes: collect coloured cards, claim railway routes and link the towns on your secret tickets. Phones only.
+- 🏝️ Hex Island: settle a shared island of hexes, roll for timber, brick, wool, grain and ore, and build roads, villages and towns to 10 points. Phones only.
+- 🏠 Property Tycoon: roll round the town, buy streets, build houses and hotels and charge rent until one of you goes bust.
+- 🪱 Worm Artillery: two teams of worms on a breakable island. Walk, aim, mind the wind and blast the other team into the sea with a bazooka, grenade, shotgun or dynamite.
+
 ## 0.1.88
 
 - 🏇 Horse Race Bets: six horses, secret stable tips on your phone, and a race on the TV. Back the winner, end with more coins.

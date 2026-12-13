@@ -64,13 +64,9 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Idea | How it plays | Look |
 |---|---|---|
 | Yacht (five dice) | Five dice, three rolls, fill the score card. (Close to Dice Party: maybe drop.) | 3D base dice |
-| Castles & Roads (Carcassonne-style) | Draw a land tile, fit it to the map, and claim roads, castles and fields with your few followers. | 2D, 3D art board |
-| Train Routes (Ticket to Ride-style) | Collect coloured train cards to claim routes between cities; secret tickets score for the links you complete. | 2D, 3D art map |
-| Hex Island (Catan-style) | Settle a hex island: roll for resources, trade, build roads, villages and towns. First to 10 points. A two-player version with a fixed board and dice. | 2D, 3D art board |
-| Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel, Money Ladder, Higher or Lower Stats, Gem Swap Duel, Maze Chase, Road Crossing Race, Horse Race Bets, Dodgeball, Pinball Duel, Hex Island Duel, Spot the Change.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel, Money Ladder, Higher or Lower Stats, Gem Swap Duel, Maze Chase, Road Crossing Race, Horse Race Bets, Dodgeball, Pinball Duel, Hex Island Duel, Spot the Change, Castles & Roads, Train Routes, Hex Island, Property Tycoon, Worm Artillery.
 
 # More full games
 
@@ -81,7 +77,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 | Pool (8-ball and 9-ball) | Pool | Aim and power on the phone, real ball physics, fouls and ball-in-hand. | 3D base, 3D art table |
 | Table Football | Foosball | Two rods each on the phone (slide to move, flick to kick). | 3D base |
 | Basketball 1v1 | Street ball | Half court, first to 11; shoot, drive, block. | 3D art |
-| Worm Artillery | Worms | Teams of three on a breakable island, weapons and wind. Bigger than Tank Duel. | 2D |
 | Skee-Ball | Skee-ball | Roll up the ramp into the rings; nine balls each. | 3D base |
 
 ## Puzzle races
