@@ -218,6 +218,8 @@ import spotChange from './spot-change.js';
 import castlesRoads from './castles-roads.js';
 import trainRoutes from './train-routes.js';
 import { trainRoutesBot } from './train-routes-bot.js';
+import hexIsland from './hex-island.js';
+import { hexIslandBot } from './hex-island-bot.js';
 import { castlesRoadsBot } from './castles-roads-bot.js';
 import { spotChangeBot } from './spot-change-bot.js';
 import { hexIslandDuelBot } from './hex-island-duel-bot.js';
@@ -641,6 +643,11 @@ const GAMES = [
     points: { title: 'Race to', values: [7, 5, 9], label: (n) => n + ' points' },
     ...timer('timed', '60 s a turn'),
   }),
+  withSetup({ ...hexIsland, bot: hexIslandBot }, {
+    points: { title: 'Race to', values: [10, 8, 12], label: (n) => n + ' points' },
+    board: { title: 'Island', values: ['fixed', 'random'], label: (k) => (k === 'fixed' ? 'The balanced island' : 'A new island each game') },
+    ...timer('timed', '90 s a turn'),
+  }),
   withSetup({ ...trainRoutes, bot: trainRoutesBot }, timer('timed', '60 s a turn')),
   withSetup({ ...castlesRoads, bot: castlesRoadsBot }, {
     tiles: { title: 'Game', values: ['full', 'quick'], label: (k) => (k === 'full' ? 'The full bag: 71 tiles' : 'Quick: 40 tiles') },
@@ -784,11 +791,11 @@ const FAST = new Set([
  * and casino games, the long ones you sit down for. The room saves them while they wait for a
  * move (see Room#saveGame and saves.js); a game with a turn clock gives resumed() to restart it.
  */
-export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'horse-race', 'craps', 'hex-island-duel', 'castles-roads', 'train-routes'];
+export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'horse-race', 'craps', 'hex-island-duel', 'castles-roads', 'train-routes', 'hex-island'];
 for (const g of GAMES) if (RESUMES.includes(g.id)) g.resumes = true;
 
 export const FOLDERS = {
-  board: ['chess', 'checkers', 'chinese-checkers', 'connect-four', 'five-in-a-row', 'go', 'hex', 'ultimate-ttt', 'wall-race', 'morris', 'reversi', 'backgammon', 'ludo', 'dominoes', 'mine-duel', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'shut-the-box', 'farkle', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'number-tiles', 'lineup', 'gem-market', 'hex-island-duel', 'castles-roads', 'train-routes'],
+  board: ['chess', 'checkers', 'chinese-checkers', 'connect-four', 'five-in-a-row', 'go', 'hex', 'ultimate-ttt', 'wall-race', 'morris', 'reversi', 'backgammon', 'ludo', 'dominoes', 'mine-duel', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'shut-the-box', 'farkle', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'number-tiles', 'lineup', 'gem-market', 'hex-island-duel', 'castles-roads', 'train-routes', 'hex-island'],
   cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'slap-stack', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'horse-race', 'craps'],
 };
 const folderOf = (id) => Object.keys(FOLDERS).find((k) => FOLDERS[k].includes(id)) || null;

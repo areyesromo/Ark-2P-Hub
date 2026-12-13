@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (183)
+## Games (184)
 
 ### ⚔️ Competitive (60)
 
@@ -76,7 +76,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Craps | `craps` | Take turns with the dice and bet on every roll: Pass or Don't Pass, then back it with odds. More chips wins. | `server/games/craps-bot.js`, `server/games/craps.js`, `public/games/craps/`, `test/craps.test.js` |
 | Flags and Capitals | `flags-capitals` | A fast geography quiz: name the flag, the capital or the country. First right answer takes the point. | `server/games/flags-capitals-bot.js`, `server/games/flags-capitals-data.js`, `server/games/flags-capitals.js`, `public/games/flags-capitals/`, `test/flags-capitals.test.js` |
 
-### 🎲 Dice & Board (66)
+### 🎲 Dice & Board (67)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -128,6 +128,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Horse Race Bets | `horse-race` | Read the odds, trust your stable tips, and back a horse. Most coins after six races wins. | `server/games/horse-race-bot.js`, `server/games/horse-race.js`, `public/games/horse-race/`, `test/horse-race.test.js` |
 | Roulette | `roulette` | One wheel, both betting on the same spin, in secret. Most chips after ten spins wins. | `server/games/roulette-bot.js`, `server/games/roulette.js`, `public/games/roulette/`, `test/roulette.test.js` |
 | Hex Island Duel | `hex-island-duel` | Build your own realm on the island: roll for resources, raise villages and towns, hire heroes and race to 7 points. | `server/games/hex-island-duel-bot.js`, `server/games/hex-island-duel.js`, `public/games/hex-island-duel/`, `test/hex-island-duel.test.js` |
+| Hex Island | `hex-island` | Settle the island: roll for timber, brick, wool, grain and ore; build roads, villages and towns. | `server/games/hex-island-board.js`, `server/games/hex-island-bot.js`, `server/games/hex-island.js`, `public/games/hex-island/`, `test/hex-island.test.js` |
 | Train Routes | `train-routes` | Collect coloured cards, claim railway routes, link the towns on your secret tickets. | `server/games/train-routes-bot.js`, `server/games/train-routes-map.js`, `server/games/train-routes.js`, `public/games/train-routes/`, `test/train-routes.test.js` |
 | Castles & Roads | `castles-roads` | Lay the land a tile at a time, and claim its roads, cities and cloisters. | `server/games/castles-roads-bot.js`, `server/games/castles-roads.js`, `public/games/castles-roads/`, `test/castles-roads.test.js` |
 | Cheat | `cheat` | Lay cards face down and say what they are. Lie when you must, call "Cheat!" when they do. First to empty their hand wins. | `server/games/cheat-bot.js`, `server/games/cheat.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/cheat/`, `test/cheat.test.js` |

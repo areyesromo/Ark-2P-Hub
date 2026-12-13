@@ -120,6 +120,7 @@ export const BLURBS = {
   'spot-change': 'Two pictures, a few changes: tap them first.',
   'castles-roads': 'Lay the land, claim roads, cities, cloisters.',
   'train-routes': 'Claim railway routes, link your secret tickets.',
+  'hex-island': 'Settle the island: roads, villages, towns.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
