@@ -1,0 +1,35 @@
+/* ---- TV ---- */
+
+.hs-host { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 3vh; padding: 2vh 4vw; text-align: center; }
+.hs-top, .hs-ptop { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: var(--fs-xl); }
+.hs-top b { font-size: 1.4em; }
+.hs-cat { font-size: var(--fs-2xl); font-weight: 800; color: var(--muted); }
+.hs-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 3vw; align-items: center; width: 92%; }
+.hs-card { background: var(--panel); border: 2px solid var(--line); border-radius: var(--radius); padding: 5vh 2vw; min-height: 38vh; display: flex; flex-direction: column; justify-content: center; gap: 2vh; }
+.hs-card.hidden-val { border-style: dashed; }
+.hs-card.hidden-val.open { border-style: solid; border-color: var(--warn); }
+.hs-name { font-size: 5.6vh; font-weight: 800; }
+.hs-val { font-size: 8.5vh; font-weight: 900; color: var(--warn); font-variant-numeric: tabular-nums; }
+.hs-arrows { display: flex; flex-direction: column; gap: 2vh; }
+.hs-arrow { font-size: var(--fs-2xl); font-weight: 800; padding: 1.5vh 2vw; border-radius: var(--r-pill); border: 2px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 0.6vh; }
+.hs-arrow.right { background: var(--good); color: var(--on-good); border-color: var(--good); }
+.hs-tag { font-size: var(--fs-sm); padding: 0.3vh 0.8vw; border-radius: var(--r-pill); color: var(--on-bright); }
+.hs-tag.p1 { background: var(--p1); } .hs-tag.p2 { background: var(--p2); }
+.hs-say { font-size: var(--fs-xl); min-height: 5vh; }
+.hs-big { font-size: var(--fs-2xl); font-weight: 800; }
+
+/* ---- phone ---- */
+
+.hs-phone { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 8px 16px 16px; text-align: center; }
+.hs-ptop { font-size: var(--fs-md); }
+.hs-pcat { color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: var(--fs-sm); }
+.hs-pknown { font-size: var(--fs-md); }
+.hs-pq { font-size: var(--fs-xl); font-weight: 800; }
+.hs-pknown b, .hs-pq b { color: var(--warn); }
+.hs-pbtns { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 260px; }
+.hs-pbtn { font-size: var(--fs-2xl); font-weight: 900; border-radius: var(--radius); }
+.hs-pbtn.mine { outline: 4px solid var(--me); }
+.hs-pbtn.right { background: var(--good); color: var(--on-good); opacity: 1; }
+.hs-pmsg { font-size: var(--fs-md); }
+.hs-pmsg .good { color: var(--good); } .hs-pmsg .bad { color: var(--bad); }
+.hs-big { font-size: var(--fs-2xl); font-weight: 800; }

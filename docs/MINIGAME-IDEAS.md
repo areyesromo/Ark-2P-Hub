@@ -71,7 +71,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel, Money Ladder, Higher or Lower Stats, Gem Swap Duel, Maze Chase, Road Crossing Race.
 
 # More full games
 
@@ -79,15 +79,11 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 
 | Idea | Based on | How it plays | Look |
 |---|---|---|---|
-| Blast Grid | Bomberman | A maze of crates: drop bombs, grab bigger blasts and speed, trap the other. | 2D, 3D base |
 | Pool (8-ball and 9-ball) | Pool | Aim and power on the phone, real ball physics, fouls and ball-in-hand. | 3D base, 3D art table |
 | Table Football | Foosball | Two rods each on the phone (slide to move, flick to kick). | 3D base |
 | Pinball Duel | Pinball | One table split in two: drain balls to the other side, flippers on the phone. | 2D |
 | Basketball 1v1 | Street ball | Half court, first to 11; shoot, drive, block. | 3D art |
 | Dodgeball | Dodgeball | Throw, catch on time, dodge; three hits and out. | 2D |
-| Gem Swap Duel | Match-3 | Swap gems; combos send blockers to the other's board. | 2D |
-| Maze Chase | Pac-Man | One runs eating dots, the other is the ghost; swap each round. | 2D |
-| Road Crossing Race | Frogger | Both cross the same roads and rivers; first to five crossings. | 2D, 3D base |
 | Worm Artillery | Worms | Teams of three on a breakable island, weapons and wind. Bigger than Tank Duel. | 2D |
 | Horse Race Bets | Derby | Bet on a luck race with tips and odds; most money after six races. | 2D, 3D art |
 | Skee-Ball | Skee-ball | Roll up the ramp into the rings; nine balls each. | 3D base |
@@ -102,8 +98,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Money Ladder | Climb 15 questions with lifelines; walk away or risk it. Head-to-head ladders. | 2D |
-| Higher or Lower Stats | Which is bigger: populations, heights, box office. | 2D |
 
 ## Co-op
 

@@ -4,6 +4,14 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.87
+
+- 💰 Money Ladder: a quiz climb for two. Answer to go up a rung, use your 50:50 and Ask the crowd, or walk away with what you have.
+- 📊 Higher or Lower Stats: one number shown, one hidden. Populations, mountains, rivers, buildings, animals and planets: is it higher or lower?
+- 💎 Gem Swap Duel: Gem Swap side by side against the clock. Chains and long lines drop stones on your rival's board.
+- 🟡 Maze Chase: one eats the dots, the other is the ghost, then swap. Power pellets turn the tables.
+- 🐸 Road Crossing Race: both frogs hop the same road and river at once. First across five times wins.
+
 ## 0.1.86
 
 - 📍 Map Pin: a city or a landmark, and you both drop a secret pin on the world map. The nearer pin takes the round.

@@ -1,0 +1,56 @@
+/* ---- TV ---- */
+
+.ml-host { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 17vw 1fr 17vw; gap: 2vw; padding: 1vh 2vw; align-items: start; }
+.ml-ladder { display: flex; flex-direction: column; align-items: stretch; gap: 0.6vh; text-align: center; }
+.ml-who { font-size: var(--fs-xl); font-weight: 800; }
+.ml-bank { font-size: var(--fs-2xl); font-weight: 900; color: #ffd84a; font-variant-numeric: tabular-nums; }
+.ml-state { font-size: var(--fs-md); min-height: 1.4em; }
+.ml-life { display: flex; justify-content: center; gap: 0.6vw; }
+.ml-life span { padding: 0.2vh 0.8vw; border-radius: var(--r-pill); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 700; }
+.ml-life span.used { opacity: 0.3; text-decoration: line-through; }
+.ml-rungs { list-style: none; margin: 0.6vh 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.35vh; }
+.ml-rungs li { display: flex; justify-content: space-between; padding: 0.35vh 0.8vw; border-radius: var(--r-sm); font-size: 2.1vh; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ml-rungs li span { opacity: 0.6; }
+.ml-rungs li.safe { color: #ffd84a; }
+.ml-rungs li.safe span::before { content: '⭐ '; }
+.ml-rungs li.done { color: var(--text); }
+.ml-ladder.p1 li.here { background: var(--p1); color: var(--on-bright); }
+.ml-ladder.p2 li.here { background: var(--p2); color: var(--on-bright); }
+.ml-rungs li.next { outline: 1px dashed var(--line); }
+.ml-mid { display: flex; flex-direction: column; align-items: center; gap: 2vh; padding-top: 4vh; text-align: center; }
+.ml-card { background: #10183f; border: 2px solid #3b4fa8; color: #fff; border-radius: var(--radius); padding: 3vh 2.5vw; width: 100%; box-sizing: border-box; box-shadow: 0 1vh 4vh #0006; }
+.ml-cat { color: #ffd84a; font-weight: 800; font-size: var(--fs-md); text-transform: uppercase; letter-spacing: 0.08em; }
+.ml-q { font-size: 4.6vh; font-weight: 700; margin: 2vh 0 3vh; }
+.ml-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vh 1.5vw; }
+.ml-ans { background: #0a1030; border: 1px solid #3b4fa8; border-radius: var(--r-pill); padding: 1.5vh 1.5vw; font-size: var(--fs-xl); text-align: left; }
+.ml-ans b { color: #ffd84a; margin-right: 0.6vw; }
+.ml-ans.right { background: var(--good); color: var(--on-good); }
+.ml-ans.right b { color: inherit; }
+.ml-ans.wrong { background: var(--bad-strong); color: #fff; }
+.ml-tag { margin-left: 0.8vw; font-size: var(--fs-sm); padding: 0.3vh 0.8vw; border-radius: var(--r-pill); color: var(--on-bright); vertical-align: middle; }
+.ml-tag.p1 { background: var(--p1); } .ml-tag.p2 { background: var(--p2); }
+.ml-say { font-size: var(--fs-xl); min-height: 5vh; }
+.ml-say .good, .ml-pmsg .good { color: var(--good); } .ml-say .bad, .ml-pmsg .bad { color: var(--bad); }
+.ml-clock { font-size: var(--fs-lg); }
+.ml-big { font-size: var(--fs-2xl); font-weight: 800; }
+
+/* ---- phone ---- */
+
+.ml-phone { display: flex; flex-direction: column; gap: 12px; padding: 8px 16px 16px; text-align: center; }
+.ml-ptop { display: flex; justify-content: space-between; font-size: var(--fs-md); }
+.ml-ptop b { color: #ffd84a; }
+.ml-pcat { color: var(--muted); font-weight: 700; font-size: var(--fs-sm); text-transform: uppercase; }
+.ml-pq { font-size: var(--fs-lg); font-weight: 700; }
+.ml-pans { display: grid; gap: 8px; }
+.ml-pan { position: relative; overflow: hidden; text-align: left; font-size: var(--fs-lg); padding: 14px; }
+.ml-pan b { color: var(--me); margin-right: 6px; position: relative; }
+.ml-pan.out { text-decoration: line-through; opacity: 0.35; }
+.ml-pan.mine { outline: 3px solid var(--me); }
+.ml-pan.right { background: var(--good); color: var(--on-good); opacity: 1; }
+.ml-poll { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--me) 30%, transparent); }
+.ml-pan em { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 800; color: var(--muted); }
+.ml-pacts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ml-pacts button { padding: 14px 0; font-weight: 700; }
+.ml-walk { padding: 14px 0; font-weight: 800; border-color: #ffd84a; }
+.ml-pmsg { font-size: var(--fs-md); }
+.ml-big { font-size: var(--fs-2xl); font-weight: 800; }

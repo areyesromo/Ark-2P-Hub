@@ -206,6 +206,16 @@ import mapPin from './map-pin.js';
 import { mapPinBot } from './map-pin-bot.js';
 import quizBoard from './quiz-board.js';
 import { quizBoardBot } from './quiz-board-bot.js';
+import moneyLadder from './money-ladder.js';
+import higherLowerStats from './higher-lower-stats.js';
+import roadCrossing from './road-crossing.js';
+import { roadCrossingBot } from './road-crossing-bot.js';
+import mazeChase from './maze-chase.js';
+import { mazeChaseBot } from './maze-chase-bot.js';
+import gemSwapDuel from './gem-swap-duel.js';
+import { gemSwapDuelBot } from './gem-swap-duel-bot.js';
+import { higherLowerStatsBot } from './higher-lower-stats-bot.js';
+import { moneyLadderBot } from './money-ladder-bot.js';
 import darts from './darts.js';
 import { dartsBot } from './darts-bot.js';
 import bubbleDuel from './bubble-duel.js';
@@ -609,6 +619,21 @@ const GAMES = [
     mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
     legs: { title: 'Match', values: [1, 2, 3], label: (n) => (n === 1 ? 'One leg' : 'First to ' + n + ' legs') },
   }),
+  withSetup({ ...roadCrossing, bot: roadCrossingBot }, {
+    target: { title: 'Race', values: [5, 3, 7], label: (n) => 'First to ' + n + ' crossings' },
+  }),
+  withSetup({ ...mazeChase, bot: mazeChaseBot, steers: true }, {
+    runs: { title: 'Match', values: [2, 1, 3], label: (n) => (n === 1 ? 'One run each' : n + ' runs each') + ' (a new maze every two)' },
+  }),
+  withSetup({ ...gemSwapDuel, bot: gemSwapDuelBot }, {
+    time: { title: 'Time', values: [90, 60, 120], label: (n) => (n === 60 ? '1 minute' : n === 90 ? '1½ minutes' : '2 minutes') },
+  }),
+  withSetup({ ...higherLowerStats, bot: higherLowerStatsBot }, {
+    rounds: { title: 'Rounds', values: [10, 5, 15], label: (n) => n + ' rounds' },
+  }),
+  withSetup({ ...moneyLadder, bot: moneyLadderBot }, {
+    rungs: { title: 'Ladder', values: [15, 10], label: (n) => n + ' questions' + (n === 15 ? ' (to 1,000,000)' : ' (to 100,000)') },
+  }),
   withSetup({ ...quizBoard, bot: quizBoardBot }, {
     size: { title: 'Board', values: [4, 5, 3], label: (n) => n + ' categories, ' + n * 4 + ' clues' },
   }),
@@ -708,7 +733,7 @@ const BOT_SOON = new Set([
 /** Fast action games: over the internet a moment's delay shows, so they're best in the same room. */
 const FAST = new Set([
   'pong', 'air-hockey', 'snake', 'tron', 'tanks', 'volley-blobs', 'brick-duel', 'asteroid-duel', 'rally-tennis', 'sumo',
-  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel',
+  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel', 'maze-chase', 'road-crossing',
 ]);
 
 /**

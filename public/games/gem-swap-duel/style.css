@@ -1,0 +1,29 @@
+/* ---- TV ---- */
+
+.gd-host { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: 2vw; align-items: center; padding: 0 1vw; }
+.gd-side { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 1vh; }
+.gd-head { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--fs-xl); font-weight: 800; }
+.gd-score { font-size: 1.5em; font-variant-numeric: tabular-nums; }
+.gd-wrap { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; container-type: size; }
+.gd-wrap .gems-frame { width: min(100cqw, 100cqh); font-size: min(5.5cqh, 2.6rem); }
+.gd-side.p1 .gems-frame { border-color: var(--p1); }
+.gd-side.p2 .gems-frame { border-color: var(--p2); }
+.gems-frame.hit { animation: gd-hit 420ms; }
+@keyframes gd-hit { 20%, 60% { transform: translateY(-1.5%); } 40%, 80% { transform: translateY(1.5%); } }
+.gd-flash { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); font-size: var(--fs-2xl); font-weight: 900; opacity: 0; pointer-events: none; text-shadow: 0 0 1rem #000; }
+.gd-flash.show { animation: gd-flash 1200ms ease-out; }
+@keyframes gd-flash { 0% { opacity: 0; transform: translate(-50%, 30%); } 15% { opacity: 1; transform: translate(-50%, 0); } 70% { opacity: 1; } 100% { opacity: 0; } }
+.gd-sent { text-align: center; min-height: 1.4em; font-size: var(--fs-md); }
+.gd-mid { display: flex; flex-direction: column; align-items: center; gap: 1vh; text-align: center; max-width: 16vw; }
+.gd-clock { font-size: 5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.gd-clock.low { color: var(--bad); }
+.gd-count { font-size: 7rem; font-weight: 900; }
+.gd-big { font-size: var(--fs-2xl); font-weight: 800; }
+
+/* ---- phone ---- */
+
+.gd-phone { justify-content: flex-start; }
+.gd-pinfo { display: flex; justify-content: space-between; font-size: var(--fs-md); }
+.gd-pinfo b { color: var(--me); }
+.gd-pclock { font-weight: 900; font-variant-numeric: tabular-nums; }
+.gd-pstatus { min-height: 1.4em; font-size: var(--fs-lg); font-weight: 800; }

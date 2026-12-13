@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (171)
+## Games (176)
 
-### ⚔️ Competitive (52)
+### ⚔️ Competitive (57)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -63,6 +63,11 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Lander Duel | `lander-duel` | Turn, fire the engine, and set down softly on the pad with fuel to spare. New gravity and wind each round. | `server/games/lander-duel-bot.js`, `server/games/lander-duel.js`, `public/games/lander-duel/`, `test/lander-duel.test.js` |
 | Bubble Duel | `bubble-duel` | Pop three of a colour; every bubble you drop lands on your rival's board. | `server/games/bubble-duel-bot.js`, `server/games/bubble-duel.js`, `public/games/bubble-duel/`, `test/bubble-duel.test.js` |
 | Darts | `darts` | Aim, watch the sway, throw. 301, 501 (finish on a double) or Round the Clock. | `server/games/darts-bot.js`, `server/games/darts.js`, `public/games/darts/`, `test/darts.test.js` |
+| Road Crossing Race | `road-crossing` | Both frogs, one busy road and one river. First across five times wins. | `server/games/road-crossing-bot.js`, `server/games/road-crossing.js`, `public/games/road-crossing/`, `test/road-crossing.test.js` |
+| Maze Chase | `maze-chase` | One eats the dots, the other is the ghost, then swap. Power pellets turn the tables. | `server/games/maze-chase-bot.js`, `server/games/maze-chase.js`, `public/games/maze-chase/`, `test/maze-chase.test.js` |
+| Gem Swap Duel | `gem-swap-duel` | Gem Swap side by side against the clock. Chains drop stones on your rival's board. | `server/games/gem-swap-duel-bot.js`, `server/games/gem-swap-duel.js`, `public/games/gem-swap-duel/`, `test/gem-swap-duel.test.js` |
+| Higher or Lower Stats | `higher-lower-stats` | One number shown, one hidden: is it higher or lower? Populations, mountains, rivers, planets and more. | `server/games/higher-lower-stats-bot.js`, `server/games/higher-lower-stats-facts.js`, `server/games/higher-lower-stats.js`, `public/games/higher-lower-stats/`, `test/higher-lower-stats.test.js` |
+| Money Ladder | `money-ladder` | Climb the ladder one question at a time: answer, use a lifeline, or walk away with what you have. | `server/games/money-ladder-bot.js`, `server/games/money-ladder.js`, `public/games/money-ladder/`, `test/money-ladder.test.js` |
 | Quiz Board | `quiz-board` | Pick a clue from the board, answer first, steal their misses, then wager it all on the final. | `server/games/quiz-board-bot.js`, `server/games/quiz-board.js`, `server/games/quiz-questions.js`, `public/games/quiz-board/`, `test/quiz-board.test.js` |
 | Map Pin | `map-pin` | A city or a landmark: drop your pin on the world map. Nearer pin takes the round. | `server/games/map-pin-bot.js`, `server/games/map-pin-places.js`, `server/games/map-pin.js`, `public/games/map-pin/`, `test/map-pin.test.js` |
 | Craps | `craps` | Take turns with the dice and bet on every roll: Pass or Don't Pass, then back it with odds. More chips wins. | `server/games/craps-bot.js`, `server/games/craps.js`, `public/games/craps/`, `test/craps.test.js` |
@@ -179,7 +184,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | FreeCell | `freecell` | Every card face up, four free cells to juggle with. Nearly every deal can be won. | `server/solo/games/freecell.js`, `public/games/freecell/`, `test/solo-freecell.test.js` |
 | Mahjong Solitaire | `mahjong` | Take matching pairs of free tiles off the pile until it’s gone. | `server/solo/games/mahjong.js`, `public/games/mahjong/`, `test/solo-mahjong.test.js` |
 | Sliding Puzzle | `slide` | Slide the numbered tiles back into order. 3×3, 4×4 or 5×5. | `server/solo/games/slide.js`, `public/games/slide/`, `test/solo-slide.test.js` |
-| Gem Swap | `gems` | Swap gems to line up three of a colour. Chains score more. 30 swaps. | `server/solo/games/gems.js`, `public/games/gems/`, `test/solo-gems.test.js` |
+| Gem Swap | `gems` | Swap gems to line up three of a colour. Chains score more. 30 swaps. | `server/solo/games/gems.js`, `public/games/gems/`, `test/gem-swap-duel.test.js`, `test/solo-gems.test.js` |
 | Flood-It | `flood` | Flood the board from the corner, one colour at a time, in as few moves as you can. | `server/solo/games/flood.js`, `public/games/flood/`, `test/solo-flood.test.js` |
 | Color Lines | `lines` | Slide balls round the board and line up five of a colour before it fills up. | `server/solo/games/lines.js`, `public/games/lines/`, `test/solo-lines.test.js` |
 | Dog Park | `dogpark` | One dog per row, column and colour, and no two dogs touching. Can you fill the park? | `server/solo/games/dogpark-gen.js`, `server/solo/games/dogpark-levels.js`, `server/solo/games/dogpark.js`, `public/games/dogpark/`, `test/solo-dogpark.test.js`, `test/solo-mode.test.js` |
