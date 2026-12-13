@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.88
 
 - 🏇 Horse Race Bets: six horses, secret stable tips on your phone, and a race on the TV. Back the winner, end with more coins.
+- 🔴 Dodgeball: one ball, two halves. Throw it, dodge theirs, or catch it right on time. Three hits and you're out.
 
 ## 0.1.87
 

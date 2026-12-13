@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100, dodgeball: 50 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -180,6 +180,23 @@ const NUDGE = {
     g.aim = { x: 0, y: -0.6 };
     g.ctx.update();
     await sleep(500);
+  },
+  // Dodgeball: a rally under way, the ball in the air.
+  dodgeball: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'play'; w++) await sleep(100);
+    const memory = [{}, {}];
+    for (let k = 0; k < 200 && g.phase === 'play'; k++) {
+      for (const slot of [0, 1]) {
+        const move = liveRoom.gameDef.bot(g.playerView(slot), 'hard', Math.random, 0, memory[slot]);
+        if (move) g.onInput(slot, move);
+      }
+      if (k > 60 && g.ball.state === 'flying' && Math.abs(g.ball.x - 8) < 2) break;
+      await sleep(40);
+    }
+    g.onInput(0, { type: 'move', x: 0, y: 0 });
+    g.onInput(1, { type: 'move', x: 0, y: 0 });
   },
   // Horse Race Bets: both bets down and the field halfway down the track.
   'horse-race': async () => {

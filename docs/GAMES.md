@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (177)
+## Games (178)
 
-### ⚔️ Competitive (57)
+### ⚔️ Competitive (58)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -63,6 +63,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Lander Duel | `lander-duel` | Turn, fire the engine, and set down softly on the pad with fuel to spare. New gravity and wind each round. | `server/games/lander-duel-bot.js`, `server/games/lander-duel.js`, `public/games/lander-duel/`, `test/lander-duel.test.js` |
 | Bubble Duel | `bubble-duel` | Pop three of a colour; every bubble you drop lands on your rival's board. | `server/games/bubble-duel-bot.js`, `server/games/bubble-duel.js`, `public/games/bubble-duel/`, `test/bubble-duel.test.js` |
 | Darts | `darts` | Aim, watch the sway, throw. 301, 501 (finish on a double) or Round the Clock. | `server/games/darts-bot.js`, `server/games/darts.js`, `public/games/darts/`, `test/darts.test.js` |
+| Dodgeball | `dodgeball` | One ball, two halves: throw it at them, dodge theirs, or catch it right on time to knock them a life. Three hits and you're out. | `server/games/dodgeball-bot.js`, `server/games/dodgeball.js`, `public/games/dodgeball/`, `test/dodgeball.test.js` |
 | Road Crossing Race | `road-crossing` | Both frogs, one busy road and one river. First across five times wins. | `server/games/road-crossing-bot.js`, `server/games/road-crossing.js`, `public/games/road-crossing/`, `test/road-crossing.test.js` |
 | Maze Chase | `maze-chase` | One eats the dots, the other is the ghost, then swap. Power pellets turn the tables. | `server/games/maze-chase-bot.js`, `server/games/maze-chase.js`, `public/games/maze-chase/`, `test/maze-chase.test.js` |
 | Gem Swap Duel | `gem-swap-duel` | Gem Swap side by side against the clock. Chains drop stones on your rival's board. | `server/games/gem-swap-duel-bot.js`, `server/games/gem-swap-duel.js`, `public/games/gem-swap-duel/`, `test/gem-swap-duel.test.js` |

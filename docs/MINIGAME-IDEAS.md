@@ -71,7 +71,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Property Tycoon (Monopoly-style) | Roll round the board, buy streets, build houses, charge rent; last one solvent (or the richest after a time limit). | 2D, 3D art board |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel, Money Ladder, Higher or Lower Stats, Gem Swap Duel, Maze Chase, Road Crossing Race, Horse Race Bets.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel, Money Ladder, Higher or Lower Stats, Gem Swap Duel, Maze Chase, Road Crossing Race, Horse Race Bets, Dodgeball.
 
 # More full games
 
@@ -83,7 +83,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 | Table Football | Foosball | Two rods each on the phone (slide to move, flick to kick). | 3D base |
 | Pinball Duel | Pinball | One table split in two: drain balls to the other side, flippers on the phone. | 2D |
 | Basketball 1v1 | Street ball | Half court, first to 11; shoot, drive, block. | 3D art |
-| Dodgeball | Dodgeball | Throw, catch on time, dodge; three hits and out. | 2D |
 | Worm Artillery | Worms | Teams of three on a breakable island, weapons and wind. Bigger than Tank Duel. | 2D |
 | Skee-Ball | Skee-ball | Roll up the ramp into the rings; nine balls each. | 3D base |
 
