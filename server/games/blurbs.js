@@ -109,6 +109,7 @@ export const BLURBS = {
   'bubble-duel': "Pop bubbles; drop them on your rival's board.",
   'lander-duel': 'Land softly on the pad with fuel to spare.',
   'money-ladder': 'Climb the quiz ladder, or walk away rich.',
+  'higher-lower-stats': 'Is it higher or lower? Facts and figures.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
