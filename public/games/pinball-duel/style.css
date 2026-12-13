@@ -1,0 +1,20 @@
+/* ---- TV ---- */
+
+.pb-host { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+.pb-arena { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+.pb-arena canvas { display: block; border-radius: var(--radius); border: 3px solid var(--line); }
+.pb-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; pointer-events: none; text-align: center; }
+.pb-overlay .big { font-size: 7rem; font-weight: 900; text-shadow: 0 0 2rem rgba(0, 0, 0, 0.9); }
+.pb-overlay .sub { font-size: 1.7rem; color: var(--text); background: rgba(15, 23, 42, 0.8); padding: 0.4rem 1.2rem; border-radius: var(--r-pill); }
+
+/* ---- phone ---- */
+
+.pb-phone { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 16px; text-align: center; }
+.pb-phone .score { color: var(--muted); font-weight: 700; }
+.pb-phone .status { font-size: 1.15rem; min-height: 1.4em; }
+.pb-flips { flex: 1; min-height: 0; display: flex; gap: 12px; }
+.pb-flips.hidden { display: none; }
+.pb-flip { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 3.5rem; border-radius: var(--radius); border: 3px solid var(--me); background: var(--panel); color: var(--me); touch-action: none; user-select: none; -webkit-user-select: none; }
+.pb-flip span { font-size: var(--fs-md); font-weight: 900; color: var(--text); letter-spacing: 0.1em; }
+.pb-flip.held { background: var(--me); color: var(--on-bright); }
+.pb-flip.held span { color: var(--on-bright); }

@@ -4,6 +4,14 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.88
+
+- 🏇 Horse Race Bets: six horses, secret stable tips on your phone, and a race on the TV. Back the winner, end with more coins.
+- 🔴 Dodgeball: one ball, two halves. Throw it, dodge theirs, or catch it right on time. Three hits and you're out.
+- 🕹️ Pinball Duel: one table, a drain at each end. Flip the ball up and over, past their flippers. First to five.
+- 🏝️ Hex Island Duel: build your own realm of villages, lands and buildings, roll for resources and race to seven points.
+- 🔍 Spot the Change: two pictures, a few changes. Tap each one before the other player does.
+
 ## 0.1.87
 
 - 💰 Money Ladder: a quiz climb for two. Answer to go up a rung, use your 50:50 and Ask the crowd, or walk away with what you have.

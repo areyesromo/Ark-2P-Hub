@@ -1,0 +1,80 @@
+/* ---- shared pieces ---- */
+
+.hi-realm { display: flex; align-items: stretch; gap: 0; }
+.hi-village { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); }
+.hi-lands { display: flex; gap: 4px; }
+.hi-land { display: flex; flex-direction: column; align-items: center; width: 3.1em; padding: 3px 0; border-radius: var(--r-sm); background: var(--bg-2); border: 2px solid transparent; }
+.hi-land.rolled { border-color: var(--warn); box-shadow: 0 0 0.6em var(--warn); }
+/* (each land tinted by what it makes: the colours are the resource itself) */
+.hi-land.hi-grain { background: #4d3d12; }
+.hi-land.hi-wool { background: #284a2a; }
+.hi-land.hi-timber { background: #3a2a1a; }
+.hi-land.hi-brick { background: #4a2219; }
+.hi-land.hi-ore { background: #2f3440; }
+.hi-land.hi-gold { background: #4a3f10; }
+.hi-land-num { font-weight: 900; font-size: 0.85em; color: var(--muted); }
+.hi-land-res { font-size: 1.3em; line-height: 1.1; }
+.hi-pips { display: flex; gap: 2px; margin-top: 2px; }
+.hi-pips i { width: 0.45em; height: 0.45em; border-radius: 50%; background: rgba(255, 255, 255, 0.15); }
+.hi-pips i.on { background: #fde68a; }
+.hi-home { font-size: 1.6em; line-height: 1; }
+.hi-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 10em; }
+.hi-slot { min-width: 1.8em; height: 1.6em; padding: 0 4px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: var(--r-sm); border: 1px dashed var(--line); font-size: 0.85em; }
+.hi-slot.full { border-style: solid; background: var(--bg-2); }
+.hi-slot span { font-size: 0.85em; }
+.hi-road { width: 1.2em; align-self: center; height: 0.35em; background: #a8a29e; border-radius: 2px; }
+.hi-road.spare { width: auto; height: auto; background: none; margin-left: 4px; font-size: 1.2em; }
+.hi-stats { display: flex; gap: 0.9em; align-items: baseline; }
+.hi-pts { font-weight: 900; font-size: 1.2em; }
+.hi-pts small { color: var(--muted); font-weight: 600; }
+.hi-banner { color: var(--on-warn); background: var(--warn); padding: 0 0.4em; border-radius: var(--r-pill); font-weight: 800; }
+.hi-card { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.hi-card-name { font-weight: 800; white-space: nowrap; }
+.hi-card-fx { color: var(--muted); font-size: 0.85em; }
+.hi-card-cost { font-size: 0.95em; }
+.hi-cost { margin-left: 0.4em; }
+.hi-event { color: var(--muted); }
+.hi-event b { color: var(--text); }
+
+/* ---- TV ---- */
+
+.hi-host { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.8rem; font-size: 1.55rem; }
+.hi-side { display: flex; align-items: center; gap: 1rem; padding: 0.4rem 0.8rem; border-radius: var(--radius); border: 2px solid var(--line); }
+.hi-side.p1.turn { border-color: var(--p1); }
+.hi-side.p2.turn { border-color: var(--p2); }
+.hi-who { font-size: var(--fs-lg); font-weight: 800; min-width: 7em; }
+.hi-who small { display: block; color: var(--muted); font-weight: 600; font-size: 0.7em; }
+.hi-side .hi-stats { flex-direction: column; gap: 0.1rem; min-width: 4.5em; }
+.hi-realm-wrap { flex: 1; min-width: 0; overflow: hidden; }
+/* (a realm shrinks as it grows, so every village fits the width) */
+.hi-side .hi-realm.n4 { font-size: 0.8em; }
+.hi-side .hi-realm.n5 { font-size: 0.66em; }
+.hi-side .hi-realm.n6 { font-size: 0.56em; }
+.hi-middle { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; justify-content: center; }
+.hi-midtop { text-align: center; }
+.hi-turnline { font-size: var(--fs-lg); font-weight: 800; }
+.hi-turnline small { color: var(--muted); font-weight: 600; margin-left: 0.4em; }
+.hi-over { font-size: 2em; font-weight: 900; }
+.hi-over small { font-size: 0.5em; color: var(--muted); }
+.hi-market { display: flex; gap: 0.6rem; justify-content: center; align-items: stretch; }
+.hi-deck { display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--muted); font-size: 1em; }
+.hi-deck small { font-size: 0.5em; }
+.hi-moves { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.hi-move { padding: 0.25rem 0.7rem; border-radius: var(--r-pill); background: var(--panel); border: 2px solid var(--line); }
+.hi-move.at { border-color: var(--warn); background: var(--btn); }
+
+/* ---- phone ---- */
+
+.hi-phone { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 16px; font-size: 0.95rem; }
+.hi-phone-turn { text-align: center; font-weight: 800; color: var(--muted); }
+.hi-phone-turn.mine { color: var(--me); font-size: var(--fs-md); }
+.hi-big { text-align: center; font-size: 1.8rem; font-weight: 900; }
+.hi-phone-stats { display: flex; flex-wrap: wrap; gap: 0.6em; align-items: baseline; justify-content: center; }
+.hi-phone-stats .hi-stats { display: inline-flex; }
+.hi-them { color: var(--muted); margin-left: 0.6em; display: inline-flex; gap: 0.5em; }
+.hi-phone .hi-event { text-align: center; font-size: 0.9rem; }
+.hi-phone-moves { display: flex; flex-direction: column; gap: 6px; }
+.hi-phone-moves button { text-align: left; }
+.hi-phone-realm { overflow-x: auto; font-size: 0.8rem; }
+.hi-label { font-size: 0.85rem; }
+.hi-market.small { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.85rem; }
