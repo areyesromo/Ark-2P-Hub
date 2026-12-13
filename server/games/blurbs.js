@@ -118,6 +118,7 @@ export const BLURBS = {
   'pinball-duel': 'Flip it past their flippers, down their drain.',
   'hex-island-duel': 'Grow your realm: villages, towns, banners.',
   'spot-change': 'Two pictures, a few changes: tap them first.',
+  'castles-roads': 'Lay the land, claim roads, cities, cloisters.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
