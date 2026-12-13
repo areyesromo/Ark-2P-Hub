@@ -1,0 +1,45 @@
+/* ---- TV ---- */
+
+.wa-host { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 1.2rem; }
+.wa-top { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 1.2rem; align-items: start; }
+.wa-team { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.5rem 0.8rem; border-radius: var(--r-md); border: 2px solid transparent; }
+.wa-team.turn { border-color: var(--line); background: var(--panel); }
+.wa-team.p2 { align-items: flex-end; text-align: right; }
+.wa-tname { font-weight: 800; font-size: var(--fs-lg); }
+.wa-bar { width: 100%; height: 0.8rem; border-radius: var(--r-pill); background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
+.wa-bar i { display: block; height: 100%; transition: width 0.4s; }
+.wa-team.p1 .wa-bar i { background: var(--p1); }
+.wa-team.p2 .wa-bar i { background: var(--p2); margin-left: auto; }
+.wa-worms { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.wa-team.p2 .wa-worms { justify-content: flex-end; }
+.wa-worms .gone { text-decoration: line-through; opacity: 0.6; }
+.wa-say { text-align: center; font-size: var(--fs-lg); display: flex; flex-direction: column; gap: 0.3rem; }
+.wa-say .muted { font-size: var(--fs-md); }
+.wa-sea { color: var(--warn); font-weight: 700; font-size: var(--fs-md); }
+.wa-arena { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.wa-arena canvas, .wa-view canvas { display: block; border-radius: var(--radius); border: 1px solid var(--line); }
+
+/* ---- phone ---- */
+
+.wa-phone { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 16px; text-align: center; overflow-y: auto; }
+.wa-turn { font-size: var(--fs-md); font-weight: 700; }
+.wa-turn.mine { color: var(--me); }
+.wa-big { font-size: var(--fs-xl); font-weight: 900; }
+.wa-hp { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wa-view { flex: 0 0 auto; height: 30vh; display: flex; align-items: center; justify-content: center; }
+.wa-log { min-height: 1.3em; }
+.wa-controls { display: flex; flex-direction: column; gap: 10px; }
+.wa-controls[hidden] { display: none; }
+.wa-weapons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.wa-weapons button { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.6rem; padding: 6px 2px; }
+.wa-weapons button small { font-size: 0.7rem; }
+.wa-weapons button.on { border-color: var(--me); background: var(--me); color: var(--on-bright); }
+.wa-slider { display: grid; grid-template-columns: 4rem 1fr 3.5rem; align-items: center; gap: 8px; font-weight: 700; text-align: left; }
+.wa-slider input { width: 100%; height: 2rem; accent-color: var(--me); }
+.wa-slider b { text-align: right; font-variant-numeric: tabular-nums; }
+.wa-moves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.wa-moves button { font-size: 1.8rem; padding: 10px 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.wa-moves button.on { background: var(--me); color: var(--on-bright); }
+.wa-fire-row { display: grid; grid-template-columns: 1fr 2.5fr; gap: 8px; }
+.wa-phone .rematch[hidden] { display: none; }
+.wa-fire { font-size: var(--fs-lg); font-weight: 900; padding: 14px 0; }

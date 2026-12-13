@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100, dodgeball: 50, 'pinball-duel': 50, 'hex-island-duel': 50, 'spot-change': 50, 'castles-roads': 50, 'train-routes': 50, 'hex-island': 50, 'property-tycoon': 50 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100, dodgeball: 50, 'pinball-duel': 50, 'hex-island-duel': 50, 'spot-change': 50, 'castles-roads': 50, 'train-routes': 50, 'hex-island': 50, 'property-tycoon': 50, 'worm-artillery': 50 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -180,6 +180,21 @@ const NUDGE = {
     g.aim = { x: 0, y: -0.6 };
     g.ctx.update();
     await sleep(500);
+  },
+  // Worm Artillery: four shots in, a few holes dug, the next worm taking aim.
+  'worm-artillery': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let k = 0; k < 400 && g.shots < 4 && g.phase !== 'over'; k++) {
+      if (g.phase === 'flying') { g.clearTimer(); g.land(); continue; }
+      if (g.phase === 'after') { g.clearTimer(); g.afterShot(); continue; }
+      const move = liveRoom.gameDef.bot(g.playerView(g.side), 'easy', Math.random, 0, {});
+      if (move) g.onInput(g.side, move);
+    }
+    if (g.phase === 'flying') { g.clearTimer(); g.land(); }
+    if (g.phase === 'after') { g.clearTimer(); g.afterShot(); }
+    g.ctx.update();
+    await sleep(300);
   },
   // Property Tycoon: a dozen rounds in, streets bought and the first houses up.
   'property-tycoon': async () => {

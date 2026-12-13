@@ -122,6 +122,7 @@ export const BLURBS = {
   'train-routes': 'Claim railway routes, link your secret tickets.',
   'hex-island': 'Settle the island: roads, villages, towns.',
   'property-tycoon': 'Buy streets, build houses, charge rent.',
+  'worm-artillery': 'Worm teams, wind and a breakable island.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

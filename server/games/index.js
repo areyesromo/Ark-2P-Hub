@@ -220,6 +220,8 @@ import trainRoutes from './train-routes.js';
 import { trainRoutesBot } from './train-routes-bot.js';
 import hexIsland from './hex-island.js';
 import { hexIslandBot } from './hex-island-bot.js';
+import wormArtillery from './worm-artillery.js';
+import { wormArtilleryBot } from './worm-artillery-bot.js';
 import propertyTycoon from './property-tycoon.js';
 import { propertyTycoonBot } from './property-tycoon-bot.js';
 import { castlesRoadsBot } from './castles-roads-bot.js';
@@ -644,6 +646,10 @@ const GAMES = [
   withSetup({ ...hexIslandDuel, bot: hexIslandDuelBot }, {
     points: { title: 'Race to', values: [7, 5, 9], label: (n) => n + ' points' },
     ...timer('timed', '60 s a turn'),
+  }),
+  withSetup({ ...wormArtillery, bot: wormArtilleryBot }, {
+    worms: { title: 'Team', values: [3, 2, 4], label: (n) => n + ' worms each' },
+    ...timer('timed', '45 s a turn'),
   }),
   withSetup({ ...propertyTycoon, bot: propertyTycoonBot }, {
     rounds: { title: 'Game length', values: [0, 40, 25], label: (n) => (n ? n + ' rounds, then the richer wins' : 'Until someone goes bust') },
