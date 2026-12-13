@@ -1,0 +1,32 @@
+/* ---- shared pieces ---- */
+
+.sc-pic { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.sc-ring { fill: none; stroke-width: 7; }
+.sc-ring.p1 { stroke: var(--p1); }
+.sc-ring.p2 { stroke: var(--p2); }
+.sc-ring.missed { stroke: #fff; stroke-dasharray: 12 8; }
+.sc-miss { stroke: var(--bad); stroke-width: 9; stroke-linecap: round; }
+.sc-cursor { fill: none; stroke-width: 6; stroke-dasharray: 16 8; }
+.sc-cursor.p1 { stroke: var(--p1); }
+.sc-cursor.p2 { stroke: var(--p2); }
+.sc-wait { color: var(--bad); }
+
+/* ---- TV ---- */
+
+.sc-host { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.sc-say { text-align: center; font-size: var(--fs-xl); font-weight: 800; }
+.sc-pics { flex: 1; min-height: 0; display: flex; gap: 1.5rem; align-items: center; justify-content: center; }
+.sc-frame { flex: 1; max-width: 48%; border: 4px solid var(--line); border-radius: var(--radius); padding: 4px; background: var(--panel); }
+.sc-frame.hide .sc-pic { visibility: hidden; }
+.sc-foot { display: flex; justify-content: center; gap: 3rem; font-size: var(--fs-lg); }
+.sc-found b { font-size: 1.3em; margin-left: 0.2em; }
+
+/* ---- phone ---- */
+
+.sc-phone { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 16px; }
+.sc-big { text-align: center; font-size: var(--fs-md); font-weight: 800; }
+.sc-big.ark-result { font-size: 1.8rem; }
+.sc-tally { display: flex; justify-content: center; gap: 1.2em; }
+.sc-phone-pics { display: flex; flex-direction: column; gap: 8px; }
+.sc-phone-pics.locked { opacity: 0.6; }
+.sc-hidden { aspect-ratio: 8 / 5; display: flex; align-items: center; justify-content: center; border-radius: var(--r-md); border: 2px dashed var(--line); color: var(--muted); }

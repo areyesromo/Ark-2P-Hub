@@ -214,6 +214,8 @@ import roadCrossing from './road-crossing.js';
 import dodgeball from './dodgeball.js';
 import pinballDuel from './pinball-duel.js';
 import hexIslandDuel from './hex-island-duel.js';
+import spotChange from './spot-change.js';
+import { spotChangeBot } from './spot-change-bot.js';
 import { hexIslandDuelBot } from './hex-island-duel-bot.js';
 import { pinballDuelBot } from './pinball-duel-bot.js';
 import { dodgeballBot } from './dodgeball-bot.js';
@@ -634,6 +636,11 @@ const GAMES = [
   withSetup({ ...hexIslandDuel, bot: hexIslandDuelBot }, {
     points: { title: 'Race to', values: [7, 5, 9], label: (n) => n + ' points' },
     ...timer('timed', '60 s a turn'),
+  }),
+  withSetup({ ...spotChange, bot: spotChangeBot }, {
+    ...firstTo(ROUNDS_WON, [2, 1, 3]),
+    changes: { title: 'Changes', values: [5, 7, 3], label: (n) => n + ' changes a picture' },
+    ...timer('timed', '60 s a picture'),
   }),
   withSetup({ ...pinballDuel, bot: pinballDuelBot, steers: true }, firstTo('Points to win', [5, 3, 7])),
   withSetup({ ...dodgeball, bot: dodgeballBot, steers: true }, {

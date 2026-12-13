@@ -10,6 +10,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🔴 Dodgeball: one ball, two halves. Throw it, dodge theirs, or catch it right on time. Three hits and you're out.
 - 🕹️ Pinball Duel: one table, a drain at each end. Flip the ball up and over, past their flippers. First to five.
 - 🏝️ Hex Island Duel: build your own realm of villages, lands and buildings, roll for resources and race to seven points.
+- 🔍 Spot the Change: two pictures, a few changes. Tap each one before the other player does.
 
 ## 0.1.87
 

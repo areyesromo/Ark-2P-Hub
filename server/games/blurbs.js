@@ -117,6 +117,7 @@ export const BLURBS = {
   dodgeball: 'Throw, dodge, or catch it to knock them a life.',
   'pinball-duel': 'Flip it past their flippers, down their drain.',
   'hex-island-duel': 'Grow your realm: villages, towns, banners.',
+  'spot-change': 'Two pictures, a few changes: tap them first.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

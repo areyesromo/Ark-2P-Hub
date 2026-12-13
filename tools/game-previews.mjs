@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100, dodgeball: 50, 'pinball-duel': 50, 'hex-island-duel': 50 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100, dodgeball: 50, 'pinball-duel': 50, 'hex-island-duel': 50, 'spot-change': 50 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -180,6 +180,16 @@ const NUDGE = {
     g.aim = { x: 0, y: -0.6 };
     g.ctx.update();
     await sleep(500);
+  },
+  // Spot the Change: the hunt under way, a change found by each.
+  'spot-change': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 50 && g.phase !== 'play'; w++) await sleep(100);
+    g.onInput(0, { type: 'tap', cell: g.changes[0].cell });
+    g.onInput(1, { type: 'tap', cell: g.changes[1].cell });
+    g.onInput(0, { type: 'tap', cell: g.changes[2].cell });
+    await sleep(300);
   },
   // Hex Island Duel: a few rounds in, both realms grown, mid-turn after the roll.
   'hex-island-duel': async () => {
