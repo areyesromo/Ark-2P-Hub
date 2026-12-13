@@ -115,6 +115,7 @@ export const BLURBS = {
   'road-crossing': 'Both frogs, one road and river: race across.',
   'horse-race': 'Secret stable tips, six horses: bet and cheer.',
   dodgeball: 'Throw, dodge, or catch it to knock them a life.',
+  'pinball-duel': 'Flip it past their flippers, down their drain.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

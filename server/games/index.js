@@ -212,6 +212,8 @@ import moneyLadder from './money-ladder.js';
 import higherLowerStats from './higher-lower-stats.js';
 import roadCrossing from './road-crossing.js';
 import dodgeball from './dodgeball.js';
+import pinballDuel from './pinball-duel.js';
+import { pinballDuelBot } from './pinball-duel-bot.js';
 import { dodgeballBot } from './dodgeball-bot.js';
 import { roadCrossingBot } from './road-crossing-bot.js';
 import mazeChase from './maze-chase.js';
@@ -627,6 +629,7 @@ const GAMES = [
     mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
     legs: { title: 'Match', values: [1, 2, 3], label: (n) => (n === 1 ? 'One leg' : 'First to ' + n + ' legs') },
   }),
+  withSetup({ ...pinballDuel, bot: pinballDuelBot, steers: true }, firstTo('Points to win', [5, 3, 7])),
   withSetup({ ...dodgeball, bot: dodgeballBot, steers: true }, {
     ...firstTo(ROUNDS_WON, [2, 1, 3]),
     lives: { title: 'Lives', values: [3, 2, 5], label: (n) => n + ' hits and you\'re out' },
@@ -746,7 +749,7 @@ const BOT_SOON = new Set([
 const FAST = new Set([
   'pong', 'air-hockey', 'snake', 'tron', 'tanks', 'volley-blobs', 'brick-duel', 'asteroid-duel', 'rally-tennis', 'sumo',
   'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel', 'maze-chase', 'road-crossing',
-  'dodgeball',
+  'dodgeball', 'pinball-duel',
 ]);
 
 /**
