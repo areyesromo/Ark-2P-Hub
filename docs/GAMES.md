@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (171)
+## Games (172)
 
-### ⚔️ Competitive (52)
+### ⚔️ Competitive (53)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -63,6 +63,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Lander Duel | `lander-duel` | Turn, fire the engine, and set down softly on the pad with fuel to spare. New gravity and wind each round. | `server/games/lander-duel-bot.js`, `server/games/lander-duel.js`, `public/games/lander-duel/`, `test/lander-duel.test.js` |
 | Bubble Duel | `bubble-duel` | Pop three of a colour; every bubble you drop lands on your rival's board. | `server/games/bubble-duel-bot.js`, `server/games/bubble-duel.js`, `public/games/bubble-duel/`, `test/bubble-duel.test.js` |
 | Darts | `darts` | Aim, watch the sway, throw. 301, 501 (finish on a double) or Round the Clock. | `server/games/darts-bot.js`, `server/games/darts.js`, `public/games/darts/`, `test/darts.test.js` |
+| Money Ladder | `money-ladder` | Climb the ladder one question at a time: answer, use a lifeline, or walk away with what you have. | `server/games/money-ladder-bot.js`, `server/games/money-ladder.js`, `public/games/money-ladder/`, `test/money-ladder.test.js` |
 | Quiz Board | `quiz-board` | Pick a clue from the board, answer first, steal their misses, then wager it all on the final. | `server/games/quiz-board-bot.js`, `server/games/quiz-board.js`, `server/games/quiz-questions.js`, `public/games/quiz-board/`, `test/quiz-board.test.js` |
 | Map Pin | `map-pin` | A city or a landmark: drop your pin on the world map. Nearer pin takes the round. | `server/games/map-pin-bot.js`, `server/games/map-pin-places.js`, `server/games/map-pin.js`, `public/games/map-pin/`, `test/map-pin.test.js` |
 | Craps | `craps` | Take turns with the dice and bet on every roll: Pass or Don't Pass, then back it with odds. More chips wins. | `server/games/craps-bot.js`, `server/games/craps.js`, `public/games/craps/`, `test/craps.test.js` |

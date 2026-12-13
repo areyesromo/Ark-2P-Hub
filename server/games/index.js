@@ -206,6 +206,8 @@ import mapPin from './map-pin.js';
 import { mapPinBot } from './map-pin-bot.js';
 import quizBoard from './quiz-board.js';
 import { quizBoardBot } from './quiz-board-bot.js';
+import moneyLadder from './money-ladder.js';
+import { moneyLadderBot } from './money-ladder-bot.js';
 import darts from './darts.js';
 import { dartsBot } from './darts-bot.js';
 import bubbleDuel from './bubble-duel.js';
@@ -608,6 +610,9 @@ const GAMES = [
   withSetup({ ...darts, bot: dartsBot }, {
     mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
     legs: { title: 'Match', values: [1, 2, 3], label: (n) => (n === 1 ? 'One leg' : 'First to ' + n + ' legs') },
+  }),
+  withSetup({ ...moneyLadder, bot: moneyLadderBot }, {
+    rungs: { title: 'Ladder', values: [15, 10], label: (n) => n + ' questions' + (n === 15 ? ' (to 1,000,000)' : ' (to 100,000)') },
   }),
   withSetup({ ...quizBoard, bot: quizBoardBot }, {
     size: { title: 'Board', values: [4, 5, 3], label: (n) => n + ' categories, ' + n * 4 + ' clues' },
