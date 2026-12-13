@@ -116,6 +116,7 @@ export const BLURBS = {
   'horse-race': 'Secret stable tips, six horses: bet and cheer.',
   dodgeball: 'Throw, dodge, or catch it to knock them a life.',
   'pinball-duel': 'Flip it past their flippers, down their drain.',
+  'hex-island-duel': 'Grow your realm: villages, towns, banners.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
