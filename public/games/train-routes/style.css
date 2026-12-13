@@ -1,0 +1,60 @@
+/* ---- shared pieces ---- */
+
+.tr-map { display: block; width: 100%; height: auto; background: #1f3b2c; border-radius: var(--r-md); }
+.tr-hit { stroke: transparent; stroke-width: 28; cursor: pointer; }
+.tr-car { stroke: rgba(0, 0, 0, 0.55); stroke-width: 1.5; }
+.tr-route.owned .tr-car { stroke: #fff; stroke-width: 3.5; }
+.tr-route.owned.p1 .tr-car { fill: var(--p1); }
+.tr-route.owned.p2 .tr-car { fill: var(--p2); }
+.tr-route.pick .tr-car { stroke: #fff; stroke-width: 4; }
+.tr-town { fill: #f5e6c8; stroke: #3b2f1e; stroke-width: 3; }
+.tr-town.mark { fill: var(--warn); stroke: #fff; stroke-width: 4; }
+.tr-name { fill: #f8fafc; font-size: 19px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #0b1a12; stroke-width: 4px; pointer-events: none; }
+.tr-card { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 3.6rem; border-radius: var(--r-sm); border: 2px solid rgba(255, 255, 255, 0.7); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); vertical-align: middle; }
+.tr-card b { background: rgba(0, 0, 0, 0.65); color: #fff; border-radius: var(--r-pill); padding: 0 0.4em; font-size: 0.95rem; }
+.tr-card.tiny { width: 1em; height: 1.3em; border-width: 1px; border-radius: 3px; }
+.tr-deck { display: inline-flex; flex-direction: column; align-items: center; font-size: 2rem; line-height: 1; }
+.tr-deck small { font-size: 0.75rem; color: var(--muted); }
+.tr-tix { padding: 2px 0; }
+.tr-tix.done { color: var(--good); }
+.tr-tix.miss { color: var(--bad); }
+.tr-last { color: var(--warn); font-weight: 800; }
+
+/* ---- TV ---- */
+
+.tr-host { flex: 1; min-height: 0; display: flex; gap: 1rem; }
+.tr-mapbox { flex: 1; min-width: 0; display: flex; align-items: center; }
+.tr-panel { width: 21rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 1.1rem; overflow: hidden; }
+.tr-player { padding: 0.5rem 0.8rem; border-radius: var(--radius); border: 2px solid var(--line); background: var(--panel); display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.tr-player.turn { border-color: var(--warn); }
+.tr-pname { font-weight: 800; }
+.tr-player b { font-size: 2rem; grid-row: span 2; }
+.tr-pstats { color: var(--muted); }
+.tr-say { text-align: center; font-weight: 800; font-size: var(--fs-lg); }
+.tr-market { display: flex; gap: 0.4rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+.tr-log { color: var(--muted); font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.tr-final { display: flex; flex-direction: column; gap: 0.6rem; font-size: 1rem; }
+.tr-final h3 { margin: 0; }
+
+/* ---- phone ---- */
+
+.tr-phone { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 16px; }
+.tr-big { text-align: center; font-size: var(--fs-md); font-weight: 800; }
+.tr-big.ark-result { font-size: 1.8rem; }
+.tr-tally { display: flex; justify-content: center; gap: 1em; flex-wrap: wrap; }
+.tr-phone .tr-last { text-align: center; }
+/* (the map is wider than the phone, to read the towns and tap the routes: it scrolls sideways) */
+.tr-phone-map { overflow-x: auto; border-radius: var(--r-md); }
+.tr-phone-map .tr-map { width: 190%; max-width: none; }
+.tr-phone-map .tr-name { font-size: 24px; }
+.tr-hint { text-align: center; font-size: 0.9rem; }
+.tr-claim { text-align: center; padding: 8px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); }
+.tr-pay { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.tr-market.phone { justify-content: space-between; }
+.tr-cardbtn { padding: 2px; background: none; border: none; min-width: 0; }
+.tr-cardbtn:disabled { opacity: 0.45; }
+.tr-hand { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.tr-offer { display: flex; flex-direction: column; gap: 6px; }
+.tr-ticket { text-align: left; }
+.tr-ticket.on { border-color: var(--me); }
+.tr-tickets { font-size: 0.95rem; }

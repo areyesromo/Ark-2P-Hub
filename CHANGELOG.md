@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.89
 
 - 🏰 Castles & Roads: lay land tiles to build a map together, and claim its roads, cities and cloisters with your followers.
+- 🚂 Train Routes: collect coloured cards, claim railway routes and link the towns on your secret tickets. Phones only.
 
 ## 0.1.88
 

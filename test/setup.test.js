@@ -32,6 +32,10 @@ test('every game opens on a setup screen, its own or the hub\'s', () => {
       }
       assert.deepEqual(game.playerView(1).hubSetup, v.hubSetup);
       assert.equal(game.playerView(1).you, 1);
+      // Once begun, the game must not call a phase of its own 'setup': the screens would take it
+      // for the hub's setup screen (Ark.setup.isHub) and never show the game.
+      game.onInput(0, { type: 'go' });
+      assert.notEqual(game.hostView().phase, 'setup', `${id} starts in a phase called 'setup'`);
     }
   }
 });
