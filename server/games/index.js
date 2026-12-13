@@ -208,6 +208,8 @@ import quizBoard from './quiz-board.js';
 import { quizBoardBot } from './quiz-board-bot.js';
 import moneyLadder from './money-ladder.js';
 import higherLowerStats from './higher-lower-stats.js';
+import roadCrossing from './road-crossing.js';
+import { roadCrossingBot } from './road-crossing-bot.js';
 import mazeChase from './maze-chase.js';
 import { mazeChaseBot } from './maze-chase-bot.js';
 import gemSwapDuel from './gem-swap-duel.js';
@@ -617,6 +619,9 @@ const GAMES = [
     mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
     legs: { title: 'Match', values: [1, 2, 3], label: (n) => (n === 1 ? 'One leg' : 'First to ' + n + ' legs') },
   }),
+  withSetup({ ...roadCrossing, bot: roadCrossingBot }, {
+    target: { title: 'Race', values: [5, 3, 7], label: (n) => 'First to ' + n + ' crossings' },
+  }),
   withSetup({ ...mazeChase, bot: mazeChaseBot, steers: true }, {
     runs: { title: 'Match', values: [2, 1, 3], label: (n) => (n === 1 ? 'One run each' : n + ' runs each') + ' (a new maze every two)' },
   }),
@@ -728,7 +733,7 @@ const BOT_SOON = new Set([
 /** Fast action games: over the internet a moment's delay shows, so they're best in the same room. */
 const FAST = new Set([
   'pong', 'air-hockey', 'snake', 'tron', 'tanks', 'volley-blobs', 'brick-duel', 'asteroid-duel', 'rally-tennis', 'sumo',
-  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel', 'maze-chase',
+  'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel', 'maze-chase', 'road-crossing',
 ]);
 
 /**

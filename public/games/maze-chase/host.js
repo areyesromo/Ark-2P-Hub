@@ -105,7 +105,7 @@
       if (bk !== bannerKey) {
         bannerKey = bk;
         const b = root.querySelector('.mc-banner');
-        b.innerHTML = bk;
+        if (bk) b.innerHTML = bk; // (keeps its last words while it fades out)
         b.classList.toggle('show', !!bk);
       }
     },

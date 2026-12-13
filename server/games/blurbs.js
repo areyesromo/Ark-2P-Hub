@@ -112,6 +112,7 @@ export const BLURBS = {
   'higher-lower-stats': 'Is it higher or lower? Facts and figures.',
   'gem-swap-duel': 'Swap gems; chains drop stones on your rival.',
   'maze-chase': 'Eat the dots or be the ghost, then swap.',
+  'road-crossing': 'Both frogs, one road and river: race across.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',
