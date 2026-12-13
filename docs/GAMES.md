@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (176)
+## Games (177)
 
 ### ⚔️ Competitive (57)
 
@@ -73,7 +73,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Craps | `craps` | Take turns with the dice and bet on every roll: Pass or Don't Pass, then back it with odds. More chips wins. | `server/games/craps-bot.js`, `server/games/craps.js`, `public/games/craps/`, `test/craps.test.js` |
 | Flags and Capitals | `flags-capitals` | A fast geography quiz: name the flag, the capital or the country. First right answer takes the point. | `server/games/flags-capitals-bot.js`, `server/games/flags-capitals-data.js`, `server/games/flags-capitals.js`, `public/games/flags-capitals/`, `test/flags-capitals.test.js` |
 
-### 🎲 Dice & Board (62)
+### 🎲 Dice & Board (63)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -122,6 +122,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | War | `war` | Turn over a card, the higher takes both. A tie is war! Win every card to win. | `server/games/war-bot.js`, `server/games/war.js`, `public/games/war/`, `test/war.test.js` |
 | Slots Duel | `slots` | One machine, ten pulls each. Hold the reels you like and spin the rest. Most chips wins. | `server/games/slots-bot.js`, `server/games/slots.js`, `public/games/slots/`, `test/slots.test.js` |
 | Pinochle | `pinochle` | The two-handed classic: take tricks to lay down melds while the stock lasts, then fight for the aces, tens and kings. First to 1000. | `server/games/pinochle-bot.js`, `server/games/pinochle.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/pinochle/`, `test/pinochle.test.js` |
+| Horse Race Bets | `horse-race` | Read the odds, trust your stable tips, and back a horse. Most coins after six races wins. | `server/games/horse-race-bot.js`, `server/games/horse-race.js`, `public/games/horse-race/`, `test/horse-race.test.js` |
 | Roulette | `roulette` | One wheel, both betting on the same spin, in secret. Most chips after ten spins wins. | `server/games/roulette-bot.js`, `server/games/roulette.js`, `public/games/roulette/`, `test/roulette.test.js` |
 | Cheat | `cheat` | Lay cards face down and say what they are. Lie when you must, call "Cheat!" when they do. First to empty their hand wins. | `server/games/cheat-bot.js`, `server/games/cheat.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/cheat/`, `test/cheat.test.js` |
 | Card Golf | `card-golf` | Six cards face down: swap and turn them up to get the lowest score. Twos are minus two, pairs in a column cancel. | `server/games/card-golf-bot.js`, `server/games/card-golf.js`, `public/games/blackjack/table.js`, `public/games/blackjack/style.css`, `public/games/card-golf/`, `test/card-golf.test.js` |

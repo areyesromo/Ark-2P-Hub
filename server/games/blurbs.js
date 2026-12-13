@@ -113,6 +113,7 @@ export const BLURBS = {
   'gem-swap-duel': 'Swap gems; chains drop stones on your rival.',
   'maze-chase': 'Eat the dots or be the ghost, then swap.',
   'road-crossing': 'Both frogs, one road and river: race across.',
+  'horse-race': 'Secret stable tips, six horses: bet and cheer.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

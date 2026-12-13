@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.88
+
+- 🏇 Horse Race Bets: six horses, secret stable tips on your phone, and a race on the TV. Back the winner, end with more coins.
+
 ## 0.1.87
 
 - 💰 Money Ladder: a quiz climb for two. Answer to go up a rung, use your 50:50 and Ask the crowd, or walk away with what you have.
