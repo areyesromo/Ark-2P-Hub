@@ -208,6 +208,8 @@ import quizBoard from './quiz-board.js';
 import { quizBoardBot } from './quiz-board-bot.js';
 import moneyLadder from './money-ladder.js';
 import higherLowerStats from './higher-lower-stats.js';
+import gemSwapDuel from './gem-swap-duel.js';
+import { gemSwapDuelBot } from './gem-swap-duel-bot.js';
 import { higherLowerStatsBot } from './higher-lower-stats-bot.js';
 import { moneyLadderBot } from './money-ladder-bot.js';
 import darts from './darts.js';
@@ -612,6 +614,9 @@ const GAMES = [
   withSetup({ ...darts, bot: dartsBot }, {
     mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
     legs: { title: 'Match', values: [1, 2, 3], label: (n) => (n === 1 ? 'One leg' : 'First to ' + n + ' legs') },
+  }),
+  withSetup({ ...gemSwapDuel, bot: gemSwapDuelBot }, {
+    time: { title: 'Time', values: [90, 60, 120], label: (n) => (n === 60 ? '1 minute' : n === 90 ? '1½ minutes' : '2 minutes') },
   }),
   withSetup({ ...higherLowerStats, bot: higherLowerStatsBot }, {
     rounds: { title: 'Rounds', values: [10, 5, 15], label: (n) => n + ' rounds' },

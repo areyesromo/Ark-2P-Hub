@@ -23,6 +23,8 @@
     ],
   };
   const STEP_MS = 230;
+  // Gem Swap Duel's stones (6): grey blocks, the same in every look.
+  const STONE = { c: '#78716c', s: '🪨' };
 
   function create(el) {
     let size = 0;
@@ -33,6 +35,7 @@
     let marks = { selected: null, cursor: null };
     let cells = [];
     let gems = THEMES.classic;
+    let latest = null; // the newest board from the server (stones can land while a swap plays back)
 
     function build(n) {
       size = n;
@@ -54,7 +57,7 @@
     function paint(board, cls) {
       board.forEach(function (g, i) {
         const span = cells[i].firstChild;
-        const gem = gems[g] || { c: 'transparent', s: '' };
+        const gem = g === 6 ? STONE : gems[g] || { c: 'transparent', s: '' };
         if (span.textContent !== gem.s || span.style.getPropertyValue('--c') !== gem.c) {
           span.textContent = gem.s;
           span.style.setProperty('--c', gem.c);
@@ -92,7 +95,7 @@
       });
       later(function () {
         timers = [];
-        paint(final);
+        paint(latest || final);
       }, t);
     }
 
@@ -100,6 +103,7 @@
       /** marks: { selected, cursor } cells to outline. */
       show: function (v, m) {
         marks = m || marks;
+        latest = v.board;
         gems = THEMES[v.look] || THEMES.classic;
         if (v.size !== size) build(v.size);
         if (v.last && !v.last.nope && v.last.n !== lastN) {
