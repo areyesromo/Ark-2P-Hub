@@ -230,7 +230,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Number Memory | `numbers` | Remember the number, then type it back. One digit longer every time. | `server/solo/games/numbers.js`, `public/games/numbers/`, `test/solo-numbers.test.js` |
 | Odd One Out | `oddone` | One square is a shade different. Spot it, fast: the grid grows and the shades get closer. | `server/solo/games/oddone.js`, `public/games/oddone/`, `test/solo-oddone.test.js` |
 
-## Minigames (53)
+## Minigames (54)
 
 Micro minigames (a few seconds each) play in **Micro Mayhem**; party minigames (up to about 30 s)
 play in **Party Minigames** and after every round of **Party Board**. 3D ones use three.js.
@@ -290,6 +290,7 @@ play in **Party Minigames** and after every round of **Party Board**. 3D ones us
 | Hot Air Race | `hot-air-race` | party | 2D | Hold BURN to rise, let go to sink. Find the fastest wind and race to the flag | `server/games/minis/hot-air-race.js`, `public/games/minis/hot-air-race.js`, `test/minis-party10.test.js` |
 | Cup Stack | `cup-stack` | party | 2D | Tap LEFT or RIGHT as the strip shows: build each pyramid, then take it down. Wrong hand fumbles | `server/games/minis/cup-stack.js`, `public/games/minis/cup-stack.js`, `test/minis-party10.test.js` |
 | Higher or Lower | `higher-lower` | party | 2D | Is the next card higher or lower? Right calls in a row score more | `server/games/minis/higher-lower.js`, `public/games/minis/higher-lower.js`, `test/minis-party10.test.js` |
+| Hammer Bell | `hammer-bell` | party | 2D | SWING (tap, shake or A) as the meter hits the top. Three rounds, quicker each time | `server/games/minis/hammer-bell.js`, `public/games/minis/hammer-bell.js`, `test/minis-party11.test.js` |
 
 ## Ideas (not built yet)
 <!-- ideas: hand-written below this line, kept when the file is regenerated -->

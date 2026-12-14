@@ -853,6 +853,18 @@ export const PLAYERS = {
     if (v > 0 && stopsAt < CURL.SHEET.button - 0.2) return { type: 'sweep', botDelayMs: (1000 / L.rate) * (0.8 + rng() * 0.4) };
     return null;
   },
+  'hammer-bell'({ s, you, el, L, rng, m, react, at }) {
+    // It watches the meter a moment and swings for the next time it tops out, off by its timing.
+    if (s.stage !== 'swing' || s.swung[you]) return null;
+    if (m.round !== s.round) {
+      m.round = s.round;
+      const from = Math.max(el, s.roundAt) + react() + 250 * L.think;
+      // (the meter peaks halfway through each trip)
+      const k = Math.ceil((from - s.roundAt - s.period / 2) / s.period);
+      m.t = Math.max(s.roundAt, s.roundAt + s.period / 2 + Math.max(0, k) * s.period + gauss(rng) * L.timing);
+    }
+    return { type: 'swing', t: Math.round(m.t), ...at(m.t), botFor: 'r' + s.round };
+  },
 };
 
 /** Cannon Lob: an angle and power that land on the rival's tower in this wind (a search of shots). */

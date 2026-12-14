@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.91
+
+- 🔔 A new party minigame, Hammer Bell: swing as the meter tops out and send the puck up the strongman tower. Ring the bell to take the round; best of three.
+
 ## 0.1.90
 
 - 🎡 Roulette: the betting clock shows the right time from the moment a spin starts.

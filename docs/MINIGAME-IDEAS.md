@@ -18,7 +18,6 @@ we discuss more. Take an idea off the list when it ships.
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Hammer Bell | Swing (shake or a timed tap) to send the puck up the tower; ring the bell, best of three. | 3D base |
 | Shuffleboard | Slide pucks down a table into the scoring zones, knocking the other's off. Curling's physics, short table. | 3D base |
 | Basket Shot | Swipe to shoot from spots round the arc; the hoop moves in the last round. | 3D art |
 | Paper Plane | Throw angle and power, then tilt (or buttons) to ride the wind; furthest wins. | 3D art |
