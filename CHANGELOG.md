@@ -4,6 +4,13 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.90
+
+- 🎡 Roulette: the betting clock shows the right time from the moment a spin starts.
+- 🦠 Outbreak: a co-op race round a world map. Treat four spreading diseases, swap cards and find all four cures before the outbreaks get out of hand.
+- 🥷 Heist: a co-op break-in. One sneaks through the building seeing only what's close; the other sees every guard and camera, opens the doors and talks them through.
+- 🚀 Starship Crew: a co-op shooter for two. One flies the ship and dashes out of trouble; the other aims the turret, fires and fixes what the hits break. Survive the waves together.
+
 ## 0.1.89
 
 - 🏰 Castles & Roads: lay land tiles to build a map together, and claim its roads, cities and cloisters with your followers.

@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emit = (s, ev, data) => new Promise((resolve) => s.emit(ev, data, resolve));
 // The 3D games take a moment longer to build their scene.
-const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100, dodgeball: 50, 'pinball-duel': 50, 'hex-island-duel': 50, 'spot-change': 50, 'castles-roads': 50, 'train-routes': 50, 'hex-island': 50, 'property-tycoon': 50, 'worm-artillery': 50 };
+const WAIT = { 'kart-race-3d': 9000, 'ten-pin': 7000, 'tower-stack': 7000, 'dungeon-duo': 8000, 'marble-maze': 7000, 'party-board': 8000, 'which-box': 900, 'odd-even': 900, 'video-poker': 900, 'red-dog': 900, baccarat: 1500, 'flags-capitals': 1200, craps: 500, 'map-pin': 300, 'quiz-board': 300, darts: 300, 'bubble-duel': 300, 'lander-duel': 100, 'money-ladder': 300, 'higher-lower-stats': 300, 'gem-swap-duel': 300, 'maze-chase': 200, 'road-crossing': 200, 'horse-race': 100, dodgeball: 50, 'pinball-duel': 50, 'hex-island-duel': 50, 'spot-change': 50, 'castles-roads': 50, 'train-routes': 50, 'hex-island': 50, 'property-tycoon': 50, 'worm-artillery': 50, outbreak: 50, heist: 50, 'starship-crew': 50 };
 
 // A few games need more than "go" to show something worth seeing: both ready up, a word picked
 // and drawn, the gas held.
@@ -180,6 +180,57 @@ const NUDGE = {
     g.aim = { x: 0, y: -0.6 };
     g.ctx.update();
     await sleep(500);
+  },
+  // Outbreak: a few turns in, cubes spreading and the two of you out on the map.
+  outbreak: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let k = 0; k < 400 && g.turnNo < 7 && g.phase !== 'over'; k++) {
+      const slot = g.phase === 'discard' ? g.discarder : g.turn;
+      const move = liveRoom.gameDef.bot(g.playerView(slot), 'hard', Math.random, 0, {});
+      if (move) g.onInput(slot, move);
+    }
+    g.ctx.update();
+    await sleep(300);
+  },
+  // Heist: a dozen steps in, a door open and a guard in sight of the thief.
+  heist: async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    const memory = [{}, {}];
+    for (let k = 0; k < 300 && g.tick < 34 && g.phase === 'play'; k++) {
+      for (const slot of [g.hackerSlot, g.thiefSlot]) {
+        const move = liveRoom.gameDef.bot(g.playerView(slot), 'hard', Math.random, 0, memory[slot]);
+        if (move) g.onInput(slot, move);
+      }
+    }
+    g.ctx.update();
+    await sleep(300);
+  },
+  // Starship Crew: mid-wave, a drone and a gunship closing in, shots flying, the shield up.
+  'starship-crew': async () => {
+    for (let w = 0; w < 30 && !(liveRoom.game && liveRoom.game.game); w++) await sleep(100);
+    const g = liveRoom.game.game;
+    for (let w = 0; w < 60 && g.phase !== 'play'; w++) await sleep(100);
+    const now = g.ctx.now();
+    g.wave = 3;
+    g.kills = 14;
+    g.ship.hull = 4;
+    g.broken.engine = true;
+    g.queue = ['drone', 'drone', 'rock'];
+    g.spawnAt = Infinity;
+    g.ship.x = 7;
+    g.ship.y = 5;
+    g.ship.turret = -0.5;
+    const foe = (kind, x, y, vx, vy, hp) => ({ id: ++g.ids, kind, x, y, vx, vy, hp, born: now, fireAt: Infinity, hitAt: -Infinity });
+    g.foes = [foe('drone', 11, 2.6, -1.8, 0.9, 1), foe('drone', 3, 7.6, 1.5, -1, 1), foe('gunship', 12.5, 6.5, 0, 0, 2), foe('rock', 2.5, 2, 0.5, 0.3, 3)];
+    g.foeShots = [{ x: 10.5, y: 6, vx: -3.5, vy: -1, born: now }];
+    g.shots = [{ x: 8.2, y: 4.35, vx: 10.5, vy: -5.7, born: now }, { x: 9.3, y: 3.75, vx: 10.5, vy: -5.7, born: now }];
+    // (frozen there for the picture)
+    g.steer = () => {};
+    g.step = () => {};
+    g.ctx.update();
+    await sleep(300);
   },
   // Worm Artillery: four shots in, a few holes dug, the next worm taking aim.
   'worm-artillery': async () => {

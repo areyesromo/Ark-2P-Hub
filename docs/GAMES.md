@@ -9,7 +9,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (186)
+## Games (189)
 
 ### ⚔️ Competitive (61)
 
@@ -150,7 +150,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Canasta | `canasta` | Meld your cards by rank, build canastas of seven, and take the pile when it pays. | `server/games/canasta-bot.js`, `server/games/canasta.js`, `public/games/canasta/`, `test/canasta.test.js` |
 | Dice Party | `dice-party` | Yahtzee-style: roll five dice up to three times, hold the ones you want, and score them in one of 13 boxes. Full house, straights, five of a kind… highest total wins. | `server/games/dice-party-bot.js`, `server/games/dice-party.js`, `public/games/dice-party/`, `test/dice.test.js`, `test/sounds.test.js` |
 
-### 🤝 Co-op & casual (10)
+### 🤝 Co-op & casual (13)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -162,6 +162,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Marble Maze | `marble-maze` | Co-op 3D: tilt the board together to roll the marble to the goal. One of you tilts left and right, the other forwards and back. Mind the holes! | `server/games/marble-maze-bot.js`, `server/games/marble-maze.js`, `public/games/marble-maze/`, `test/marble-maze.test.js` |
 | Mind Meld | `mind-meld` | Co-op: one of you secretly sees a spot on a scale (Cold ↔ Hot) and gives a clue; the other turns the dial to it. Closer means more stars. | `server/games/mind-meld.js`, `public/games/mind-meld/`, `test/mind-meld.test.js` |
 | Silent Count | `silent-count` | Co-op, no talking: play all your cards onto one pile in rising order, without taking turns. Feel the moment. | `server/games/silent-count-bot.js`, `server/games/silent-count.js`, `public/games/silent-count/`, `test/silent-count.test.js` |
+| Starship Crew | `starship-crew` | Co-op: one flies the ship, the other turns the turret, fires and fixes what breaks. Survive the waves together. | `server/games/starship-crew-bot.js`, `server/games/starship-crew.js`, `public/games/starship-crew/`, `test/starship-crew.test.js` |
+| Heist | `heist` | Co-op: one sneaks through the building, the other sees every guard and camera and opens the doors. Talk your way in and out. | `server/games/heist-bot.js`, `server/games/heist-maps.js`, `server/games/heist.js`, `public/games/heist/`, `test/heist.test.js` |
+| Outbreak | `outbreak` | Co-op: travel the world treating four spreading diseases, and find all four cures before they break out. | `server/games/outbreak-bot.js`, `server/games/outbreak-map.js`, `server/games/outbreak.js`, `public/games/outbreak/`, `test/outbreak.test.js` |
 | Fireworks Show | `fireworks-show` | Co-op: you see your partner's cards but never your own. Hint, and play the colours in order, 1 to 5. | `server/games/fireworks-show-bot.js`, `server/games/fireworks-show.js`, `public/games/fireworks-show/`, `test/fireworks-show.test.js` |
 | Sketch & Guess | `sketch-guess` | One of you draws a secret word on your phone, the other guesses. Play as a team and collect stars. 6 rounds. | `server/games/sketch-guess.js`, `server/games/sketch-words.js`, `public/games/sketch-guess/`, `test/sketch-guess.test.js`, `test/sounds.test.js` |
 

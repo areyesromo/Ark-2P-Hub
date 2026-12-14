@@ -220,6 +220,12 @@ import trainRoutes from './train-routes.js';
 import { trainRoutesBot } from './train-routes-bot.js';
 import hexIsland from './hex-island.js';
 import { hexIslandBot } from './hex-island-bot.js';
+import starshipCrew from './starship-crew.js';
+import { starshipCrewBot } from './starship-crew-bot.js';
+import heist from './heist.js';
+import { heistBot } from './heist-bot.js';
+import outbreak from './outbreak.js';
+import { outbreakBot } from './outbreak-bot.js';
 import wormArtillery from './worm-artillery.js';
 import { wormArtilleryBot } from './worm-artillery-bot.js';
 import propertyTycoon from './property-tycoon.js';
@@ -647,6 +653,18 @@ const GAMES = [
     points: { title: 'Race to', values: [7, 5, 9], label: (n) => n + ' points' },
     ...timer('timed', '60 s a turn'),
   }),
+  withSetup({ ...starshipCrew, bot: starshipCrewBot, steers: true }, {
+    waves: { title: 'Waves', values: [5, 8], label: (n) => n + ' waves' + (n === 8 ? ' (a long haul)' : '') },
+    pilot: { title: 'Who flies', values: [1, 2], label: (n) => 'Player ' + n + ' pilots (the other is the gunner)' },
+  }),
+  withSetup({ ...heist, bot: heistBot }, {
+    map: { title: 'The job', values: ['bank', 'museum'], label: (k) => ({ bank: 'The Bank', museum: 'The Museum (more guards)' })[k] },
+    thief: { title: 'Who sneaks in', values: [1, 2], label: (n) => 'Player ' + n + ' is the thief (the other hacks)' },
+  }),
+  withSetup({ ...outbreak, bot: outbreakBot }, {
+    epidemics: { title: 'Epidemics', values: [4, 5, 6], label: (n) => n + ' epidemic cards' + ({ 4: ' (the gentlest)', 5: ' (harder)', 6: ' (hardest)' })[n] },
+    ...timer('off', '90 s a turn'),
+  }),
   withSetup({ ...wormArtillery, bot: wormArtilleryBot }, {
     worms: { title: 'Team', values: [3, 2, 4], label: (n) => n + ' worms each' },
     ...timer('timed', '45 s a turn'),
@@ -803,11 +821,11 @@ const FAST = new Set([
  * and casino games, the long ones you sit down for. The room saves them while they wait for a
  * move (see Room#saveGame and saves.js); a game with a turn clock gives resumed() to restart it.
  */
-export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'horse-race', 'craps', 'hex-island-duel', 'castles-roads', 'train-routes', 'hex-island', 'property-tycoon'];
+export const RESUMES = ['checkers', 'connect-four', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'crazy-eights', 'liars-dice', 'memory-match', 'reversi', 'blackjack', 'mine-duel', 'backgammon', 'gin-rummy', 'colour-clash', 'chess', 'ludo', 'dominoes', 'five-in-a-row', 'morris', 'holdem', 'cribbage', 'lucky-seven', 'video-poker', 'go-fish', 'spades', 'hex', 'ultimate-ttt', 'red-dog', 'hearts', 'baccarat', 'shut-the-box', 'farkle', 'wall-race', 'chinese-checkers', 'go', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'expeditions', 'market-trade', 'bomb-cards', 'number-tiles', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'lineup', 'slap-stack', 'gem-market', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'horse-race', 'craps', 'hex-island-duel', 'castles-roads', 'train-routes', 'hex-island', 'property-tycoon', 'outbreak'];
 for (const g of GAMES) if (RESUMES.includes(g.id)) g.resumes = true;
 
 export const FOLDERS = {
-  board: ['chess', 'checkers', 'chinese-checkers', 'connect-four', 'five-in-a-row', 'go', 'hex', 'ultimate-ttt', 'wall-race', 'morris', 'reversi', 'backgammon', 'ludo', 'dominoes', 'mine-duel', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'shut-the-box', 'farkle', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'number-tiles', 'lineup', 'gem-market', 'hex-island-duel', 'castles-roads', 'train-routes', 'hex-island', 'property-tycoon'],
+  board: ['chess', 'checkers', 'chinese-checkers', 'connect-four', 'five-in-a-row', 'go', 'hex', 'ultimate-ttt', 'wall-race', 'morris', 'reversi', 'backgammon', 'ludo', 'dominoes', 'mine-duel', 'mancala', 'dots-boxes', 'battleship', 'dice-party', 'shut-the-box', 'farkle', 'who-is-it', 'snakes-ladders', 'pawn-race', 'hidden-ranks', 'word-tiles', 'number-tiles', 'lineup', 'gem-market', 'hex-island-duel', 'castles-roads', 'train-routes', 'hex-island', 'property-tycoon', 'outbreak'],
   cards: ['crazy-eights', 'colour-clash', 'gin-rummy', 'blackjack', 'holdem', 'speed', 'cribbage', 'lucky-seven', 'liars-dice', 'memory-match', 'video-poker', 'go-fish', 'spades', 'hearts', 'red-dog', 'baccarat', 'expeditions', 'market-trade', 'bomb-cards', 'property-deal', 'cheat', 'card-golf', 'palace-letters', 'build-piles', 'picnic-draft', 'bluff-court', 'road-race', 'ten-phases', 'slap-stack', 'wild-crowns', 'double-match', 'old-maid', 'canasta', 'war', 'slots', 'pinochle', 'roulette', 'horse-race', 'craps'],
 };
 const folderOf = (id) => Object.keys(FOLDERS).find((k) => FOLDERS[k].includes(id)) || null;
