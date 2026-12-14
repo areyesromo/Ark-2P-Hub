@@ -9,9 +9,9 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 `public/games/<id>/`; a minigame is a module in `server/games/minis/` listed in
 `server/games/minis/index.js`, with its screens in `public/games/minis/<id>.js`.
 
-## Games (189)
+## Games (193)
 
-### ⚔️ Competitive (61)
+### ⚔️ Competitive (65)
 
 | Game | id | What it is | Files |
 | --- | --- | --- | --- |
@@ -62,6 +62,10 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Slide Puzzle Race | `slide-race` | The same scrambled sliding puzzle for both of you. First to put the tiles back in order wins. | `server/games/slide-race-bot.js`, `server/games/slide-race.js`, `server/solo/games/slide.js`, `public/games/slide/`, `public/games/slide-race/`, `test/slide-race.test.js` |
 | Lander Duel | `lander-duel` | Turn, fire the engine, and set down softly on the pad with fuel to spare. New gravity and wind each round. | `server/games/lander-duel-bot.js`, `server/games/lander-duel.js`, `public/games/lander-duel/`, `test/lander-duel.test.js` |
 | Bubble Duel | `bubble-duel` | Pop three of a colour; every bubble you drop lands on your rival's board. | `server/games/bubble-duel-bot.js`, `server/games/bubble-duel.js`, `public/games/bubble-duel/`, `test/bubble-duel.test.js` |
+| Table Football | `table-football` | The bar-room table with men on rods: slide your two rods into the ball's way and kick it past theirs. First to 5. | `server/games/table-football-bot.js`, `server/games/table-football.js`, `public/games/table-football/`, `test/table-football.test.js` |
+| Basketball 1v1 | `basketball` | Half court street ball: drive, pull up and shoot, or jump to block. 1s and 2s, first to 11. | `server/games/basketball-bot.js`, `server/games/basketball.js`, `public/games/basketball/`, `test/basketball.test.js` |
+| Pool | `pool` | 8-ball or 9-ball on a full table: aim on your phone, pull back the cue for power, and pot your balls. Fouls give the cue ball in hand. | `server/games/pool-bot.js`, `server/games/pool.js`, `public/games/pool/`, `test/pool.test.js` |
+| Ramp Roll | `ramp-roll` | Roll up the ramp and hop into the rings: 10 to 50, and 100 in the corners. Nine balls each, side by side. | `server/games/ramp-roll-bot.js`, `server/games/ramp-roll.js`, `public/games/ramp-roll/`, `test/ramp-roll.test.js` |
 | Darts | `darts` | Aim, watch the sway, throw. 301, 501 (finish on a double) or Round the Clock. | `server/games/darts-bot.js`, `server/games/darts.js`, `public/games/darts/`, `test/darts.test.js` |
 | Worm Artillery | `worm-artillery` | Two teams of worms on a breakable island: aim, mind the wind, and blast the other team into the sea. | `server/games/worm-artillery-bot.js`, `server/games/worm-artillery-world.js`, `server/games/worm-artillery.js`, `public/games/worm-artillery/`, `test/worm-artillery.test.js` |
 | Spot the Change | `spot-change` | Two pictures, a few changes: tap them before they do. | `server/games/spot-change-bot.js`, `server/games/spot-change.js`, `public/games/spot-change/`, `test/spot-change.test.js` |

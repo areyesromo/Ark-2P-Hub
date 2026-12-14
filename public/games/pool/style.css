@@ -1,0 +1,46 @@
+/* Pool: the 3D table fills the arena under the players' cards. */
+.pool-host { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; gap: 0.4rem; }
+.pool-hud { display: flex; justify-content: center; align-items: stretch; gap: 1rem; }
+.pool-card { min-width: 15rem; padding: 0.3rem 1rem; border-radius: var(--r-md); background: var(--panel); border: 2px solid var(--line); text-align: center; }
+.pool-card.p1 { border-color: var(--p1); }
+.pool-card.p2 { border-color: var(--p2); }
+.pool-card.turn { box-shadow: 0 0 0 3px var(--warn); }
+.pool-card .who { font-weight: 800; font-size: var(--fs-lg); }
+.pool-card .racks { font-size: 1.9rem; font-weight: 900; line-height: 1.1; }
+.pool-card .racks small { font-size: var(--fs-sm); color: var(--muted); }
+.pool-card .grp { font-size: var(--fs-sm); color: var(--muted); }
+.pool-card .balls, .pool-mid .balls { display: flex; gap: 0.2rem; justify-content: center; flex-wrap: wrap; min-height: 1.6rem; }
+.pool-mid { align-self: center; text-align: center; display: flex; flex-direction: column; gap: 0.2rem; align-items: center; }
+.pool-mid .rules { font-weight: 900; font-size: var(--fs-lg); }
+.pool-mid .clock { font-family: ui-monospace, monospace; font-weight: 900; color: #fbbf24; background: #111; border-radius: var(--r-sm); padding: 0 0.5rem; }
+.pool-mid .clock.low { color: #f87171; }
+/* a ball in the cards: its colour (a stripe a band of it on white), with its number */
+.pb { --c: #888; display: inline-block; width: 1.5rem; height: 1.5rem; line-height: 1.5rem; border-radius: 50%; background: var(--c); color: #111; font-style: normal; font-weight: 800; font-size: 0.7rem; text-align: center; box-shadow: inset 0 0 0 0.32rem var(--c), inset 0 0 0 1rem #f8fafc; }
+.pb.st { background: linear-gradient(#f8fafc 0 25%, var(--c) 25% 75%, #f8fafc 75%); box-shadow: inset 0 0 0 0.32rem transparent, inset 0 0 0 1rem transparent; }
+.pb.st::before { content: ''; }
+.pb.down { opacity: 0.2; }
+.pb.low { outline: 3px solid var(--good); }
+.pool-arena { position: relative; flex: 1; min-height: 0; border-radius: var(--r-md); overflow: hidden; }
+.pool-arena canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.pool-say { position: absolute; left: 0; right: 0; top: 0.7rem; text-align: center; font-size: var(--fs-xl); font-weight: 800; text-shadow: 0 2px 6px #000; pointer-events: none; z-index: 1; }
+.pool-foul { color: #fca5a5; }
+.pool-meter { position: absolute; bottom: 1rem; width: 24%; height: 1.2rem; border-radius: var(--r-pill); background: var(--bg-2); border: 2px solid var(--line); overflow: hidden; }
+.pool-meter.m0 { left: 1rem; }
+.pool-meter.m1 { right: 1rem; }
+.pool-meter span { display: block; height: 100%; width: 0; background: var(--warn); }
+.pool-meter.hidden, .pool-err.hidden { display: none; }
+.pool-err { position: absolute; inset: 40% 10% auto; text-align: center; }
+/* the phone */
+.pool-phone { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 12px; text-align: center; }
+.pool-phone .score { color: var(--muted); font-weight: 700; }
+.pool-phone .status { font-weight: 700; min-height: 2.6em; }
+.pool-play { flex: 1; min-height: 0; display: flex; gap: 8px; }
+.pool-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.pool-wrap canvas { touch-action: none; }
+.pool-strip { position: relative; width: 4.2rem; border-radius: var(--radius); background: var(--panel); border: 3px solid var(--line); touch-action: none; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: var(--fs-sm); color: var(--muted); user-select: none; -webkit-user-select: none; }
+.pool-strip .fill { position: absolute; left: 0; right: 0; top: 0; height: 0; background: linear-gradient(var(--good), var(--warn), var(--bad)); opacity: 0.85; }
+.pool-strip span { position: relative; }
+.pool-nudge { display: flex; gap: 8px; }
+.pool-nudge button { flex: 1; min-height: 3rem; font-weight: 800; touch-action: none; }
+.pool-phone:not(.mine) .pool-strip, .pool-phone:not(.mine) .pool-nudge { opacity: 0.4; }
+.pool-phone.mine .pool-strip { border-color: var(--me); color: var(--text); }
