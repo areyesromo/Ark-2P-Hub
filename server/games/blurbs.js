@@ -125,6 +125,7 @@ export const BLURBS = {
   'worm-artillery': 'Worm teams, wind and a breakable island.',
   outbreak: 'Co-op: cure four diseases before they spread.',
   heist: 'Co-op: sneak past the guards, your partner hacks.',
+  'starship-crew': 'Co-op: one flies, one shoots and fixes.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

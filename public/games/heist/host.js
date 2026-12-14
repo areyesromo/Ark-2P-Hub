@@ -28,7 +28,7 @@
     sounds: function (prev, v) {
       if (v.phase === 'over' && prev.phase !== 'over') return [v.reason === 'escaped' ? 'fanfare' : 'boom'];
       if (v.alarms > prev.alarms) return ['wrong'];
-      if (v.loot && !prev.loot) return ['coin'];
+      if (v.loot && !prev.loot) return ['point'];
       if (v.open.filter(Boolean).length > prev.open.filter(Boolean).length) return ['knock'];
       if (v.tick !== prev.tick) return ['tick'];
       return [];

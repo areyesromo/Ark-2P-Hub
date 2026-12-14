@@ -9,6 +9,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🎡 Roulette: the betting clock shows the right time from the moment a spin starts.
 - 🦠 Outbreak: a co-op race round a world map. Treat four spreading diseases, swap cards and find all four cures before the outbreaks get out of hand.
 - 🥷 Heist: a co-op break-in. One sneaks through the building seeing only what's close; the other sees every guard and camera, opens the doors and talks them through.
+- 🚀 Starship Crew: a co-op shooter for two. One flies the ship and dashes out of trouble; the other aims the turret, fires and fixes what the hits break. Survive the waves together.
 
 ## 0.1.89
 

@@ -220,6 +220,8 @@ import trainRoutes from './train-routes.js';
 import { trainRoutesBot } from './train-routes-bot.js';
 import hexIsland from './hex-island.js';
 import { hexIslandBot } from './hex-island-bot.js';
+import starshipCrew from './starship-crew.js';
+import { starshipCrewBot } from './starship-crew-bot.js';
 import heist from './heist.js';
 import { heistBot } from './heist-bot.js';
 import outbreak from './outbreak.js';
@@ -650,6 +652,10 @@ const GAMES = [
   withSetup({ ...hexIslandDuel, bot: hexIslandDuelBot }, {
     points: { title: 'Race to', values: [7, 5, 9], label: (n) => n + ' points' },
     ...timer('timed', '60 s a turn'),
+  }),
+  withSetup({ ...starshipCrew, bot: starshipCrewBot, steers: true }, {
+    waves: { title: 'Waves', values: [5, 8], label: (n) => n + ' waves' + (n === 8 ? ' (a long haul)' : '') },
+    pilot: { title: 'Who flies', values: [1, 2], label: (n) => 'Player ' + n + ' pilots (the other is the gunner)' },
   }),
   withSetup({ ...heist, bot: heistBot }, {
     map: { title: 'The job', values: ['bank', 'museum'], label: (k) => ({ bank: 'The Bank', museum: 'The Museum (more guards)' })[k] },
