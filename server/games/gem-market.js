@@ -251,10 +251,13 @@ export class GemMarket {
   arm(ms, then) {
     this.clearTimer();
     this.after = then;
+    this.due = null;
+    // (The deadline is set before the update goes out, so the screens get the new time left.)
+    if (this.clock || !/TimeUp$/.test(then)) {
+      this.due = this.ctx.now() + ms;
+      this.timer = this.ctx.setTimeout(() => { this.timer = null; this[then](); }, ms);
+    }
     this.ctx.update();
-    if (!this.clock && /TimeUp$/.test(then)) return;
-    this.due = this.ctx.now() + ms;
-    this.timer = this.ctx.setTimeout(() => { this.timer = null; this[then](); }, ms);
   }
 
   clearTimer() {

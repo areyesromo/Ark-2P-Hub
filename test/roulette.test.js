@@ -100,6 +100,16 @@ test('with the clock on, the ball rolls when betting time is up', () => {
   assert.equal(g.phase, 'spin');
 });
 
+test('the screens get the betting time left with the update that starts a spin', () => {
+  const ctx = fakeCtx();
+  ctx.settings = { timer: 'timed' };
+  const g = new Roulette(ctx, seeded(3));
+  const seen = [];
+  ctx.update = () => seen.push(g.hostView().timeLeftMs);
+  g.start();
+  assert.equal(seen[seen.length - 1], TIMING.betMs);
+});
+
 test('the computer holds a lead and chases when behind, and Easy beats an idle player', () => {
   const { g } = setup();
   g.chips = [1200, 1000];
