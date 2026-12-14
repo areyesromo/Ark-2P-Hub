@@ -124,6 +124,7 @@ export const BLURBS = {
   'property-tycoon': 'Buy streets, build houses, charge rent.',
   'worm-artillery': 'Worm teams, wind and a breakable island.',
   outbreak: 'Co-op: cure four diseases before they spread.',
+  heist: 'Co-op: sneak past the guards, your partner hacks.',
   pong: 'The classic paddle duel.',
   tron: 'Leave a wall, make them crash.',
   'air-hockey': 'Slide your mallet, smash the puck.',

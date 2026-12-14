@@ -220,6 +220,8 @@ import trainRoutes from './train-routes.js';
 import { trainRoutesBot } from './train-routes-bot.js';
 import hexIsland from './hex-island.js';
 import { hexIslandBot } from './hex-island-bot.js';
+import heist from './heist.js';
+import { heistBot } from './heist-bot.js';
 import outbreak from './outbreak.js';
 import { outbreakBot } from './outbreak-bot.js';
 import wormArtillery from './worm-artillery.js';
@@ -648,6 +650,10 @@ const GAMES = [
   withSetup({ ...hexIslandDuel, bot: hexIslandDuelBot }, {
     points: { title: 'Race to', values: [7, 5, 9], label: (n) => n + ' points' },
     ...timer('timed', '60 s a turn'),
+  }),
+  withSetup({ ...heist, bot: heistBot }, {
+    map: { title: 'The job', values: ['bank', 'museum'], label: (k) => ({ bank: 'The Bank', museum: 'The Museum (more guards)' })[k] },
+    thief: { title: 'Who sneaks in', values: [1, 2], label: (n) => 'Player ' + n + ' is the thief (the other hacks)' },
   }),
   withSetup({ ...outbreak, bot: outbreakBot }, {
     epidemics: { title: 'Epidemics', values: [4, 5, 6], label: (n) => n + ' epidemic cards' + ({ 4: ' (the gentlest)', 5: ' (harder)', 6: ' (hardest)' })[n] },
