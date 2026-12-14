@@ -1,0 +1,38 @@
+/* Basketball 1v1: the 3D court fills the arena under the scoreboard and shot clock. */
+.bb-host { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; gap: 0.4rem; }
+.bb-hud { display: flex; justify-content: center; align-items: stretch; gap: 1rem; }
+.bb-side { min-width: 12rem; padding: 0.2rem 1rem; border-radius: var(--r-md); background: var(--panel); border: 2px solid var(--line); text-align: center; }
+.bb-side.p1 { border-color: var(--p1); }
+.bb-side.p2 { border-color: var(--p2); }
+.bb-side.has { box-shadow: 0 0 0 3px var(--warn); }
+.bb-side .who { font-weight: 800; font-size: var(--fs-lg); }
+.bb-side .pts { font-size: 2.4rem; font-weight: 900; line-height: 1.1; }
+.bb-mid { text-align: center; align-self: center; }
+.bb-mid .clock { font-family: ui-monospace, monospace; font-size: 2rem; font-weight: 900; color: #fbbf24; background: #111; border-radius: var(--r-sm); padding: 0 0.6rem; min-width: 3.5rem; }
+.bb-mid .clock.low { color: #f87171; }
+.bb-arena { position: relative; flex: 1; min-height: 0; border-radius: var(--r-md); overflow: hidden; }
+.bb-arena canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.bb-say { position: absolute; left: 0; right: 0; top: 0.8rem; text-align: center; font-size: var(--fs-xl); font-weight: 800; text-shadow: 0 2px 6px #000; pointer-events: none; z-index: 1; }
+.bb-big { font-size: 2.6rem; font-weight: 900; color: var(--warn); }
+.bb-toast { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-size: 3rem; font-weight: 900; text-shadow: 0 3px 10px #000; animation: bb-pop 1.4s ease-out forwards; pointer-events: none; }
+@keyframes bb-pop { 0% { transform: scale(0.6); opacity: 0; } 15% { transform: scale(1.1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.bb-meter { position: absolute; bottom: 1rem; width: 24%; height: 1.2rem; border-radius: var(--r-pill); background: var(--bg-2); border: 2px solid var(--line); overflow: hidden; }
+.bb-meter.m0 { left: 1rem; }
+.bb-meter.m1 { right: 1rem; }
+.bb-meter span, .bb-pmeter span { display: block; height: 100%; width: 0; background: var(--warn); }
+.bb-meter.hidden, .bb-err.hidden, .bb-pmeter.hidden { display: none; }
+.bb-err { position: absolute; inset: 40% 10% auto; text-align: center; }
+/* the phone */
+.bb-phone { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 16px; text-align: center; }
+.bb-phone .score { color: var(--muted); font-weight: 700; }
+.bb-phone .status { font-size: 1rem; min-height: 2.6em; font-weight: 700; }
+.bb-pmeter { position: relative; height: 1.4rem; border-radius: var(--r-pill); background: var(--bg-2); border: 2px solid var(--line); overflow: hidden; }
+/* (the sweet spot, near the top) */
+.bb-pmeter i { position: absolute; top: 0; bottom: 0; left: 84%; width: 12%; background: color-mix(in srgb, var(--good) 45%, transparent); }
+.bb-controls { flex: 1; min-height: 0; display: flex; gap: 10px; }
+.bb-controls.hidden { display: none; }
+.bb-stick { flex: 2; min-width: 0; display: flex; }
+.bb-stick .mp-bar .opt { font-size: 0.75rem; padding: 6px 2px; }
+.bb-act { flex: 1; min-width: 0; border-radius: var(--radius); font-size: 1.3rem; font-weight: 900; background: var(--panel); color: var(--text); border: 3px solid var(--me); touch-action: none; user-select: none; -webkit-user-select: none; }
+.bb-act.shoot { background: #ea580c; color: #fff; border-color: #fff; }
+.bb-act.back { opacity: 0.6; }
