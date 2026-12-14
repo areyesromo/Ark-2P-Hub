@@ -1026,3 +1026,32 @@ i.bub { display: inline-block; width: 2.4rem; height: 2.4rem; border-radius: 50%
 .mi-ls-phone .msg { font-size: 1.3rem; font-weight: 800; }
 .mi-ls-phone .throw { flex: 1; width: 100%; min-height: 220px; font-size: 2.2rem; font-weight: 900; touch-action: none; background: var(--me); color: var(--on-bright); }
 .mi-ls-phone .throw:disabled { opacity: 0.4; }
+
+/* ---- Rhythm Jump ---- */
+.mi-rj { flex: 1; display: flex; flex-direction: column; width: 100%; gap: 0.5rem; }
+.mi-rj .names { display: flex; justify-content: space-around; font-size: 1.6rem; }
+.mi-rj .names .p1 b { color: var(--p1); }
+.mi-rj .names .p2 b { color: var(--p2); }
+.mi-rj .names i { font-style: normal; margin-left: 0.4rem; }
+.mi-rj .yard { position: relative; flex: 1; border-radius: var(--r-md); overflow: hidden; background: linear-gradient(#fde68a 0%, #fef3c7 70%, #a3a3a3 70%, #737373 100%); }
+.mi-rj svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.mi-rj svg.front { z-index: 3; }
+.mi-rj .rope { fill: none; stroke: #b91c1c; stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mi-rj .turner { position: absolute; top: 36%; font-size: 4rem; z-index: 2; }
+.mi-rj .turner.l { left: 4%; }
+.mi-rj .turner.r { right: 4%; }
+.mi-rj .kids { position: absolute; left: 0; right: 0; bottom: 30%; display: flex; justify-content: center; gap: 7rem; z-index: 2; }
+.mi-rj .kid { position: relative; width: 4rem; height: 10rem; }
+.mi-rj .kid .head { position: absolute; left: 0.7rem; top: 0; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fcd9b6; border: 0.4rem solid var(--kid); }
+.mi-rj .kid .body { position: absolute; left: 0.6rem; top: 2.7rem; width: 2.8rem; height: 4.2rem; border-radius: var(--r-sm); background: var(--kid); }
+.mi-rj .kid .legs { position: absolute; left: 1.1rem; top: 6.8rem; width: 1.8rem; height: 3.2rem; border-left: 0.5rem solid #334155; border-right: 0.5rem solid #334155; }
+.mi-rj .k0 { --kid: var(--p1); }
+.mi-rj .k1 { --kid: var(--p2); }
+.mi-rj .kid.tripped { animation: mi-rj-trip 0.7s; }
+.mi-rj .kid.out { opacity: 0.3; filter: grayscale(1); }
+@keyframes mi-rj-trip { 30% { rotate: 25deg; } 60% { rotate: -15deg; } }
+.mi-rj .speed { position: absolute; right: 1rem; bottom: 0.6rem; font-weight: 800; color: #f8fafc; z-index: 4; }
+.mi-rj-phone .msg { font-size: 1.3rem; font-weight: 800; }
+.mi-rj-phone .jump { flex: 1; width: 100%; min-height: 240px; font-size: 2.4rem; font-weight: 900; touch-action: none; background: var(--me); color: var(--on-bright); }
+.mi-rj-phone .jump:disabled { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) { .mi-rj .kid.tripped { animation: none; } }

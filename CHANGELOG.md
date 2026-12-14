@@ -12,6 +12,7 @@ New party minigame: Basket Shot. Shoot round the arc, then hit the money ball wh
 New party minigame: Paper Plane. Throw it, then fly it through the wind without stalling; furthest wins.
 New party minigame: Snowball Fight. Pop up, throw, duck; three hits and you're out.
 New party minigame: Lasso. Time your throw to rope the calf; first to three.
+New party minigame: Rhythm Jump. Jump the rope as it speeds up; last one jumping wins.
 
 ## 0.1.90
 

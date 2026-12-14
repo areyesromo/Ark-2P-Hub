@@ -1010,6 +1010,22 @@ export const PLAYERS = {
     }
     return { type: 'throw', t: Math.round(m.t), ...at(m.t), botFor: key };
   },
+  'rhythm-jump'({ s, you, L, rng, m, at }) {
+    // It jumps to the beat, aiming to be at the top as the rope passes, off by its timing (and
+    // more so as the rope speeds up, as a person's would).
+    const p = s.players[you];
+    if (s.done || p.hearts <= 0) return null;
+    const b = s.next.find((x) => !(p.jumpAt <= x && x <= p.jumpAt + s.airMs));
+    if (b === undefined) return null;
+    if (m.b !== b) {
+      m.b = b;
+      const i = s.next.indexOf(b);
+      const gap = i > 0 ? b - s.next[i - 1] : b - s.last;
+      const sd = L.timing * (1 + Math.max(0, 900 - gap) / 450);
+      m.t = Math.max(p.jumpAt + s.airMs, b - s.airMs / 2 + gauss(rng) * sd);
+    }
+    return { type: 'jump', t: Math.round(m.t), ...at(m.t), botFor: 'b' + b };
+  },
 };
 
 /** Paper Plane: the stick for a steady glide (the nose a little up when quick, down when slow). */

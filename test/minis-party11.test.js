@@ -10,6 +10,7 @@ import basketShot, { SPOTS as BS_SPOTS, FLIGHT_MS as BS_FLIGHT, NEXT_MS as BS_NE
 import paperPlane, { launch as ppLaunch, fly as ppFly, THROW_MS as PP_THROW_MS, AIR as PP_AIR, bandOf as ppBand } from '../server/games/minis/paper-plane.js';
 import snowballFight, { WINDUP_MS as SB_WINDUP, FOLLOW_MS as SB_FOLLOW, FLIGHT_MS as SB_FLIGHT, WALL as SB_WALL, HEARTS as SB_HEARTS } from '../server/games/minis/snowball-fight.js';
 import lasso, { calfAt, offX, FLIGHT_MS as LS_FLIGHT, RECOIL_MS as LS_RECOIL, NEXT_MS as LS_NEXT, REACH as LS_REACH } from '../server/games/minis/lasso.js';
+import rhythmJump, { beatAt, AIR_MS as RJ_AIR, JUDGE_MS as RJ_JUDGE, FIRST_MS as RJ_FIRST, SLOW_MS as RJ_SLOW, FAST_MS as RJ_FAST, HEARTS as RJ_HEARTS } from '../server/games/minis/rhythm-jump.js';
 import hammerBell, { needleAt, heightFor, PERIODS, ROUND_MS, SHOW_MS, RING } from '../server/games/minis/hammer-bell.js';
 
 function run(def, seed = 1) {
@@ -364,4 +365,48 @@ test('lasso: timed right it catches; a miss costs the recoil; three catches wins
   }
   ctx.advance(2000);
   assert.deepEqual(ended(), { winner: 0 });
+});
+
+// ---- Rhythm Jump ----
+
+test('rhythm-jump: a party minigame; the swings come quicker, down to the fastest', () => {
+  isParty(rhythmJump);
+  assert.equal(beatAt(0), RJ_FIRST);
+  assert.equal(beatAt(1), RJ_FIRST + RJ_SLOW);
+  assert.ok(beatAt(2) - beatAt(1) < RJ_SLOW);
+  assert.equal(beatAt(201) - beatAt(200), RJ_FAST);
+});
+
+test('rhythm-jump: in the air as it passes clears it; too soon trips you; two trips and you\'re out', () => {
+  const { inst, ctx, ended } = run(rhythmJump);
+  // Swing 0: both clear it (one jump sent late, with when it was pressed).
+  ctx.advance(beatAt(0) - 100);
+  inst.onInput(0, { type: 'jump', t: ctx.now() });
+  inst.onInput(0, { type: 'jump', t: ctx.now() + 50 }); // still in the air
+  ctx.advance(50);
+  inst.onInput(1, { type: 'jump', t: ctx.now() - 50 });
+  ctx.advance(50 + RJ_JUDGE + 5);
+  let v = inst.view();
+  assert.deepEqual(v.players.map((p) => p.cleared), [1, 1]);
+  assert.equal(v.players[0].jumps, 1);
+  assert.equal(v.swing, 1);
+  inst.onInput(1, { type: 'jump', t: beatAt(0) - 10 }); // back past a judged swing
+  assert.equal(inst.view().players[1].jumps, 1);
+  // Swing 1: player 0 jumps far too soon, player 1 clears it.
+  ctx.advance(beatAt(1) - RJ_AIR - 200 - ctx.now());
+  inst.onInput(0, { type: 'jump', t: ctx.now() });
+  ctx.advance(200 + RJ_AIR - 60);
+  inst.onInput(1, { type: 'jump', t: ctx.now() });
+  ctx.advance(beatAt(1) + RJ_JUDGE + 5 - ctx.now());
+  v = inst.view();
+  assert.equal(v.players[0].hearts, RJ_HEARTS - 1);
+  assert.equal(v.players[0].tripAt, beatAt(1));
+  assert.equal(v.players[1].hearts, RJ_HEARTS);
+  // Swing 2: player 0 doesn't jump at all; player 1 does.
+  ctx.advance(beatAt(2) - 100 - ctx.now());
+  inst.onInput(1, { type: 'jump', t: ctx.now() });
+  ctx.advance(100 + RJ_JUDGE + 5);
+  assert.equal(inst.view().players[0].hearts, 0);
+  ctx.advance(2000);
+  assert.deepEqual(ended(), { winner: 1 });
 });

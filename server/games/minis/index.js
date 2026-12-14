@@ -58,6 +58,7 @@ import basketShot from './basket-shot.js';
 import paperPlane from './paper-plane.js';
 import snowballFight from './snowball-fight.js';
 import lasso from './lasso.js';
+import rhythmJump from './rhythm-jump.js';
 
 export const MICROS = [tapIt, stopIt, shakeIt, oddOne, countEm, swipeIt, dontTouch, quickMath, pickColour, biggerNumber, lightsOut, snap, pumpIt, catchIt, dodgeBall];
-export const PARTIES = [balloon, hotPotato, quickDraw, memoryPath, sweetSpot, coinGrab, tugOfWar, towerStack, bowling, penalty, whackAMole, fishing, glassBridge, iceSumo, simonSays, swordDuel, pourIt, hurdleDash, laserDodge, popTheMost, safeCracker, reflexGrid, mirrorMe, cannonLob, stackAttack, bumperCars, paintGrab, drumBeat, musicalChairs, archery, curling, treasureDig, bubblePop, bridgeBuilder, pancakeFlip, hotAirRace, cupStack, higherLower, hammerBell, shuffleboard, basketShot, paperPlane, snowballFight, lasso];
+export const PARTIES = [balloon, hotPotato, quickDraw, memoryPath, sweetSpot, coinGrab, tugOfWar, towerStack, bowling, penalty, whackAMole, fishing, glassBridge, iceSumo, simonSays, swordDuel, pourIt, hurdleDash, laserDodge, popTheMost, safeCracker, reflexGrid, mirrorMe, cannonLob, stackAttack, bumperCars, paintGrab, drumBeat, musicalChairs, archery, curling, treasureDig, bubblePop, bridgeBuilder, pancakeFlip, hotAirRace, cupStack, higherLower, hammerBell, shuffleboard, basketShot, paperPlane, snowballFight, lasso, rhythmJump];
