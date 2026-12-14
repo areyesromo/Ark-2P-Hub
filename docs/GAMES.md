@@ -230,7 +230,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Number Memory | `numbers` | Remember the number, then type it back. One digit longer every time. | `server/solo/games/numbers.js`, `public/games/numbers/`, `test/solo-numbers.test.js` |
 | Odd One Out | `oddone` | One square is a shade different. Spot it, fast: the grid grows and the shades get closer. | `server/solo/games/oddone.js`, `public/games/oddone/`, `test/solo-oddone.test.js` |
 
-## Minigames (56)
+## Minigames (57)
 
 Micro minigames (a few seconds each) play in **Micro Mayhem**; party minigames (up to about 30 s)
 play in **Party Minigames** and after every round of **Party Board**. 3D ones use three.js.
@@ -293,6 +293,7 @@ play in **Party Minigames** and after every round of **Party Board**. 3D ones us
 | Hammer Bell | `hammer-bell` | party | 2D | SWING (tap, shake or A) as the meter hits the top. Three rounds, quicker each time | `server/games/minis/hammer-bell.js`, `public/games/minis/hammer-bell.js`, `test/minis-party11.test.js` |
 | Shuffleboard | `shuffleboard` | party | 2D | Swipe up to slide your puck into the 10 (controller: stick aims, hold A). Knock theirs off! | `server/games/minis/shuffleboard.js`, `public/games/minis/shuffleboard.js`, `test/minis-party11.test.js` |
 | Basket Shot | `basket-shot` | party | 2D | Swipe up to shoot (deeper spots need more power). Last shot: the hoop moves! (controller: stick aims, hold A) | `server/games/minis/basket-shot.js`, `public/games/minis/basket-shot.js`, `test/minis-party11.test.js` |
+| Paper Plane | `paper-plane` | party | 2D | Swipe to throw (the angle and speed count), then hold nose up or down. Too slow and it stalls! Ride the wind (controller: stick and A) | `server/games/minis/paper-plane.js`, `public/games/minis/paper-plane.js`, `test/minis-party11.test.js` |
 
 ## Ideas (not built yet)
 <!-- ideas: hand-written below this line, kept when the file is regenerated -->

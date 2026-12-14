@@ -36,6 +36,7 @@ import { clump as bubbleClump, worth as bubbleWorth } from './bubble-pop.js';
 import * as AIR from './hot-air-race.js';
 import * as SHUFFLE from './shuffleboard.js';
 import * as BASKET from './basket-shot.js';
+import * as PLANE from './paper-plane.js';
 import { SPOTS as BRIDGE_SPOTS, LIMIT as BRIDGE_LIMIT, lean as bridgeLean, cartLoser as bridgeCartLoser } from './bridge-builder.js';
 
 /** A person at each level: timing error (ms sd), aim wobble, slips, mashing rate, thinking pace. */
@@ -928,7 +929,49 @@ export const PLAYERS = {
     const r2 = (n) => Math.round(n * 100) / 100;
     return { type: 'shoot', power: r2(m.power), aim: r2(clamp(target + m.wide, -1, 1)), t: Math.round(m.t), ...at(m.t), botFor: 's' + p.spot };
   },
+  'paper-plane'({ s, you, level, rng, m, react }) {
+    // The throw: Easy flings it fairly flat and not always hard; Normal a steady 20 degrees; Hard
+    // tries throws in its head in today's wind and takes the furthest. In the air it holds the nose
+    // where the speed says (a little up when quick, down when slowing, so it never stalls); Easy
+    // mostly lets it glide and pulls up late near the ground.
+    const p = s.planes[you];
+    if (p.state === 'aim') {
+      if (m.angle === undefined) {
+        if (level === 'hard') {
+          let best = -1;
+          for (let a = 5; a <= 45; a += 5) {
+            const d = paperFlight(a, 0.97, s.winds);
+            if (d > best) { best = d; m.angle = a; }
+          }
+          m.power = 0.95 + rng() * 0.05;
+        } else if (level === 'normal') { m.angle = 20 + gauss(rng) * 5; m.power = 0.9 + rng() * 0.1; }
+        else { m.angle = clamp(10 + gauss(rng) * 9, 0, 45); m.power = clamp(0.75 + gauss(rng) * 0.15, 0.3, 1); }
+        m.wait = react() + 600 + rng() * 900;
+      }
+      return { type: 'throw', angle: Math.round(m.angle), power: Math.round(m.power * 100) / 100, botDelayMs: m.wait, botFor: 'throw' };
+    }
+    if (p.state !== 'flying') return null;
+    let dir;
+    if (level === 'easy') dir = p.y < 1.2 && p.s > 6 ? 1 : 0;
+    else dir = level === 'hard' ? paperStick(p) : paperStick(p, -0.05, 0.04);
+    if (dir === p.u) return null;
+    return { type: 'pitch', dir, botDelayMs: react() * 0.3, botFor: dir };
+  },
 };
+
+/** Paper Plane: the stick for a steady glide (the nose a little up when quick, down when slow). */
+// (a loose hold: a thumb that's a moment behind only overshoots with a tight one)
+function paperStick(p, lift = 0, bySpeed = 0.06, slack = 0.2) {
+  const want = lift + bySpeed * (p.s - 7);
+  return Math.abs(want - p.th) < slack ? 0 : Math.sign(want - p.th);
+}
+
+/** Paper Plane: how far a throw goes, flown like that. */
+function paperFlight(angle, power, winds) {
+  let p = PLANE.launch(angle, power);
+  for (let t = 0; t < PLANE.FLIGHT_MS / 1000 && p.y > 0; t += 0.05) p = PLANE.fly(p, paperStick(p), winds, 0.05);
+  return p.x;
+}
 
 /** Cannon Lob: an angle and power that land on the rival's tower in this wind (a search of shots). */
 export function aimCannon(slot, blocks, wind) {

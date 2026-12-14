@@ -7,6 +7,7 @@ import { seeded } from './helpers-bots.js';
 import { PARTIES } from '../server/games/minis/index.js';
 import shuffleboard, { pointsAt, powerFor, PUCKS, THROW_MS as SB_THROW_MS, TABLE } from '../server/games/minis/shuffleboard.js';
 import basketShot, { SPOTS as BS_SPOTS, FLIGHT_MS as BS_FLIGHT, NEXT_MS as BS_NEXT, hoopAt, judge } from '../server/games/minis/basket-shot.js';
+import paperPlane, { launch as ppLaunch, fly as ppFly, THROW_MS as PP_THROW_MS, AIR as PP_AIR, bandOf as ppBand } from '../server/games/minis/paper-plane.js';
 import hammerBell, { needleAt, heightFor, PERIODS, ROUND_MS, SHOW_MS, RING } from '../server/games/minis/hammer-bell.js';
 
 function run(def, seed = 1) {
@@ -224,5 +225,50 @@ test('basket-shot: the money ball is worth 2, aimed where the hoop will be; all 
   shoot(inst, ctx, 1, 0.76, 0.9); // wide of it
   assert.equal(inst.view().players[1].points, 0);
   ctx.advance(BS_NEXT + 10);
+  assert.deepEqual(ended(), { winner: 0 });
+});
+
+// ---- Paper Plane ----
+
+/** Flies a plane with stick `u` until it lands; how far it got. */
+function ppDistance(angle, power, u, winds = [0, 0, 0]) {
+  let p = ppLaunch(angle, power);
+  for (let t = 0; t < 16 && p.y > 0; t += 0.05) p = ppFly(p, typeof u === 'function' ? u(p) : u, winds, 0.05);
+  return p.x;
+}
+
+test('paper-plane: a party minigame; harder goes further, a tail wind helps, nose up too long stalls', () => {
+  isParty(paperPlane);
+  assert.equal(ppBand(0), 0);
+  assert.equal(ppBand(4), 1);
+  assert.equal(ppBand(9), 2);
+  assert.ok(ppDistance(5, 1, 0) > ppDistance(5, 0.4, 0) + 5);
+  assert.ok(ppDistance(5, 1, 0, [2, 2, 2]) > ppDistance(5, 1, 0, [-2, -2, -2]) + 5);
+  let p = ppLaunch(20, 0.8);
+  let stalled = false;
+  for (let i = 0; i < 60; i++) { p = ppFly(p, 1, [0, 0, 0], 0.05); stalled ||= p.stall; }
+  assert.ok(stalled);
+  assert.ok(PP_AIR.stall > 0);
+});
+
+test('paper-plane: throw then fly; both down and the furthest wins; a plane not thrown slips out', () => {
+  const { inst, ctx, ended } = run(paperPlane, 2);
+  inst.onInput(0, { type: 'pitch', dir: 1 }); // not thrown yet
+  assert.equal(inst.view().planes[0].u, 0);
+  for (const bad of [{ angle: 'x', power: 1 }, { angle: 10 }, { angle: NaN, power: 1 }]) inst.onInput(0, { type: 'throw', ...bad });
+  assert.equal(inst.view().planes[0].state, 'aim');
+  inst.onInput(0, { type: 'throw', angle: 10, power: 1 });
+  assert.equal(inst.view().planes[0].state, 'flying');
+  inst.onInput(0, { type: 'pitch', dir: 7 });
+  assert.equal(inst.view().planes[0].u, 0);
+  inst.onInput(0, { type: 'pitch', dir: -1 });
+  assert.equal(inst.view().planes[0].u, -1);
+  inst.onInput(0, { type: 'pitch', dir: 0 });
+  ctx.advance(PP_THROW_MS + 50);
+  assert.notEqual(inst.view().planes[1].state, 'aim');
+  for (let i = 0; i < 400 && !ended(); i++) ctx.advance(100);
+  const v = inst.view();
+  assert.ok(v.planes.every((p) => p.state === 'landed'));
+  assert.ok(v.planes[0].x > v.planes[1].x);
   assert.deepEqual(ended(), { winner: 0 });
 });
