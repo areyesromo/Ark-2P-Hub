@@ -66,7 +66,7 @@ our own names and card art. The rules of a game aren't owned, but the names and 
 | Yacht (five dice) | Five dice, three rolls, fill the score card. (Close to Dice Party: maybe drop.) | 3D base dice |
 
 Already in the hub: Checkers, Connect Four, Mancala, Dots and Boxes, Battleship, Liar's Dice,
-Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel, Money Ladder, Higher or Lower Stats, Gem Swap Duel, Maze Chase, Road Crossing Race, Horse Race Bets, Dodgeball, Pinball Duel, Hex Island Duel, Spot the Change, Castles & Roads, Train Routes, Hex Island, Property Tycoon, Worm Artillery.
+Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, Palace Letters, Build Piles, Picnic Draft, Bluff Court, Road Race, Ten Phases, Lineup, Slap Stack, Gem Market, Wild Crowns, Double Match, Old Maid, Canasta, War, Slots Duel, Price Guess, Colour Clues, Pinochle, Sudoku Race, Picture Logic, Numbers Round, Timeline, Roulette, Slide Puzzle Race, Silent Count, Fireworks Show, Flags and Capitals, Craps, Map Pin, Quiz Board, Darts, Bubble Duel, Lander Duel, Money Ladder, Higher or Lower Stats, Gem Swap Duel, Maze Chase, Road Crossing Race, Horse Race Bets, Dodgeball, Pinball Duel, Hex Island Duel, Spot the Change, Castles & Roads, Train Routes, Hex Island, Property Tycoon, Worm Artillery, Outbreak.
 
 # More full games
 
@@ -95,7 +95,6 @@ Crazy Eights, Memory Match, Rock Paper Scissors, Dice Party, Cheat, Card Golf, P
 |---|---|---|
 | Heist | One sees the cameras and map, the other moves through; talk your way in and out. | 2D, 3D art |
 | Starship Crew | One pilots, one shoots and fixes; survive the waves. | 2D, 3D base |
-| Outbreak (Pandemic-style) | Travel a world map treating outbreaks before they spread; find four cures together. The computer plays the other role when you're on your own. | 2D |
 | Tandem Bike | Each pedals one side and leans; ride the course together. | 3D art |
 
 ## Content for games we have

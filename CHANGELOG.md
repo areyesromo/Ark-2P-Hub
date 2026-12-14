@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.90
 
 - 🎡 Roulette: the betting clock shows the right time from the moment a spin starts.
+- 🦠 Outbreak: a co-op race round a world map. Treat four spreading diseases, swap cards and find all four cures before the outbreaks get out of hand.
 
 ## 0.1.89
 

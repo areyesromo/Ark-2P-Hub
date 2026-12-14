@@ -1,0 +1,60 @@
+/* ---- the map (TV and phone) ---- */
+
+.ob-map { display: block; width: 100%; height: 100%; }
+.ob-sea { fill: #0b2440; }
+.ob-land { fill: #1f3b2c; stroke: #2f5a43; stroke-width: 0.3; }
+.ob-route { stroke: rgba(255, 255, 255, 0.28); stroke-width: 0.35; }
+.ob-city { stroke: #0b1220; stroke-width: 0.35; }
+.ob-name { font-size: 2.1px; fill: #e5e7eb; text-anchor: middle; font-weight: 600; paint-order: stroke; stroke: #0b1220; stroke-width: 0.5px; }
+.ob-cube { stroke: #0b1220; stroke-width: 0.25; }
+.ob-lab { fill: #f8fafc; opacity: 0.9; }
+.ob-hot { fill: rgba(239, 68, 68, 0.35); stroke: #ef4444; stroke-width: 0.3; }
+.ob-mark { fill: none; stroke: #fde047; stroke-width: 0.6; }
+.ob-pawn circle { stroke: #0b1220; stroke-width: 0.35; }
+.ob-pawn.p1 circle { fill: var(--p1); }
+.ob-pawn.p2 circle { fill: var(--p2); }
+.ob-pawn.turn circle { stroke: #fde047; stroke-width: 0.6; }
+.ob-pawn text { font-size: 1.7px; text-anchor: middle; font-weight: 900; fill: #0b1220; }
+
+.ob-card {
+  display: inline-block; padding: 0.15em 0.55em; border-radius: var(--r-sm); font-size: var(--fs-sm); font-weight: 700;
+  background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--c);
+}
+.ob-cards { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.ob-status { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.ob-cures { display: flex; gap: 0.4rem; }
+.ob-cure {
+  min-width: 2.1em; height: 2.1em; padding: 0 0.4em; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-pill);
+  border: 3px solid var(--c); font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.ob-cure.done { background: var(--c); color: var(--on-bright); }
+.ob-cure small { font-size: 0.6em; font-weight: 600; margin-left: 0.15em; opacity: 0.8; }
+.ob-meter { display: flex; gap: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---- TV ---- */
+
+.ob-host { flex: 1; min-height: 0; display: grid; grid-template-columns: 2.1fr 1fr; gap: 1rem; font-size: 1.15rem; }
+.ob-board { min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.ob-side { min-height: 0; display: flex; flex-direction: column; gap: 0.7rem; overflow: hidden; }
+.ob-say { font-size: var(--fs-lg); font-weight: 700; }
+.ob-hand { padding: 0.5rem 0.7rem; border-radius: var(--r-md); border: 2px solid transparent; display: flex; flex-direction: column; gap: 0.35rem; }
+.ob-hand.turn { border-color: var(--line); background: var(--panel); }
+.ob-who { font-weight: 800; }
+.ob-moves { display: flex; flex-direction: column; gap: 0.25rem; }
+.ob-move { padding: 0.3rem 0.6rem; border-radius: var(--r-sm); border: 2px solid transparent; }
+.ob-move.at { border-color: var(--text); background: var(--panel); }
+.ob-news { font-size: var(--fs-sm); display: flex; flex-direction: column; gap: 0.15rem; }
+
+/* ---- phone ---- */
+
+.ob-phone { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 16px 16px; }
+.ob-phone-turn { text-align: center; font-weight: 800; font-size: var(--fs-md); }
+.ob-phone-turn.mine { color: var(--me); }
+.ob-big { text-align: center; font-size: var(--fs-xl); font-weight: 900; }
+.ob-big .muted { font-size: var(--fs-md); font-weight: 400; }
+.ob-phone-map { flex-shrink: 0; aspect-ratio: 100 / 80; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); }
+.ob-btns { display: flex; flex-direction: column; gap: 6px; }
+.ob-btns.go { display: grid; grid-template-columns: 1fr 1fr; }
+.ob-btns button, .ob-fold { text-align: left; font-size: var(--fs-sm); padding: 10px 12px; }
+.ob-label { font-size: var(--fs-sm); margin-top: 4px; }
+.ob-phone .ob-news { font-size: var(--fs-sm); }
