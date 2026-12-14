@@ -34,6 +34,11 @@ import { clawAt } from './catch-it.js';
 import { distance as digDistance, heat as digHeat } from './treasure-dig.js';
 import { clump as bubbleClump, worth as bubbleWorth } from './bubble-pop.js';
 import * as AIR from './hot-air-race.js';
+import * as SHUFFLE from './shuffleboard.js';
+import * as BASKET from './basket-shot.js';
+import * as PLANE from './paper-plane.js';
+import * as LASSO from './lasso.js';
+import * as PUTT from './golf-putt-off.js';
 import { SPOTS as BRIDGE_SPOTS, LIMIT as BRIDGE_LIMIT, lean as bridgeLean, cartLoser as bridgeCartLoser } from './bridge-builder.js';
 
 /** A person at each level: timing error (ms sd), aim wobble, slips, mashing rate, thinking pace. */
@@ -853,7 +858,233 @@ export const PLAYERS = {
     if (v > 0 && stopsAt < CURL.SHEET.button - 0.2) return { type: 'sweep', botDelayMs: (1000 / L.rate) * (0.8 + rng() * 0.4) };
     return null;
   },
+  'hammer-bell'({ s, you, el, L, rng, m, react, at }) {
+    // It watches the meter a moment and swings for the next time it tops out, off by its timing.
+    if (s.stage !== 'swing' || s.swung[you]) return null;
+    if (m.round !== s.round) {
+      m.round = s.round;
+      const from = Math.max(el, s.roundAt) + react() + 250 * L.think;
+      // (the meter peaks halfway through each trip)
+      const k = Math.ceil((from - s.roundAt - s.period / 2) / s.period);
+      m.t = Math.max(s.roundAt, s.roundAt + s.period / 2 + Math.max(0, k) * s.period + gauss(rng) * L.timing);
+    }
+    return { type: 'swing', t: Math.round(m.t), ...at(m.t), botFor: 'r' + s.round };
+  },
+  shuffleboard({ s, you, level, L, rng, m, react }) {
+    // Easy slides up the middle for the 10. Normal and Hard read the table: they try slides in
+    // their head (the table's own physics, a few wobbles each) and take the one that leaves them
+    // furthest ahead, which may be a clear lane to the 10 or knocking yours out. Then their hand
+    // wobbles like a person's (Easy's often short or long, Hard's mostly where it meant).
+    if (s.phase !== 'aim' || s.turn !== you) return null;
+    const n = s.slid[you];
+    if (m.n !== n) {
+      m.n = n;
+      const wob = { easy: [0.4, 0.09], normal: [0.2, 0.04], hard: [0.08, 0.012] }[level]; // aim, power
+      let aim = 0;
+      let power = SHUFFLE.powerFor(9.6);
+      if (level !== 'easy') {
+        const worth = (pucks) => pucks.reduce((a, p) => a + (p.slot === you ? 1 : -1) * SHUFFLE.pointsAt(p.z), 0);
+        const step = level === 'hard' ? 0.1 : 0.2;
+        let best = -Infinity;
+        for (let a = -1; a <= 1.001; a += step) {
+          for (let pw = 0.5; pw <= 1.001; pw += step / 4) {
+            // (judged over a few slides off by its own wobble, so it doesn't count on a perfect one)
+            let sum = 0;
+            for (const [da, dp] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) sum += worth(SHUFFLE.slideOut(s.pucks, you, a + da * wob[0], pw + dp * wob[1]));
+            if (sum > best + 1e-9) {
+              best = sum;
+              aim = a;
+              power = pw;
+            }
+          }
+        }
+      }
+      m.move = {
+        type: 'slide',
+        aim: Math.round(clamp(aim + gauss(rng) * wob[0], -1, 1) * 100) / 100,
+        power: Math.round(clamp(power + gauss(rng) * wob[1], 0, 1) * 100) / 100,
+        botDelayMs: react() + (900 + rng() * 900) * L.think,
+        botFor: 'slide' + n,
+      };
+    }
+    return m.move;
+  },
+  'basket-shot'({ s, you, el, level, rng, m, react, at }) {
+    // It steps up, takes a breath and shoots: the power each spot needs and straight at the hoop,
+    // off by its hand (Easy's often short, long or wide, Hard's mostly in). On the money ball it
+    // aims where the hoop will be when the ball gets there (Easy only roughly).
+    const p = s.players[you];
+    if (p.spot >= s.spots.length || p.flying) return null;
+    if (m.spot !== p.spot) {
+      m.spot = p.spot;
+      m.t = Math.max(el, p.readyAt) + react() + 300 + rng() * 400;
+      const sd = { easy: [0.06, 0.12], normal: [0.04, 0.07], hard: [0.025, 0.04] }[level]; // power, aim
+      m.power = clamp(s.spots[p.spot].need + gauss(rng) * sd[0], 0, 1);
+      m.wide = gauss(rng) * sd[1];
+    }
+    const spot = s.spots[p.spot];
+    let target = 0;
+    if (spot.moving && s.moveAt !== null) {
+      const ms = m.t + s.flightMs - s.moveAt;
+      target = BASKET.hoopAt(level === 'easy' ? ms - s.flightMs * 0.6 : ms);
+    }
+    const r2 = (n) => Math.round(n * 100) / 100;
+    return { type: 'shoot', power: r2(m.power), aim: r2(clamp(target + m.wide, -1, 1)), t: Math.round(m.t), ...at(m.t), botFor: 's' + p.spot };
+  },
+  'paper-plane'({ s, you, level, rng, m, react }) {
+    // The throw: Easy flings it fairly flat and not always hard; Normal a steady 20 degrees; Hard
+    // tries throws in its head in today's wind and takes the furthest. In the air it holds the nose
+    // where the speed says (a little up when quick, down when slowing, so it never stalls); Easy
+    // mostly lets it glide and pulls up late near the ground.
+    const p = s.planes[you];
+    if (p.state === 'aim') {
+      if (m.angle === undefined) {
+        if (level === 'hard') {
+          let best = -1;
+          for (let a = 5; a <= 45; a += 5) {
+            const d = paperFlight(a, 0.97, s.winds);
+            if (d > best) { best = d; m.angle = a; }
+          }
+          m.power = 0.95 + rng() * 0.05;
+        } else if (level === 'normal') { m.angle = 20 + gauss(rng) * 5; m.power = 0.9 + rng() * 0.1; }
+        else { m.angle = clamp(10 + gauss(rng) * 9, 0, 45); m.power = clamp(0.75 + gauss(rng) * 0.15, 0.3, 1); }
+        m.wait = react() + 600 + rng() * 900;
+      }
+      return { type: 'throw', angle: Math.round(m.angle), power: Math.round(m.power * 100) / 100, botDelayMs: m.wait, botFor: 'throw' };
+    }
+    if (p.state !== 'flying') return null;
+    let dir;
+    if (level === 'easy') dir = p.y < 1.2 && p.s > 6 ? 1 : 0;
+    else dir = level === 'hard' ? paperStick(p) : paperStick(p, -0.05, 0.04);
+    if (dir === p.u) return null;
+    return { type: 'pitch', dir, botDelayMs: react() * 0.3, botFor: dir };
+  },
+  'snowball-fight'({ s, you, el, level, L, rng, m, react }) {
+    // It ducks when it sees a snowball thrown its way (if it's not stuck up after its own throw;
+    // Easy often doesn't, and Normal now and then), stays down till it lands, then pops up after a
+    // breath, throws as soon as it can and lets go to duck again.
+    const p = s.players[you];
+    if (s.done) return null;
+    const coming = s.balls.filter((b) => b.from !== you);
+    if (m.seen === undefined) m.seen = {};
+    for (const b of coming) {
+      if (m.seen[b.id] === undefined) m.seen[b.id] = rng() < { easy: 0.45, normal: 0.8, hard: 0.95 }[level];
+    }
+    // (with its wall gone, ducking doesn't help: it just throws)
+    const dodge = p.wall > 0 ? coming.filter((b) => m.seen[b.id]) : [];
+    if (dodge.length) {
+      if (!p.holding) return null;
+      const b = dodge[0];
+      return { type: 'stand', on: false, botDelayMs: Math.max(0, b.at + react() - el), botFor: 'duck' + b.id };
+    }
+    if (!p.up && !p.holding) {
+      if (m.downAt === undefined || m.wasUp) { m.downAt = el; m.wasUp = false; m.pause = (250 + rng() * 700) * L.think; }
+      return { type: 'stand', on: true, botDelayMs: Math.max(0, m.downAt + m.pause - el), botFor: 'up' + p.thrown };
+    }
+    m.wasUp = true;
+    if (p.up && el < p.stuckUntil) {
+      if (!p.holding) return null;
+      return { type: 'stand', on: false, botDelayMs: 0, botFor: 'let' + p.thrown };
+    }
+    if (p.up && p.holding) {
+      const ready = p.upSince + s.windupMs;
+      return { type: 'throw', botDelayMs: Math.max(0, ready - el) + react() * 0.4, botFor: 'throw' + p.thrown };
+    }
+    return null;
+  },
+  lasso({ s, you, el, L, rng, m, react, at }) {
+    // It watches the calf a moment, works out when it next crosses the X (and where it's slowest
+    // there, the easy catch), and throws a flight early, off by its timing.
+    const p = s.players[you];
+    if (s.done || p.rope) return null;
+    const key = p.throws + ':' + p.catches;
+    if (m.key !== key) {
+      m.key = key;
+      const c = s.calves[p.catches];
+      const from = Math.max(el, p.readyAt) + react() + 200 * L.think;
+      let best = null;
+      for (let t = from; t < from + 3500; t += 10) {
+        const off = LASSO.offX(LASSO.calfAt(c, t + s.flightMs - p.since));
+        if (off < 0.06) { best = t; break; }
+      }
+      m.t = (best ?? from) + gauss(rng) * L.timing * 1.3;
+    }
+    return { type: 'throw', t: Math.round(m.t), ...at(m.t), botFor: key };
+  },
+  'rhythm-jump'({ s, you, L, rng, m, at }) {
+    // It jumps to the beat, aiming to be at the top as the rope passes, off by its timing (and
+    // more so as the rope speeds up, as a person's would).
+    const p = s.players[you];
+    if (s.done || p.hearts <= 0) return null;
+    const b = s.next.find((x) => !(p.jumpAt <= x && x <= p.jumpAt + s.airMs));
+    if (b === undefined) return null;
+    if (m.b !== b) {
+      m.b = b;
+      const i = s.next.indexOf(b);
+      const gap = i > 0 ? b - s.next[i - 1] : b - s.last;
+      const sd = L.timing * (1 + Math.max(0, 900 - gap) / 450);
+      m.t = Math.max(p.jumpAt + s.airMs, b - s.airMs / 2 + gauss(rng) * sd);
+    }
+    return { type: 'jump', t: Math.round(m.t), ...at(m.t), botFor: 'b' + b };
+  },
+  'golf-putt-off'({ s, you, level, rng, m, react, L }) {
+    // Easy putts straight at the cup, hit for the distance on a flat green (it doesn't read the
+    // slope). Normal and Hard read it: they try putts in their head and take one that drops with
+    // room to spare. Then the hand: Hard's steady, Normal's less so.
+    if (s.phase !== 'aim' || s.putted[you]) return null;
+    if (m.round !== s.round) {
+      m.round = s.round;
+      const h = s.hole;
+      const dx = h.cup[0] - s.tee[0];
+      const dy = h.cup[1] - s.tee[1];
+      let angle = Math.atan2(dy, dx);
+      let power = Math.sqrt(2 * PUTT.ROLL.decel * (Math.hypot(dx, dy) + 0.3)) / PUTT.ROLL.maxSpeed;
+      if (level !== 'easy') [angle, power] = puttRead(h, angle);
+      const sd = { easy: [0.05, 0.06], normal: [0.022, 0.03], hard: [0.01, 0.014] }[level]; // angle, power
+      m.angle = angle + gauss(rng) * sd[0];
+      m.power = clamp(power + gauss(rng) * sd[1], 0, 1);
+      m.wait = react() + (1500 + rng() * 2000) * L.think;
+    }
+    return { type: 'putt', angle: Math.round(m.angle * 1000) / 1000, power: Math.round(m.power * 1000) / 1000, botDelayMs: m.wait, botFor: 'r' + s.round };
+  },
 };
+
+/**
+ * Golf Putt Off: a putt that drops on this green, read by trying them (around the straight line at
+ * `straight`): the one with the most dropping putts round it, so a shaky hand still holes it.
+ */
+function puttRead(hole, straight) {
+  const A = 0.02;
+  const P = 0.02;
+  const grid = [];
+  for (let i = -30; i <= 30; i++) {
+    const row = [];
+    for (let j = 0; j <= 40; j++) row.push(PUTT.roll(hole, straight + i * A, 0.2 + j * P));
+    grid.push(row);
+  }
+  let best = null;
+  grid.forEach((row, i) => row.forEach((r, j) => {
+    // (how many of its neighbours drop too, less how far it finished)
+    let score = -r.off;
+    if (r.holed) for (let di = -2; di <= 2; di++) for (let dj = -2; dj <= 2; dj++) score += grid[i + di] && grid[i + di][j + dj] && grid[i + di][j + dj].holed ? 1 : 0;
+    if (!best || score > best.score) best = { score, angle: straight + (i - 30) * A, power: 0.2 + j * P };
+  }));
+  return [best.angle, best.power];
+}
+
+/** Paper Plane: the stick for a steady glide (the nose a little up when quick, down when slow). */
+// (a loose hold: a thumb that's a moment behind only overshoots with a tight one)
+function paperStick(p, lift = 0, bySpeed = 0.06, slack = 0.2) {
+  const want = lift + bySpeed * (p.s - 7);
+  return Math.abs(want - p.th) < slack ? 0 : Math.sign(want - p.th);
+}
+
+/** Paper Plane: how far a throw goes, flown like that. */
+function paperFlight(angle, power, winds) {
+  let p = PLANE.launch(angle, power);
+  for (let t = 0; t < PLANE.FLIGHT_MS / 1000 && p.y > 0; t += 0.05) p = PLANE.fly(p, paperStick(p), winds, 0.05);
+  return p.x;
+}
 
 /** Cannon Lob: an angle and power that land on the rival's tower in this wind (a search of shots). */
 export function aimCannon(slot, blocks, wind) {

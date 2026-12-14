@@ -230,7 +230,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Number Memory | `numbers` | Remember the number, then type it back. One digit longer every time. | `server/solo/games/numbers.js`, `public/games/numbers/`, `test/solo-numbers.test.js` |
 | Odd One Out | `oddone` | One square is a shade different. Spot it, fast: the grid grows and the shades get closer. | `server/solo/games/oddone.js`, `public/games/oddone/`, `test/solo-oddone.test.js` |
 
-## Minigames (53)
+## Minigames (61)
 
 Micro minigames (a few seconds each) play in **Micro Mayhem**; party minigames (up to about 30 s)
 play in **Party Minigames** and after every round of **Party Board**. 3D ones use three.js.
@@ -290,6 +290,14 @@ play in **Party Minigames** and after every round of **Party Board**. 3D ones us
 | Hot Air Race | `hot-air-race` | party | 2D | Hold BURN to rise, let go to sink. Find the fastest wind and race to the flag | `server/games/minis/hot-air-race.js`, `public/games/minis/hot-air-race.js`, `test/minis-party10.test.js` |
 | Cup Stack | `cup-stack` | party | 2D | Tap LEFT or RIGHT as the strip shows: build each pyramid, then take it down. Wrong hand fumbles | `server/games/minis/cup-stack.js`, `public/games/minis/cup-stack.js`, `test/minis-party10.test.js` |
 | Higher or Lower | `higher-lower` | party | 2D | Is the next card higher or lower? Right calls in a row score more | `server/games/minis/higher-lower.js`, `public/games/minis/higher-lower.js`, `test/minis-party10.test.js` |
+| Hammer Bell | `hammer-bell` | party | 2D | SWING (tap, shake or A) as the meter hits the top. Three rounds, quicker each time | `server/games/minis/hammer-bell.js`, `public/games/minis/hammer-bell.js`, `test/minis-party11.test.js` |
+| Shuffleboard | `shuffleboard` | party | 2D | Swipe up to slide your puck into the 10 (controller: stick aims, hold A). Knock theirs off! | `server/games/minis/shuffleboard.js`, `public/games/minis/shuffleboard.js`, `test/minis-party11.test.js` |
+| Basket Shot | `basket-shot` | party | 2D | Swipe up to shoot (deeper spots need more power). Last shot: the hoop moves! (controller: stick aims, hold A) | `server/games/minis/basket-shot.js`, `public/games/minis/basket-shot.js`, `test/minis-party11.test.js` |
+| Paper Plane | `paper-plane` | party | 2D | Swipe to throw (the angle and speed count), then hold nose up or down. Too slow and it stalls! Ride the wind (controller: stick and A) | `server/games/minis/paper-plane.js`, `public/games/minis/paper-plane.js`, `test/minis-party11.test.js` |
+| Snowball Fight | `snowball-fight` | party | 2D | Hold STAND to pop up, then THROW. Duck when one is coming! Three hits and you're out (controller: hold A, RT throws) | `server/games/minis/snowball-fight.js`, `public/games/minis/snowball-fight.js`, `test/minis-party11.test.js` |
+| Lasso | `lasso` | party | 2D | THROW so the loop lands on the X just as the calf gets there. A miss costs you a moment. First to 3 catches | `server/games/minis/lasso.js`, `public/games/minis/lasso.js`, `test/minis-party11.test.js` |
+| Rhythm Jump | `rhythm-jump` | party | 2D | JUMP as the rope swings under your feet. It speeds up! Two trips and you're out (controller: A) | `server/games/minis/rhythm-jump.js`, `public/games/minis/rhythm-jump.js`, `test/minis-party11.test.js` |
+| Golf Putt Off | `golf-putt-off` | party | 2D | Pull back from the ball and let go to putt. The green slopes (follow the arrows): aim off and let it break. Holed or nearest wins the round (controller: stick aims, hold A) | `server/games/minis/golf-putt-off.js`, `public/games/minis/golf-putt-off.js`, `test/minis-party11.test.js` |
 
 ## Ideas (not built yet)
 <!-- ideas: hand-written below this line, kept when the file is regenerated -->

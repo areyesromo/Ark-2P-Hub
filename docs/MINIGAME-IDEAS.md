@@ -18,14 +18,6 @@ we discuss more. Take an idea off the list when it ships.
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Hammer Bell | Swing (shake or a timed tap) to send the puck up the tower; ring the bell, best of three. | 3D base |
-| Shuffleboard | Slide pucks down a table into the scoring zones, knocking the other's off. Curling's physics, short table. | 3D base |
-| Basket Shot | Swipe to shoot from spots round the arc; the hoop moves in the last round. | 3D art |
-| Paper Plane | Throw angle and power, then tilt (or buttons) to ride the wind; furthest wins. | 3D art |
-| Snowball Fight | Hide behind your wall, pop up to throw; a hit while you're up costs a heart. | 3D art |
-| Lasso | A calf runs round the pen; time the throw to its path. | 3D art |
-| Rhythm Jump | A rope swings under you both; jump on time, the beat speeds up. Last one standing. | 3D base |
-| Golf Putt Off | One green, one hole, slopes that change each round; nearest to the pin or holed wins. Mini Golf's roll. | 3D base |
 
 ## Games of guessing and reading the other player
 

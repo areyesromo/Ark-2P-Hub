@@ -4,6 +4,17 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.91
+
+- 🔔 A new party minigame, Hammer Bell: swing as the meter tops out and send the puck up the strongman tower. Ring the bell to take the round; best of three.
+- 🥏 A new party minigame, Shuffleboard: slide your pucks into the 7, 8 and 10 and knock theirs off the end. Three each, highest total wins.
+New party minigame: Basket Shot. Shoot round the arc, then hit the money ball while the hoop slides.
+New party minigame: Paper Plane. Throw it, then fly it through the wind without stalling; furthest wins.
+New party minigame: Snowball Fight. Pop up, throw, duck; three hits and you're out.
+New party minigame: Lasso. Time your throw to rope the calf; first to three.
+New party minigame: Rhythm Jump. Jump the rope as it speeds up; last one jumping wins.
+New party minigame: Golf Putt Off. Read the slope and sink the putt; holed or nearest wins each of three holes.
+
 ## 0.1.90
 
 - 🎡 Roulette: the betting clock shows the right time from the moment a spin starts.
