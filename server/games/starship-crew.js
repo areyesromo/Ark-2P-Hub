@@ -406,6 +406,7 @@ export class StarshipCrew {
 
 export default {
   id: 'starship-crew',
+  motion: true, // phones can tilt or move to fly or aim (with a joystick or D-pad as well)
   name: 'Starship Crew',
   tagline: 'Co-op: one flies the ship, the other turns the turret, fires and fixes what breaks. Survive the waves together.',
   category: 'casual',
