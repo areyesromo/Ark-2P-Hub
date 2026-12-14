@@ -9,6 +9,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🎳 A new game, Ramp Roll: the arcade ramp-and-rings game in 3D, two lanes side by side. Swipe up to roll into the 10 to 50 rings, or try the 100 pockets in the corners. Nine balls each, highest total wins.
 - ⚽ A new game, Table Football: the bar-room table with men on rods, in 3D. Drag your back and front rods across on your phone and kick to shoot. First to 5 goals.
 - 🏀 A new game, Basketball 1v1: half court street ball in 3D. Drive or pull up, hold SHOOT and let go near the top of the meter, and jump to block or steal. 1s and 2s, first to 11.
+- 🎱 A new game, Pool: 8-ball or 9-ball on a full table in 3D. Drag on your phone to aim, pull the cue strip back and let go. Fouls give the cue ball in hand; first to 2 racks.
 
 ## 0.1.91
 

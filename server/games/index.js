@@ -250,6 +250,8 @@ import tableFootball from './table-football.js';
 import { tableFootballBot } from './table-football-bot.js';
 import basketball from './basketball.js';
 import { basketballBot } from './basketball-bot.js';
+import pool from './pool.js';
+import { poolBot } from './pool-bot.js';
 import bubbleDuel from './bubble-duel.js';
 import { bubbleDuelBot } from './bubble-duel-bot.js';
 import landerDuel from './lander-duel.js';
@@ -653,6 +655,11 @@ const GAMES = [
   }),
   withSetup({ ...tableFootball, bot: tableFootballBot, steers: true }, firstTo('Goals to win', [5, 3, 7])),
   withSetup({ ...basketball, bot: basketballBot, steers: true, motion: true }, firstTo('Points to win', [11, 7, 15])),
+  withSetup({ ...pool, bot: poolBot }, {
+    rules: { title: 'Game', values: ['8', '9'], label: (r) => (r === '9' ? '9-ball (lowest ball first, pot the 9)' : '8-ball (solids and stripes, then the 8)') },
+    racks: { title: 'Racks to win', values: [2, 1, 3], label: (n) => (n === 1 ? 'One rack' : `First to ${n} racks`) },
+    shotSeconds: { title: 'Time per shot', values: [60, 30, 0], label: (n) => (n ? `${n} s` : 'No timer: it waits for you') },
+  }),
   withSetup({ ...rampRoll, bot: rampRollBot }, {
     balls: { title: 'Balls', values: [9, 6, 12], label: (n) => n + ' balls each' },
   }),
