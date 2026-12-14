@@ -11,6 +11,7 @@ import paperPlane, { launch as ppLaunch, fly as ppFly, THROW_MS as PP_THROW_MS, 
 import snowballFight, { WINDUP_MS as SB_WINDUP, FOLLOW_MS as SB_FOLLOW, FLIGHT_MS as SB_FLIGHT, WALL as SB_WALL, HEARTS as SB_HEARTS } from '../server/games/minis/snowball-fight.js';
 import lasso, { calfAt, offX, FLIGHT_MS as LS_FLIGHT, RECOIL_MS as LS_RECOIL, NEXT_MS as LS_NEXT, REACH as LS_REACH } from '../server/games/minis/lasso.js';
 import rhythmJump, { beatAt, AIR_MS as RJ_AIR, JUDGE_MS as RJ_JUDGE, FIRST_MS as RJ_FIRST, SLOW_MS as RJ_SLOW, FAST_MS as RJ_FAST, HEARTS as RJ_HEARTS } from '../server/games/minis/rhythm-jump.js';
+import golfPuttOff, { roll as puttRoll, TEE as GP_TEE, ROLL as GP_ROLL, AIM_MS as GP_AIM, SHOW_MS as GP_SHOW } from '../server/games/minis/golf-putt-off.js';
 import hammerBell, { needleAt, heightFor, PERIODS, ROUND_MS, SHOW_MS, RING } from '../server/games/minis/hammer-bell.js';
 
 function run(def, seed = 1) {
@@ -409,4 +410,64 @@ test('rhythm-jump: in the air as it passes clears it; too soon trips you; two tr
   assert.equal(inst.view().players[0].hearts, 0);
   ctx.advance(2000);
   assert.deepEqual(ended(), { winner: 1 });
+});
+
+// ---- Golf Putt Off ----
+
+/** A flat-green putt for distance `d` (v² = 2ad, plus a touch so it reaches). */
+const flatPower = (d) => Math.sqrt(2 * GP_ROLL.decel * (d + 0.15)) / GP_ROLL.maxSpeed;
+
+test('golf-putt-off: a party minigame; a straight putt on the flat drops; the slope breaks it', () => {
+  isParty(golfPuttOff);
+  const flat = { cup: [9, 4], slope: [0, 0] };
+  const d = 9 - GP_TEE[0];
+  assert.equal(puttRoll(flat, 0, flatPower(d)).holed, true);
+  const short = puttRoll(flat, 0, flatPower(d - 2));
+  assert.equal(short.holed, false);
+  assert.ok(Math.abs(short.off - 1.85) < 0.1, String(short.off));
+  assert.equal(puttRoll(flat, 0, 1).holed, false); // too quick to drop
+  const tilted = puttRoll({ cup: [9, 4], slope: [0, 0.8] }, 0, flatPower(d));
+  assert.equal(tilted.holed, false);
+  assert.ok(tilted.y > 4.3, String(tilted.y)); // broke downhill
+});
+
+test('golf-putt-off: putts hidden till both are in; holed beats near; three holes then the most won', () => {
+  const { inst, ctx, ended } = run(golfPuttOff, 5);
+  let v = inst.view();
+  assert.equal(v.phase, 'aim');
+  inst.onInput(0, { type: 'putt', angle: 0, power: 'hard' });
+  inst.onInput(0, { type: 'putt', angle: 0 });
+  assert.deepEqual(inst.view().putted, [false, false]);
+  for (let r = 0; r < 3; r++) {
+    v = inst.view();
+    assert.equal(v.round, r);
+    // Player 0 reads the green (tries putts till one drops); player 1 barely taps it.
+    let best = null;
+    const straight = Math.atan2(v.hole.cup[1] - GP_TEE[1], v.hole.cup[0] - GP_TEE[0]);
+    for (let i = -40; i <= 40 && !best; i++) for (let j = 0; j <= 80 && !best; j++) if (puttRoll(v.hole, straight + i * 0.01, 0.2 + j * 0.01).holed) best = [straight + i * 0.01, 0.2 + j * 0.01];
+    assert.ok(best);
+    inst.onInput(0, { type: 'putt', angle: best[0], power: best[1] });
+    v = inst.view();
+    assert.deepEqual(v.putted, [true, false]);
+    assert.deepEqual(v.results, [null, null]); // (not shown till both roll)
+    inst.onInput(0, { type: 'putt', angle: 0, power: 1 }); // one each
+    inst.onInput(1, { type: 'putt', angle: 0, power: 0.1 });
+    v = inst.view();
+    assert.equal(v.phase, 'rolling');
+    assert.equal(v.results[0].holed, true);
+    assert.equal(v.roundWinner, 0);
+    ctx.advance(9000 + GP_SHOW);
+  }
+  assert.deepEqual(inst.view().wins, [3, 0]);
+  ctx.advance(2000);
+  assert.deepEqual(ended(), { winner: 0 });
+});
+
+test('golf-putt-off: not putted in time rolls a feeble one', () => {
+  const { inst, ctx } = run(golfPuttOff, 6);
+  inst.onInput(0, { type: 'putt', angle: 0, power: 0.5 });
+  ctx.advance(GP_AIM + 10);
+  const v = inst.view();
+  assert.equal(v.phase, 'rolling');
+  assert.ok(v.results[1].x < GP_TEE[0] + 1.5);
 });

@@ -119,3 +119,14 @@ Each of these works today. Art would lift them; none of it changes play.
 ### New ideas
 
 The 3D art ideas in `docs/MINIGAME-IDEAS.md` get a brief here once their base is built.
+
+#### Paper Plane, Snowball Fight and Lasso (minis)
+
+Built in 2D and playable as they are (`look: '2d'`). A 3D version would be a new TV renderer in
+`public/games/minis/<id>.js` (switch the module to `look: '3d'`); the server, phones and rules stay.
+
+| Mini | What it shows now | What 3D would add | Where the numbers come from |
+|---|---|---|---|
+| Paper Plane (`paper-plane`) | Two side-on lanes, a flat paper plane, a dashed trail, wind words per height | A folded paper plane that banks and wobbles (more as it slows; a tumble on `stall`), a park or rooftops below, flags or leaves blowing each band's way, a camera that follows both planes | `planes[].x, y, th, stall` (metres, nose angle in radians), `winds` per band and `bands` (the edges in metres) |
+| Snowball Fight (`snowball-fight`) | Two forts side on, block kids, white balls on an arc | Snow forts that lose chunks as `wall` drops, kids in winter coats who crouch, pop up, wind up and throw, snowballs that burst into powder, falling snow | `players[].up, upSince, stuckUntil, wall, hearts`, `balls[].at, lands` (minigame clock), `splats` |
+| Lasso (`lasso`) | Two dirt pens, the calf as an emoji on an oval lap, a ring for the loop | A wooden corral, a calf that gallops (and slows to a trot with the surge), a cowboy who swings the rope overhead and throws, the loop settling over the calf | `calfAt(calves[catches], t - since)` gives its angle round the lap (`lasso.js`, the same sum on the TV); `rope.at, lands`, `last.caught` |

@@ -230,7 +230,7 @@ renaming a game or minigame (`test/catalog.test.js` fails until you do). A game 
 | Number Memory | `numbers` | Remember the number, then type it back. One digit longer every time. | `server/solo/games/numbers.js`, `public/games/numbers/`, `test/solo-numbers.test.js` |
 | Odd One Out | `oddone` | One square is a shade different. Spot it, fast: the grid grows and the shades get closer. | `server/solo/games/oddone.js`, `public/games/oddone/`, `test/solo-oddone.test.js` |
 
-## Minigames (60)
+## Minigames (61)
 
 Micro minigames (a few seconds each) play in **Micro Mayhem**; party minigames (up to about 30 s)
 play in **Party Minigames** and after every round of **Party Board**. 3D ones use three.js.
@@ -297,6 +297,7 @@ play in **Party Minigames** and after every round of **Party Board**. 3D ones us
 | Snowball Fight | `snowball-fight` | party | 2D | Hold STAND to pop up, then THROW. Duck when one is coming! Three hits and you're out (controller: hold A, RT throws) | `server/games/minis/snowball-fight.js`, `public/games/minis/snowball-fight.js`, `test/minis-party11.test.js` |
 | Lasso | `lasso` | party | 2D | THROW so the loop lands on the X just as the calf gets there. A miss costs you a moment. First to 3 catches | `server/games/minis/lasso.js`, `public/games/minis/lasso.js`, `test/minis-party11.test.js` |
 | Rhythm Jump | `rhythm-jump` | party | 2D | JUMP as the rope swings under your feet. It speeds up! Two trips and you're out (controller: A) | `server/games/minis/rhythm-jump.js`, `public/games/minis/rhythm-jump.js`, `test/minis-party11.test.js` |
+| Golf Putt Off | `golf-putt-off` | party | 2D | Pull back from the ball and let go to putt. The green slopes (follow the arrows): aim off and let it break. Holed or nearest wins the round (controller: stick aims, hold A) | `server/games/minis/golf-putt-off.js`, `public/games/minis/golf-putt-off.js`, `test/minis-party11.test.js` |
 
 ## Ideas (not built yet)
 <!-- ideas: hand-written below this line, kept when the file is regenerated -->

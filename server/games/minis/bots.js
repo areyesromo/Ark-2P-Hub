@@ -38,6 +38,7 @@ import * as SHUFFLE from './shuffleboard.js';
 import * as BASKET from './basket-shot.js';
 import * as PLANE from './paper-plane.js';
 import * as LASSO from './lasso.js';
+import * as PUTT from './golf-putt-off.js';
 import { SPOTS as BRIDGE_SPOTS, LIMIT as BRIDGE_LIMIT, lean as bridgeLean, cartLoser as bridgeCartLoser } from './bridge-builder.js';
 
 /** A person at each level: timing error (ms sd), aim wobble, slips, mashing rate, thinking pace. */
@@ -1026,7 +1027,50 @@ export const PLAYERS = {
     }
     return { type: 'jump', t: Math.round(m.t), ...at(m.t), botFor: 'b' + b };
   },
+  'golf-putt-off'({ s, you, level, rng, m, react, L }) {
+    // Easy putts straight at the cup, hit for the distance on a flat green (it doesn't read the
+    // slope). Normal and Hard read it: they try putts in their head and take one that drops with
+    // room to spare. Then the hand: Hard's steady, Normal's less so.
+    if (s.phase !== 'aim' || s.putted[you]) return null;
+    if (m.round !== s.round) {
+      m.round = s.round;
+      const h = s.hole;
+      const dx = h.cup[0] - s.tee[0];
+      const dy = h.cup[1] - s.tee[1];
+      let angle = Math.atan2(dy, dx);
+      let power = Math.sqrt(2 * PUTT.ROLL.decel * (Math.hypot(dx, dy) + 0.3)) / PUTT.ROLL.maxSpeed;
+      if (level !== 'easy') [angle, power] = puttRead(h, angle);
+      const sd = { easy: [0.05, 0.06], normal: [0.022, 0.03], hard: [0.01, 0.014] }[level]; // angle, power
+      m.angle = angle + gauss(rng) * sd[0];
+      m.power = clamp(power + gauss(rng) * sd[1], 0, 1);
+      m.wait = react() + (1500 + rng() * 2000) * L.think;
+    }
+    return { type: 'putt', angle: Math.round(m.angle * 1000) / 1000, power: Math.round(m.power * 1000) / 1000, botDelayMs: m.wait, botFor: 'r' + s.round };
+  },
 };
+
+/**
+ * Golf Putt Off: a putt that drops on this green, read by trying them (around the straight line at
+ * `straight`): the one with the most dropping putts round it, so a shaky hand still holes it.
+ */
+function puttRead(hole, straight) {
+  const A = 0.02;
+  const P = 0.02;
+  const grid = [];
+  for (let i = -30; i <= 30; i++) {
+    const row = [];
+    for (let j = 0; j <= 40; j++) row.push(PUTT.roll(hole, straight + i * A, 0.2 + j * P));
+    grid.push(row);
+  }
+  let best = null;
+  grid.forEach((row, i) => row.forEach((r, j) => {
+    // (how many of its neighbours drop too, less how far it finished)
+    let score = -r.off;
+    if (r.holed) for (let di = -2; di <= 2; di++) for (let dj = -2; dj <= 2; dj++) score += grid[i + di] && grid[i + di][j + dj] && grid[i + di][j + dj].holed ? 1 : 0;
+    if (!best || score > best.score) best = { score, angle: straight + (i - 30) * A, power: 0.2 + j * P };
+  }));
+  return [best.angle, best.power];
+}
 
 /** Paper Plane: the stick for a steady glide (the nose a little up when quick, down when slow). */
 // (a loose hold: a thumb that's a moment behind only overshoots with a tight one)

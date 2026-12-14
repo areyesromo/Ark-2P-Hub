@@ -30,9 +30,9 @@ function run(def, seed = 1) {
   return { inst, ctx, ended: () => ended };
 }
 
-test('there are 45 party minigames', () => {
-  assert.equal(PARTIES.length, 45);
-  assert.equal(new Set(PARTIES.map((m) => m.id)).size, 45);
+test('there are 46 party minigames', () => {
+  assert.equal(PARTIES.length, 46);
+  assert.equal(new Set(PARTIES.map((m) => m.id)).size, 46);
   for (const m of PARTIES) assert.equal(m.kind, 'party');
 });
 

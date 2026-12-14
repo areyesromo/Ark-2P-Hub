@@ -18,7 +18,6 @@ we discuss more. Take an idea off the list when it ships.
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Golf Putt Off | One green, one hole, slopes that change each round; nearest to the pin or holed wins. Mini Golf's roll. | 3D base |
 
 ## Games of guessing and reading the other player
 

@@ -1055,3 +1055,25 @@ i.bub { display: inline-block; width: 2.4rem; height: 2.4rem; border-radius: 50%
 .mi-rj-phone .jump { flex: 1; width: 100%; min-height: 240px; font-size: 2.4rem; font-weight: 900; touch-action: none; background: var(--me); color: var(--on-bright); }
 .mi-rj-phone .jump:disabled { opacity: 0.4; }
 @media (prefers-reduced-motion: reduce) { .mi-rj .kid.tripped { animation: none; } }
+
+/* ---- Golf Putt Off ---- */
+.mi-gp { flex: 1; display: flex; flex-direction: column; width: 100%; gap: 0.5rem; }
+.mi-gp .round { text-align: center; font-size: 1.3rem; font-weight: 800; color: var(--muted); }
+.mi-gp .sides { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.mi-gp-side { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.mi-gp-side .who { font-size: 1.5rem; font-weight: 800; }
+.mi-gp-side.p1 .who { color: var(--p1); }
+.mi-gp-side.p2 .who { color: var(--p2); }
+.mi-gp-side .green { width: 100%; max-width: 40rem; }
+.mi-gp-side.won .green svg { box-shadow: 0 0 0 4px var(--good); border-radius: var(--r-md); }
+.mi-gp-side .said { font-size: 1.8rem; font-weight: 900; min-height: 2.4rem; }
+.mi-gp-side svg, .mi-gp-phone svg { display: block; width: 100%; height: auto; }
+.mi-gp .turf, .mi-gp-phone .turf { fill: #15803d; stroke: #14532d; stroke-width: 0.12; }
+.mi-gp .arrow, .mi-gp-phone .arrow { fill: none; stroke: #bbf7d0; stroke-width: 0.09; stroke-linecap: round; }
+.mi-gp .cup, .mi-gp-phone .cup { fill: #0a0a0a; stroke: #f8fafc; stroke-width: 0.05; }
+.mi-gp .flag, .mi-gp-phone .flag { stroke: #f8fafc; stroke-width: 0.06; }
+.mi-gp .pennant, .mi-gp-phone .pennant { fill: #dc2626; }
+.mi-gp .ball, .mi-gp-phone .ball { fill: #fff; stroke: #334155; stroke-width: 0.04; }
+.mi-gp-phone .msg { font-size: 1.2rem; font-weight: 800; }
+.mi-gp-phone .green { width: 100%; touch-action: none; }
+.mi-gp-phone .aim { stroke: #fde047; stroke-width: 0.12; stroke-linecap: round; }

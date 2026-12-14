@@ -13,6 +13,7 @@ New party minigame: Paper Plane. Throw it, then fly it through the wind without 
 New party minigame: Snowball Fight. Pop up, throw, duck; three hits and you're out.
 New party minigame: Lasso. Time your throw to rope the calf; first to three.
 New party minigame: Rhythm Jump. Jump the rope as it speeds up; last one jumping wins.
+New party minigame: Golf Putt Off. Read the slope and sink the putt; holed or nearest wins each of three holes.
 
 ## 0.1.90
 
