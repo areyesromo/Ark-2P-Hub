@@ -1,0 +1,27 @@
+/* Table Football: the 3D table fills the arena under the scoreboard. */
+.tf-host { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; gap: 0.4rem; }
+.tf-hud { text-align: center; }
+.tf-hud .scoreboard { display: flex; justify-content: center; align-items: baseline; gap: 1.2rem; font-size: var(--fs-xl); font-weight: 800; }
+.tf-hud .scoreboard b { font-size: 2.4rem; }
+.tf-first { font-size: var(--fs-sm); }
+.tf-arena { position: relative; flex: 1; min-height: 0; border-radius: var(--r-md); overflow: hidden; }
+.tf-arena canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.tf-say { position: absolute; left: 0; right: 0; top: 0.8rem; text-align: center; font-size: var(--fs-xl); font-weight: 800; text-shadow: 0 2px 6px #000; pointer-events: none; z-index: 1; }
+.tf-goal { font-size: 2.6rem; font-weight: 900; letter-spacing: 0.05em; }
+.tf-err { position: absolute; inset: 40% 10% auto; text-align: center; }
+.tf-err.hidden { display: none; }
+/* the phone */
+.tf-phone { display: flex; flex-direction: column; gap: 0.6rem; flex: 1; text-align: center; }
+.tf-phone .score { font-weight: 800; }
+.tf-phone .status { font-size: var(--fs-lg); font-weight: 800; }
+.tf-strips { display: flex; gap: 0.8rem; flex: 1; min-height: 340px; }
+.tf-strips.hidden { display: none; }
+.tf-col { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.tf-label { font-weight: 800; color: var(--muted); }
+.tf-strip { position: relative; flex: 1; border-radius: var(--radius); background: repeating-linear-gradient(90deg, #16a34a 0 18px, #15803d 18px 36px); border: 3px solid var(--line); touch-action: none; overflow: hidden; }
+.tf-strip .tf-rod { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #d1d5db; }
+.tf-strip .man { position: absolute; left: 50%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border-radius: var(--r-sm); background: var(--me); border: 3px solid var(--on-bright); transition: transform 0.08s; }
+.tf-strip.kicking .man { transform: translateX(0.8rem) rotate(20deg); }
+.tf-strip .ball { position: absolute; left: 14%; width: 1.2rem; height: 1.2rem; margin-top: -0.6rem; border-radius: 50%; background: #fafaf9; box-shadow: 0 0 0 2px #0006; }
+.tf-kick { min-height: 4.2rem; font-size: var(--fs-xl); font-weight: 900; border-radius: var(--radius); background: var(--warn); color: var(--on-warn); touch-action: manipulation; }
+.tf-kick:active { filter: brightness(1.2); }

@@ -116,6 +116,7 @@ export const BLURBS = {
   'horse-race': 'Secret stable tips, six horses: bet and cheer.',
   dodgeball: 'Throw, dodge, or catch it to knock them a life.',
   'pinball-duel': 'Flip it past their flippers, down their drain.',
+  'table-football': 'Two rods each: slide, kick, score.',
   'ramp-roll': 'Roll up the ramp, into the rings or the 100s.',
   'hex-island-duel': 'Grow your realm: villages, towns, banners.',
   'spot-change': 'Two pictures, a few changes: tap them first.',

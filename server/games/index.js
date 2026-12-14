@@ -246,6 +246,8 @@ import darts from './darts.js';
 import { dartsBot } from './darts-bot.js';
 import rampRoll from './ramp-roll.js';
 import { rampRollBot } from './ramp-roll-bot.js';
+import tableFootball from './table-football.js';
+import { tableFootballBot } from './table-football-bot.js';
 import bubbleDuel from './bubble-duel.js';
 import { bubbleDuelBot } from './bubble-duel-bot.js';
 import landerDuel from './lander-duel.js';
@@ -647,6 +649,7 @@ const GAMES = [
   withSetup({ ...bubbleDuel, bot: bubbleDuelBot }, {
     rounds: { title: 'Match', values: [2, 1, 3], label: (n) => (n === 1 ? 'One round' : 'First to ' + n + ' rounds') },
   }),
+  withSetup({ ...tableFootball, bot: tableFootballBot, steers: true }, firstTo('Goals to win', [5, 3, 7])),
   withSetup({ ...rampRoll, bot: rampRollBot }, {
     balls: { title: 'Balls', values: [9, 6, 12], label: (n) => n + ' balls each' },
   }),
@@ -813,7 +816,7 @@ const BOT_SOON = new Set([
 const FAST = new Set([
   'pong', 'air-hockey', 'snake', 'tron', 'tanks', 'volley-blobs', 'brick-duel', 'asteroid-duel', 'rally-tennis', 'sumo',
   'bomb-duel', 'kart-race', 'kart-race-3d', 'block-battle', 'reaction-duel', 'micro-mayhem', 'lander-duel', 'maze-chase', 'road-crossing',
-  'dodgeball', 'pinball-duel',
+  'dodgeball', 'pinball-duel', 'table-football',
 ]);
 
 /**
