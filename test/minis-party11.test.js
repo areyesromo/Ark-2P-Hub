@@ -9,6 +9,7 @@ import shuffleboard, { pointsAt, powerFor, PUCKS, THROW_MS as SB_THROW_MS, TABLE
 import basketShot, { SPOTS as BS_SPOTS, FLIGHT_MS as BS_FLIGHT, NEXT_MS as BS_NEXT, hoopAt, judge } from '../server/games/minis/basket-shot.js';
 import paperPlane, { launch as ppLaunch, fly as ppFly, THROW_MS as PP_THROW_MS, AIR as PP_AIR, bandOf as ppBand } from '../server/games/minis/paper-plane.js';
 import snowballFight, { WINDUP_MS as SB_WINDUP, FOLLOW_MS as SB_FOLLOW, FLIGHT_MS as SB_FLIGHT, WALL as SB_WALL, HEARTS as SB_HEARTS } from '../server/games/minis/snowball-fight.js';
+import lasso, { calfAt, offX, FLIGHT_MS as LS_FLIGHT, RECOIL_MS as LS_RECOIL, NEXT_MS as LS_NEXT, REACH as LS_REACH } from '../server/games/minis/lasso.js';
 import hammerBell, { needleAt, heightFor, PERIODS, ROUND_MS, SHOW_MS, RING } from '../server/games/minis/hammer-bell.js';
 
 function run(def, seed = 1) {
@@ -313,6 +314,54 @@ test('snowball-fight: ducking saves you but chips the wall; with no wall, hiding
   assert.equal(v.players[1].wall, 0);
   assert.equal(v.players[1].hearts, 0);
   assert.equal(v.players[0].hearts, SB_HEARTS);
+  ctx.advance(2000);
+  assert.deepEqual(ended(), { winner: 0 });
+});
+
+// ---- Lasso ----
+
+/** The next time (from `from`) a throw lands with the calf right on the X. */
+function lassoTime(v, slot, from) {
+  const p = v.players[slot];
+  for (let t = from; t < from + 6000; t += 5) if (offX(calfAt(v.calves[p.catches], t + LS_FLIGHT - p.since)) < 0.05) return t;
+  throw new Error('no crossing');
+}
+
+test('lasso: a party minigame; the calf runs its lap; the X is at the bottom', () => {
+  isParty(lasso);
+  const c = { lapMs: 2000, phase: 0, w2: 3, phase2: 0, surge: 0 };
+  assert.ok(Math.abs(calfAt(c, 500) - Math.PI / 2) < 1e-9);
+  assert.ok(offX(Math.PI / 2) < 1e-9);
+  assert.ok(Math.abs(offX(Math.PI / 2 + 2 * Math.PI + 0.2) - 0.2) < 1e-9);
+  assert.ok(Math.abs(offX(-Math.PI / 2) - Math.PI) < 1e-9);
+});
+
+test('lasso: timed right it catches; a miss costs the recoil; three catches wins', () => {
+  const { inst, ctx, ended } = run(lasso, 4);
+  // A miss: thrown with the calf across the pen.
+  let v = inst.view();
+  let t = 0;
+  while (offX(calfAt(v.calves[0], t + LS_FLIGHT)) < LS_REACH * 2) t += 10;
+  ctx.advance(t);
+  inst.onInput(0, { type: 'throw', t });
+  inst.onInput(0, { type: 'throw', t }); // one loop at a time
+  assert.equal(inst.view().players[0].rope.caught, undefined); // (not told till it lands)
+  ctx.advance(LS_FLIGHT + 5);
+  v = inst.view();
+  assert.equal(v.players[0].last.caught, false);
+  assert.equal(v.players[0].readyAt, t + LS_FLIGHT + LS_RECOIL);
+  inst.onInput(0, { type: 'throw' }); // still coiling
+  assert.equal(inst.view().players[0].rope, null);
+  inst.onInput(0, { type: 'throw', t: 'soon' });
+  for (let k = 0; k < 3; k++) {
+    v = inst.view();
+    const at = lassoTime(v, 0, Math.max(ctx.now(), v.players[0].readyAt) + 50);
+    ctx.advance(at - ctx.now());
+    inst.onInput(0, { type: 'throw', t: at });
+    ctx.advance(LS_FLIGHT + 5);
+    assert.equal(inst.view().players[0].catches, k + 1);
+    if (k < 2) assert.equal(inst.view().players[0].since, at + LS_FLIGHT + LS_NEXT);
+  }
   ctx.advance(2000);
   assert.deepEqual(ended(), { winner: 0 });
 });

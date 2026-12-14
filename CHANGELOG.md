@@ -11,6 +11,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 New party minigame: Basket Shot. Shoot round the arc, then hit the money ball while the hoop slides.
 New party minigame: Paper Plane. Throw it, then fly it through the wind without stalling; furthest wins.
 New party minigame: Snowball Fight. Pop up, throw, duck; three hits and you're out.
+New party minigame: Lasso. Time your throw to rope the calf; first to three.
 
 ## 0.1.90
 

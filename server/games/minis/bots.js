@@ -37,6 +37,7 @@ import * as AIR from './hot-air-race.js';
 import * as SHUFFLE from './shuffleboard.js';
 import * as BASKET from './basket-shot.js';
 import * as PLANE from './paper-plane.js';
+import * as LASSO from './lasso.js';
 import { SPOTS as BRIDGE_SPOTS, LIMIT as BRIDGE_LIMIT, lean as bridgeLean, cartLoser as bridgeCartLoser } from './bridge-builder.js';
 
 /** A person at each level: timing error (ms sd), aim wobble, slips, mashing rate, thinking pace. */
@@ -989,6 +990,25 @@ export const PLAYERS = {
       return { type: 'throw', botDelayMs: Math.max(0, ready - el) + react() * 0.4, botFor: 'throw' + p.thrown };
     }
     return null;
+  },
+  lasso({ s, you, el, L, rng, m, react, at }) {
+    // It watches the calf a moment, works out when it next crosses the X (and where it's slowest
+    // there, the easy catch), and throws a flight early, off by its timing.
+    const p = s.players[you];
+    if (s.done || p.rope) return null;
+    const key = p.throws + ':' + p.catches;
+    if (m.key !== key) {
+      m.key = key;
+      const c = s.calves[p.catches];
+      const from = Math.max(el, p.readyAt) + react() + 200 * L.think;
+      let best = null;
+      for (let t = from; t < from + 3500; t += 10) {
+        const off = LASSO.offX(LASSO.calfAt(c, t + s.flightMs - p.since));
+        if (off < 0.06) { best = t; break; }
+      }
+      m.t = (best ?? from) + gauss(rng) * L.timing * 1.3;
+    }
+    return { type: 'throw', t: Math.round(m.t), ...at(m.t), botFor: key };
   },
 };
 
