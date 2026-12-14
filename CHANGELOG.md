@@ -4,16 +4,20 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.92
+
+- 🎳 A new game, Ramp Roll: the arcade ramp-and-rings game in 3D, two lanes side by side. Swipe up to roll into the 10 to 50 rings, or try the 100 pockets in the corners. Nine balls each, highest total wins.
+
 ## 0.1.91
 
 - 🔔 A new party minigame, Hammer Bell: swing as the meter tops out and send the puck up the strongman tower. Ring the bell to take the round; best of three.
 - 🥏 A new party minigame, Shuffleboard: slide your pucks into the 7, 8 and 10 and knock theirs off the end. Three each, highest total wins.
-New party minigame: Basket Shot. Shoot round the arc, then hit the money ball while the hoop slides.
-New party minigame: Paper Plane. Throw it, then fly it through the wind without stalling; furthest wins.
-New party minigame: Snowball Fight. Pop up, throw, duck; three hits and you're out.
-New party minigame: Lasso. Time your throw to rope the calf; first to three.
-New party minigame: Rhythm Jump. Jump the rope as it speeds up; last one jumping wins.
-New party minigame: Golf Putt Off. Read the slope and sink the putt; holed or nearest wins each of three holes.
+- 🏀 A new party minigame, Basket Shot: swipe up to shoot from five spots round the arc, then a two-point money ball at a hoop that slides. Most points wins.
+- ✈️ A new party minigame, Paper Plane: throw it, then hold nose up or down to ride the wind without stalling. Furthest wins.
+- ❄️ A new party minigame, Snowball Fight: pop up from behind your wall, throw, and duck when one's coming. Every splat chips your wall; three hits and you're out.
+- 🤠 A new party minigame, Lasso: time your throw so the loop lands as the calf runs past. First to three catches.
+- 🪢 A new party minigame, Rhythm Jump: jump the rope as it swings under you, faster and faster. Two trips and you're out.
+- ⛳ A new party minigame, Golf Putt Off: read the slope and sink the putt. Holed or nearest wins each of three holes.
 
 ## 0.1.90
 

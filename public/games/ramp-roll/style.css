@@ -1,0 +1,34 @@
+/* Ramp Roll: the 3D lanes fill the arena; the score cards sit over each lane. */
+.rr-host { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; }
+.rr-arena { position: relative; flex: 1; min-height: 0; border-radius: var(--r-md); overflow: hidden; }
+.rr-arena canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.rr-hud { position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.8rem; display: flex; justify-content: space-between; pointer-events: none; }
+.rr-hud .rr-card { width: min(26rem, 30%); }
+.rr-card { background: color-mix(in srgb, var(--panel) 85%, transparent); border: 2px solid var(--line); border-radius: var(--r-md); padding: 0.5rem 1rem; text-align: center; }
+.rr-card.p1 { border-color: var(--p1); }
+.rr-card.p2 { border-color: var(--p2); }
+.rr-card.won { box-shadow: 0 0 0 4px var(--good); }
+.rr-card .who { font-size: var(--fs-lg); font-weight: 800; }
+.rr-card .tot { font-size: 2.6rem; font-weight: 900; line-height: 1.1; }
+.rr-card .balls { display: flex; justify-content: center; gap: 0.3rem; flex-wrap: wrap; }
+.rr-card .balls span { min-width: 2.1rem; height: 2.1rem; line-height: 2.1rem; border-radius: var(--r-pill); background: var(--bg-2); font-weight: 800; font-size: var(--fs-sm); }
+.rr-card .balls span.left { background: #f5f5f4; opacity: 0.85; }
+.rr-card .balls span.going { background: var(--warn); }
+.rr-card .balls span.big { background: var(--good); color: var(--on-good); }
+.rr-meter { position: absolute; bottom: 34%; width: 22%; height: 1.2rem; border-radius: var(--r-pill); background: var(--bg-2); border: 2px solid var(--line); overflow: hidden; }
+.rr-meter.m0 { left: 16%; }
+.rr-meter.m1 { right: 16%; }
+.rr-meter span { display: block; height: 100%; width: 0; background: var(--warn); }
+.rr-meter.hidden, .rr-err.hidden { display: none; }
+.rr-say { position: absolute; left: 0; right: 0; top: 0.8rem; text-align: center; font-size: var(--fs-lg); font-weight: 800; text-shadow: 0 2px 6px #000; }
+.rr-err { position: absolute; inset: 40% 10% auto; text-align: center; }
+/* the phone */
+.rr-phone { display: flex; flex-direction: column; gap: 0.6rem; align-items: stretch; text-align: center; flex: 1; }
+.rr-phone .top { display: flex; justify-content: space-between; font-weight: 800; }
+.rr-phone .msg { font-size: var(--fs-lg); font-weight: 800; }
+.rr-pad { position: relative; flex: 1; min-height: 320px; border-radius: var(--radius); background: linear-gradient(#0f172a 0 62%, #c08a4f 62% 100%); touch-action: none; overflow: hidden; }
+.rr-pad.waiting { opacity: 0.45; }
+.rr-pad .target { position: absolute; left: 50%; top: 3%; width: 72%; aspect-ratio: 1; transform: translateX(-50%); }
+.rr-pad .ball { position: absolute; left: 50%; bottom: 10%; width: 3.6rem; height: 3.6rem; margin-left: -1.8rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #a8a29e); }
+.rr-pad .hint { position: absolute; left: 0; right: 0; bottom: 2%; font-weight: 800; color: #1c1917; }
+.rr-pad .rr-num { fill: #f8fafc; font-size: 0.07px; font-weight: 800; text-anchor: middle; }

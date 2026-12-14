@@ -244,6 +244,8 @@ import { higherLowerStatsBot } from './higher-lower-stats-bot.js';
 import { moneyLadderBot } from './money-ladder-bot.js';
 import darts from './darts.js';
 import { dartsBot } from './darts-bot.js';
+import rampRoll from './ramp-roll.js';
+import { rampRollBot } from './ramp-roll-bot.js';
 import bubbleDuel from './bubble-duel.js';
 import { bubbleDuelBot } from './bubble-duel-bot.js';
 import landerDuel from './lander-duel.js';
@@ -644,6 +646,9 @@ const GAMES = [
   withSetup({ ...landerDuel, bot: landerDuelBot, steers: true }, firstTo(ROUNDS_WON, [3, 2, 5])),
   withSetup({ ...bubbleDuel, bot: bubbleDuelBot }, {
     rounds: { title: 'Match', values: [2, 1, 3], label: (n) => (n === 1 ? 'One round' : 'First to ' + n + ' rounds') },
+  }),
+  withSetup({ ...rampRoll, bot: rampRollBot }, {
+    balls: { title: 'Balls', values: [9, 6, 12], label: (n) => n + ' balls each' },
   }),
   withSetup({ ...darts, bot: dartsBot }, {
     mode: { title: 'Game', values: ['301', '501', 'clock'], label: (m) => ({ 301: '301 (finish on a double)', 501: '501 (finish on a double)', clock: 'Round the Clock' })[m] },
