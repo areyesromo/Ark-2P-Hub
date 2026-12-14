@@ -7,6 +7,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 ## 0.1.91
 
 - 🔔 A new party minigame, Hammer Bell: swing as the meter tops out and send the puck up the strongman tower. Ring the bell to take the round; best of three.
+- 🥏 A new party minigame, Shuffleboard: slide your pucks into the 7, 8 and 10 and knock theirs off the end. Three each, highest total wins.
 
 ## 0.1.90
 

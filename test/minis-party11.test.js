@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { fakeCtx } from './helpers.js';
 import { seeded } from './helpers-bots.js';
 import { PARTIES } from '../server/games/minis/index.js';
+import shuffleboard, { pointsAt, powerFor, PUCKS, THROW_MS as SB_THROW_MS, TABLE } from '../server/games/minis/shuffleboard.js';
 import hammerBell, { needleAt, heightFor, PERIODS, ROUND_MS, SHOW_MS, RING } from '../server/games/minis/hammer-bell.js';
 
 function run(def, seed = 1) {
@@ -93,4 +94,79 @@ test('hammer-bell: a press time from the future or before the round is not belie
   assert.equal(v.stage, 'show');
   // Both judged at the time they arrived (900 ms: 300 into a 1400 ms meter).
   assert.equal(v.heights[0][0], heightFor(needleAt(300, PERIODS[0])));
+});
+
+// ---- Shuffleboard ----
+
+/** Slides till everything's still. */
+const settle = (inst, ctx) => {
+  for (let i = 0; i < 400 && inst.view().phase === 'sliding'; i++) ctx.advance(50);
+};
+
+test('shuffleboard: a party minigame; the zones score 7, 8 and 10, nothing short or past the end', () => {
+  isParty(shuffleboard);
+  assert.equal(pointsAt(5), 0);
+  assert.equal(pointsAt(8), 7);
+  assert.equal(pointsAt(9), 8);
+  assert.equal(pointsAt(9.6), 10);
+  assert.equal(pointsAt(10.5), 0);
+});
+
+test('shuffleboard: turn about; a straight slide at the right power stops in the 10', () => {
+  const { inst, ctx } = run(shuffleboard, 3);
+  const first = inst.view().turn;
+  inst.onInput(1 - first, { type: 'slide', aim: 0, power: 0.8 }); // not your turn
+  assert.equal(inst.view().pucks.length, 0);
+  inst.onInput(first, { type: 'slide', aim: 0, power: powerFor(9.6) });
+  assert.equal(inst.view().phase, 'sliding');
+  inst.onInput(first, { type: 'slide', aim: 0, power: 0.5 }); // one at a time
+  settle(inst, ctx);
+  const v = inst.view();
+  assert.equal(v.pucks.length, 1);
+  assert.ok(Math.abs(v.pucks[0].z - 9.6) < 0.05, String(v.pucks[0].z));
+  assert.equal(v.scores[first], 10);
+  assert.equal(v.turn, 1 - first);
+  assert.equal(v.phase, 'aim');
+});
+
+test('shuffleboard: too hard drops off the end, too far sideways off the side', () => {
+  const { inst, ctx } = run(shuffleboard, 3);
+  const a = inst.view().turn;
+  inst.onInput(a, { type: 'slide', aim: 0, power: 1 });
+  settle(inst, ctx);
+  assert.equal(inst.view().pucks.length, 0);
+  inst.onInput(1 - a, { type: 'slide', aim: 1, power: 0.9 });
+  settle(inst, ctx);
+  assert.equal(inst.view().pucks.length, 0);
+  for (const bad of [{ aim: 'x', power: 1 }, { aim: 0 }, { aim: NaN, power: 0.5 }]) inst.onInput(a, { type: 'slide', ...bad });
+  assert.equal(inst.view().phase, 'aim');
+});
+
+test('shuffleboard: a puck knocks another off; all six down and the higher total wins', () => {
+  const { inst, ctx, ended } = run(shuffleboard, 3);
+  const a = inst.view().turn;
+  inst.debugPucks([{ slot: 1 - a, x: 0, z: 9.6 }]);
+  inst.onInput(a, { type: 'slide', aim: 0, power: powerFor(11.2) });
+  settle(inst, ctx);
+  let v = inst.view();
+  assert.ok(!v.pucks.some((p) => p.slot === 1 - a && p.z >= 9.25 && p.z < 10), 'knocked out of the 10: ' + JSON.stringify(v.pucks));
+  // The rest: player a lands in the 10 each time, the other is short.
+  for (let k = 0; k < 2 * PUCKS - 1 && !ended(); k++) {
+    v = inst.view();
+    const z = v.turn === a ? 9.4 + 0.12 * k : 6;
+    inst.onInput(v.turn, { type: 'slide', aim: v.turn === a ? 0.3 * (k % 3 - 1) : 0, power: powerFor(z) });
+    settle(inst, ctx);
+  }
+  assert.ok(ended(), 'over once all six are down');
+  assert.equal(ended().winner, a);
+});
+
+test('shuffleboard: too slow to slide loses that puck', () => {
+  const { inst, ctx } = run(shuffleboard, 3);
+  const a = inst.view().turn;
+  ctx.advance(SB_THROW_MS + 10);
+  const v = inst.view();
+  assert.equal(v.slid[a], 1);
+  assert.equal(v.turn, 1 - a);
+  assert.equal(v.table.half, TABLE.half);
 });

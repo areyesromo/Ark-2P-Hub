@@ -53,6 +53,7 @@ import cupStack from './cup-stack.js';
 import higherLower from './higher-lower.js';
 import hotAirRace from './hot-air-race.js';
 import hammerBell from './hammer-bell.js';
+import shuffleboard from './shuffleboard.js';
 
 export const MICROS = [tapIt, stopIt, shakeIt, oddOne, countEm, swipeIt, dontTouch, quickMath, pickColour, biggerNumber, lightsOut, snap, pumpIt, catchIt, dodgeBall];
-export const PARTIES = [balloon, hotPotato, quickDraw, memoryPath, sweetSpot, coinGrab, tugOfWar, towerStack, bowling, penalty, whackAMole, fishing, glassBridge, iceSumo, simonSays, swordDuel, pourIt, hurdleDash, laserDodge, popTheMost, safeCracker, reflexGrid, mirrorMe, cannonLob, stackAttack, bumperCars, paintGrab, drumBeat, musicalChairs, archery, curling, treasureDig, bubblePop, bridgeBuilder, pancakeFlip, hotAirRace, cupStack, higherLower, hammerBell];
+export const PARTIES = [balloon, hotPotato, quickDraw, memoryPath, sweetSpot, coinGrab, tugOfWar, towerStack, bowling, penalty, whackAMole, fishing, glassBridge, iceSumo, simonSays, swordDuel, pourIt, hurdleDash, laserDodge, popTheMost, safeCracker, reflexGrid, mirrorMe, cannonLob, stackAttack, bumperCars, paintGrab, drumBeat, musicalChairs, archery, curling, treasureDig, bubblePop, bridgeBuilder, pancakeFlip, hotAirRace, cupStack, higherLower, hammerBell, shuffleboard];

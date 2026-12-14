@@ -34,6 +34,7 @@ import { clawAt } from './catch-it.js';
 import { distance as digDistance, heat as digHeat } from './treasure-dig.js';
 import { clump as bubbleClump, worth as bubbleWorth } from './bubble-pop.js';
 import * as AIR from './hot-air-race.js';
+import * as SHUFFLE from './shuffleboard.js';
 import { SPOTS as BRIDGE_SPOTS, LIMIT as BRIDGE_LIMIT, lean as bridgeLean, cartLoser as bridgeCartLoser } from './bridge-builder.js';
 
 /** A person at each level: timing error (ms sd), aim wobble, slips, mashing rate, thinking pace. */
@@ -864,6 +865,45 @@ export const PLAYERS = {
       m.t = Math.max(s.roundAt, s.roundAt + s.period / 2 + Math.max(0, k) * s.period + gauss(rng) * L.timing);
     }
     return { type: 'swing', t: Math.round(m.t), ...at(m.t), botFor: 'r' + s.round };
+  },
+  shuffleboard({ s, you, level, L, rng, m, react }) {
+    // Easy slides up the middle for the 10. Normal and Hard read the table: they try slides in
+    // their head (the table's own physics, a few wobbles each) and take the one that leaves them
+    // furthest ahead, which may be a clear lane to the 10 or knocking yours out. Then their hand
+    // wobbles like a person's (Easy's often short or long, Hard's mostly where it meant).
+    if (s.phase !== 'aim' || s.turn !== you) return null;
+    const n = s.slid[you];
+    if (m.n !== n) {
+      m.n = n;
+      const wob = { easy: [0.4, 0.09], normal: [0.2, 0.04], hard: [0.08, 0.012] }[level]; // aim, power
+      let aim = 0;
+      let power = SHUFFLE.powerFor(9.6);
+      if (level !== 'easy') {
+        const worth = (pucks) => pucks.reduce((a, p) => a + (p.slot === you ? 1 : -1) * SHUFFLE.pointsAt(p.z), 0);
+        const step = level === 'hard' ? 0.1 : 0.2;
+        let best = -Infinity;
+        for (let a = -1; a <= 1.001; a += step) {
+          for (let pw = 0.5; pw <= 1.001; pw += step / 4) {
+            // (judged over a few slides off by its own wobble, so it doesn't count on a perfect one)
+            let sum = 0;
+            for (const [da, dp] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) sum += worth(SHUFFLE.slideOut(s.pucks, you, a + da * wob[0], pw + dp * wob[1]));
+            if (sum > best + 1e-9) {
+              best = sum;
+              aim = a;
+              power = pw;
+            }
+          }
+        }
+      }
+      m.move = {
+        type: 'slide',
+        aim: Math.round(clamp(aim + gauss(rng) * wob[0], -1, 1) * 100) / 100,
+        power: Math.round(clamp(power + gauss(rng) * wob[1], 0, 1) * 100) / 100,
+        botDelayMs: react() + (900 + rng() * 900) * L.think,
+        botFor: 'slide' + n,
+      };
+    }
+    return m.move;
   },
 };
 
