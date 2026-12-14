@@ -35,6 +35,7 @@ import { distance as digDistance, heat as digHeat } from './treasure-dig.js';
 import { clump as bubbleClump, worth as bubbleWorth } from './bubble-pop.js';
 import * as AIR from './hot-air-race.js';
 import * as SHUFFLE from './shuffleboard.js';
+import * as BASKET from './basket-shot.js';
 import { SPOTS as BRIDGE_SPOTS, LIMIT as BRIDGE_LIMIT, lean as bridgeLean, cartLoser as bridgeCartLoser } from './bridge-builder.js';
 
 /** A person at each level: timing error (ms sd), aim wobble, slips, mashing rate, thinking pace. */
@@ -904,6 +905,28 @@ export const PLAYERS = {
       };
     }
     return m.move;
+  },
+  'basket-shot'({ s, you, el, level, rng, m, react, at }) {
+    // It steps up, takes a breath and shoots: the power each spot needs and straight at the hoop,
+    // off by its hand (Easy's often short, long or wide, Hard's mostly in). On the money ball it
+    // aims where the hoop will be when the ball gets there (Easy only roughly).
+    const p = s.players[you];
+    if (p.spot >= s.spots.length || p.flying) return null;
+    if (m.spot !== p.spot) {
+      m.spot = p.spot;
+      m.t = Math.max(el, p.readyAt) + react() + 300 + rng() * 400;
+      const sd = { easy: [0.06, 0.12], normal: [0.04, 0.07], hard: [0.025, 0.04] }[level]; // power, aim
+      m.power = clamp(s.spots[p.spot].need + gauss(rng) * sd[0], 0, 1);
+      m.wide = gauss(rng) * sd[1];
+    }
+    const spot = s.spots[p.spot];
+    let target = 0;
+    if (spot.moving && s.moveAt !== null) {
+      const ms = m.t + s.flightMs - s.moveAt;
+      target = BASKET.hoopAt(level === 'easy' ? ms - s.flightMs * 0.6 : ms);
+    }
+    const r2 = (n) => Math.round(n * 100) / 100;
+    return { type: 'shoot', power: r2(m.power), aim: r2(clamp(target + m.wide, -1, 1)), t: Math.round(m.t), ...at(m.t), botFor: 's' + p.spot };
   },
 };
 

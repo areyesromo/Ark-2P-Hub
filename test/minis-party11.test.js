@@ -6,6 +6,7 @@ import { fakeCtx } from './helpers.js';
 import { seeded } from './helpers-bots.js';
 import { PARTIES } from '../server/games/minis/index.js';
 import shuffleboard, { pointsAt, powerFor, PUCKS, THROW_MS as SB_THROW_MS, TABLE } from '../server/games/minis/shuffleboard.js';
+import basketShot, { SPOTS as BS_SPOTS, FLIGHT_MS as BS_FLIGHT, NEXT_MS as BS_NEXT, hoopAt, judge } from '../server/games/minis/basket-shot.js';
 import hammerBell, { needleAt, heightFor, PERIODS, ROUND_MS, SHOW_MS, RING } from '../server/games/minis/hammer-bell.js';
 
 function run(def, seed = 1) {
@@ -169,4 +170,59 @@ test('shuffleboard: too slow to slide loses that puck', () => {
   assert.equal(v.slid[a], 1);
   assert.equal(v.turn, 1 - a);
   assert.equal(v.table.half, TABLE.half);
+});
+
+// ---- Basket Shot ----
+
+/** Shoots one ball for `slot` at its spot (now) and lets it land. */
+function shoot(inst, ctx, slot, power, aim) {
+  inst.onInput(slot, { type: 'shoot', power, aim, t: ctx.now() });
+  ctx.advance(BS_FLIGHT + 10);
+}
+
+test('basket-shot: a party minigame; the right power straight on goes in, off by much misses', () => {
+  isParty(basketShot);
+  assert.deepEqual(judge(0.6, 0, 0.6, 0), { made: true, how: 'swish' });
+  assert.equal(judge(0.64, 0.1, 0.6, 0).how, 'in');
+  assert.equal(judge(0.5, 0, 0.6, 0).how, 'short');
+  assert.equal(judge(0.7, 0, 0.6, 0).how, 'long');
+  assert.equal(judge(0.6, -0.3, 0.6, 0).how, 'left');
+  assert.equal(judge(0.6, 0.4, 0.6, 0.2).how, 'right');
+});
+
+test('basket-shot: one ball in the air at a time; it lands, scores and steps to the next spot', () => {
+  const { inst, ctx } = run(basketShot);
+  inst.onInput(0, { type: 'shoot', power: BS_SPOTS[0].need, aim: 0, t: 0 });
+  inst.onInput(0, { type: 'shoot', power: 0.1, aim: 0, t: 0 }); // already shooting
+  assert.ok(inst.view().players[0].flying.made);
+  ctx.advance(BS_FLIGHT + 10);
+  let v = inst.view();
+  assert.equal(v.players[0].points, 1);
+  assert.equal(v.players[0].spot, 1);
+  assert.deepEqual(v.players[0].made, [true]);
+  shoot(inst, ctx, 0, BS_SPOTS[1].need, 0); // too soon: still walking to the spot
+  assert.equal(inst.view().players[0].spot, 1);
+  for (const bad of [{ power: 'x', aim: 0 }, { aim: 0 }, { power: NaN, aim: 0 }]) inst.onInput(1, { type: 'shoot', ...bad });
+  assert.equal(inst.view().players[1].flying, null);
+});
+
+test('basket-shot: the money ball is worth 2, aimed where the hoop will be; all done and the most points wins', () => {
+  const { inst, ctx, ended } = run(basketShot);
+  for (let i = 0; i < BS_SPOTS.length - 1; i++) {
+    shoot(inst, ctx, 0, BS_SPOTS[i].need, 0);
+    shoot(inst, ctx, 1, 0.1, 0); // all short
+    ctx.advance(BS_NEXT);
+  }
+  const v = inst.view();
+  assert.equal(v.players[0].points, 5);
+  assert.notEqual(v.moveAt, null);
+  ctx.advance(300);
+  const t = ctx.now();
+  inst.onInput(0, { type: 'shoot', power: BS_SPOTS[5].need, aim: hoopAt(t + BS_FLIGHT - v.moveAt), t });
+  ctx.advance(BS_FLIGHT + 10);
+  assert.equal(inst.view().players[0].points, 7);
+  shoot(inst, ctx, 1, 0.76, 0.9); // wide of it
+  assert.equal(inst.view().players[1].points, 0);
+  ctx.advance(BS_NEXT + 10);
+  assert.deepEqual(ended(), { winner: 0 });
 });
