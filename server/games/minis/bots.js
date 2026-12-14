@@ -957,6 +957,39 @@ export const PLAYERS = {
     if (dir === p.u) return null;
     return { type: 'pitch', dir, botDelayMs: react() * 0.3, botFor: dir };
   },
+  'snowball-fight'({ s, you, el, level, L, rng, m, react }) {
+    // It ducks when it sees a snowball thrown its way (if it's not stuck up after its own throw;
+    // Easy often doesn't, and Normal now and then), stays down till it lands, then pops up after a
+    // breath, throws as soon as it can and lets go to duck again.
+    const p = s.players[you];
+    if (s.done) return null;
+    const coming = s.balls.filter((b) => b.from !== you);
+    if (m.seen === undefined) m.seen = {};
+    for (const b of coming) {
+      if (m.seen[b.id] === undefined) m.seen[b.id] = rng() < { easy: 0.45, normal: 0.8, hard: 0.95 }[level];
+    }
+    // (with its wall gone, ducking doesn't help: it just throws)
+    const dodge = p.wall > 0 ? coming.filter((b) => m.seen[b.id]) : [];
+    if (dodge.length) {
+      if (!p.holding) return null;
+      const b = dodge[0];
+      return { type: 'stand', on: false, botDelayMs: Math.max(0, b.at + react() - el), botFor: 'duck' + b.id };
+    }
+    if (!p.up && !p.holding) {
+      if (m.downAt === undefined || m.wasUp) { m.downAt = el; m.wasUp = false; m.pause = (250 + rng() * 700) * L.think; }
+      return { type: 'stand', on: true, botDelayMs: Math.max(0, m.downAt + m.pause - el), botFor: 'up' + p.thrown };
+    }
+    m.wasUp = true;
+    if (p.up && el < p.stuckUntil) {
+      if (!p.holding) return null;
+      return { type: 'stand', on: false, botDelayMs: 0, botFor: 'let' + p.thrown };
+    }
+    if (p.up && p.holding) {
+      const ready = p.upSince + s.windupMs;
+      return { type: 'throw', botDelayMs: Math.max(0, ready - el) + react() * 0.4, botFor: 'throw' + p.thrown };
+    }
+    return null;
+  },
 };
 
 /** Paper Plane: the stick for a steady glide (the nose a little up when quick, down when slow). */

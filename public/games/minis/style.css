@@ -974,3 +974,34 @@ i.bub { display: inline-block; width: 2.4rem; height: 2.4rem; border-radius: 50%
 .mi-pp-fly .up, .mi-pp-fly .down { flex: 1; min-height: 120px; font-size: 1.6rem; font-weight: 900; touch-action: none; }
 .mi-pp-fly .held { background: var(--me); color: var(--on-bright); }
 .mi-pp-fly .tilt { font-size: var(--fs-sm); }
+
+/* ---- Snowball Fight ---- */
+.mi-sb { flex: 1; display: flex; flex-direction: column; width: 100%; gap: 0.5rem; }
+.mi-sb .names { display: flex; justify-content: space-between; font-size: 1.6rem; padding: 0 6%; }
+.mi-sb .names .p1 { color: var(--p1); }
+.mi-sb .names .p2 { color: var(--p2); }
+.mi-sb .field { position: relative; flex: 1; border-radius: var(--r-md); overflow: hidden; background: linear-gradient(#bae6fd 0%, #e0f2fe 60%, #f8fafc 60%, #e2e8f0 100%); }
+.mi-sb .fort { position: absolute; bottom: 0; width: 22%; height: 100%; }
+.mi-sb .f0 { left: 5%; }
+.mi-sb .f1 { right: 5%; }
+.mi-sb .wall { position: absolute; left: 0; right: 0; bottom: 28%; height: 30%; background: #f8fafc; border: 3px solid #94a3b8; border-radius: var(--r-md) var(--r-md) 0 0; z-index: 2; transition: height 0.2s; }
+.mi-sb .wall.gone { opacity: 0.25; }
+.mi-sb .kid { position: absolute; left: 50%; bottom: 30%; width: 5rem; height: 9rem; margin-left: -2.5rem; transform: translateY(45%); transition: transform 0.12s; z-index: 1; }
+.mi-sb .fort.up .kid { transform: translateY(-55%); }
+.mi-sb .kid .head { position: absolute; left: 1.1rem; top: 0; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: #fcd9b6; border: 0.5rem solid var(--kid); border-bottom-color: transparent; }
+.mi-sb .kid .body { position: absolute; left: 0.6rem; top: 2.8rem; width: 3.8rem; height: 6rem; border-radius: var(--r-md); background: var(--kid); }
+.mi-sb .kid .ring { position: absolute; left: -1.2rem; top: -1.2rem; width: 2.4rem; height: 2.4rem; opacity: 0; }
+.mi-sb .fort.up .kid .ring { opacity: 1; }
+.mi-sb .kid .ring circle { fill: none; stroke: #0f172a; stroke-width: 4; stroke-dasharray: 100.5; transform: rotate(-90deg); transform-origin: center; }
+.mi-sb .kid .ring.ready circle { stroke: #16a34a; }
+.mi-sb .hearts { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font-size: 1.8rem; letter-spacing: 0.2rem; }
+.mi-sb .ball { position: absolute; width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem; border-radius: 50%; background: #fff; border: 2px solid #94a3b8; z-index: 3; }
+.mi-sb .splat { position: absolute; font-size: 3rem; transform: translate(-50%, -50%); z-index: 4; animation: mi-sb-splat 0.9s ease-out forwards; }
+@keyframes mi-sb-splat { from { transform: translate(-50%, -50%) scale(0.4); } 30% { transform: translate(-50%, -50%) scale(1.2); } to { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+.mi-sb-phone .msg { font-size: 1.2rem; font-weight: 800; }
+.mi-sb-phone .btns { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; }
+.mi-sb-phone .btns button { min-height: 200px; font-size: 1.6rem; font-weight: 900; touch-action: none; }
+.mi-sb-phone .stand.held { background: var(--me); color: var(--on-bright); }
+.mi-sb-phone .throw { opacity: 0.5; }
+.mi-sb-phone .throw.ready { opacity: 1; background: var(--good); color: var(--on-good); }
+@media (prefers-reduced-motion: reduce) { .mi-sb .splat { animation: none; } }

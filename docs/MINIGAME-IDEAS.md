@@ -18,7 +18,6 @@ we discuss more. Take an idea off the list when it ships.
 
 | Idea | How it plays | Look |
 |---|---|---|
-| Snowball Fight | Hide behind your wall, pop up to throw; a hit while you're up costs a heart. | 3D art |
 | Lasso | A calf runs round the pen; time the throw to its path. | 3D art |
 | Rhythm Jump | A rope swings under you both; jump on time, the beat speeds up. Last one standing. | 3D base |
 | Golf Putt Off | One green, one hole, slopes that change each round; nearest to the pin or holed wins. Mini Golf's roll. | 3D base |

@@ -8,6 +8,7 @@ import { PARTIES } from '../server/games/minis/index.js';
 import shuffleboard, { pointsAt, powerFor, PUCKS, THROW_MS as SB_THROW_MS, TABLE } from '../server/games/minis/shuffleboard.js';
 import basketShot, { SPOTS as BS_SPOTS, FLIGHT_MS as BS_FLIGHT, NEXT_MS as BS_NEXT, hoopAt, judge } from '../server/games/minis/basket-shot.js';
 import paperPlane, { launch as ppLaunch, fly as ppFly, THROW_MS as PP_THROW_MS, AIR as PP_AIR, bandOf as ppBand } from '../server/games/minis/paper-plane.js';
+import snowballFight, { WINDUP_MS as SB_WINDUP, FOLLOW_MS as SB_FOLLOW, FLIGHT_MS as SB_FLIGHT, WALL as SB_WALL, HEARTS as SB_HEARTS } from '../server/games/minis/snowball-fight.js';
 import hammerBell, { needleAt, heightFor, PERIODS, ROUND_MS, SHOW_MS, RING } from '../server/games/minis/hammer-bell.js';
 
 function run(def, seed = 1) {
@@ -270,5 +271,48 @@ test('paper-plane: throw then fly; both down and the furthest wins; a plane not 
   const v = inst.view();
   assert.ok(v.planes.every((p) => p.state === 'landed'));
   assert.ok(v.planes[0].x > v.planes[1].x);
+  assert.deepEqual(ended(), { winner: 0 });
+});
+
+// ---- Snowball Fight ----
+
+test('snowball-fight: a party minigame; throw only once wound up; a ball hits someone standing', () => {
+  isParty(snowballFight);
+  const { inst, ctx } = run(snowballFight);
+  inst.onInput(0, { type: 'throw' }); // ducked
+  inst.onInput(0, { type: 'stand', on: true });
+  inst.onInput(0, { type: 'throw' }); // not wound up yet
+  assert.equal(inst.view().balls.length, 0);
+  inst.onInput(1, { type: 'stand', on: true });
+  ctx.advance(SB_WINDUP);
+  inst.onInput(0, { type: 'throw' });
+  assert.equal(inst.view().balls.length, 1);
+  inst.onInput(0, { type: 'stand', on: false }); // following through: still up
+  assert.equal(inst.view().players[0].up, true);
+  inst.onInput(0, { type: 'throw' }); // one at a time
+  assert.equal(inst.view().balls.length, 1);
+  ctx.advance(SB_FOLLOW + 5);
+  assert.equal(inst.view().players[0].up, false);
+  ctx.advance(SB_FLIGHT);
+  const v = inst.view();
+  assert.equal(v.players[1].hearts, SB_HEARTS - 1);
+  assert.equal(v.players[0].hits, 1);
+  for (const bad of [{ type: 'stand', on: 'yes' }, { type: 'stand' }, { type: 'nope' }]) inst.onInput(1, bad);
+  assert.equal(inst.view().players[1].up, true);
+});
+
+test('snowball-fight: ducking saves you but chips the wall; with no wall, hiding doesn\'t help', () => {
+  const { inst, ctx, ended } = run(snowballFight);
+  inst.onInput(0, { type: 'stand', on: true });
+  ctx.advance(SB_WINDUP);
+  for (let i = 0; i < SB_WALL + SB_HEARTS; i++) {
+    inst.onInput(0, { type: 'throw' });
+    ctx.advance(SB_FLIGHT + 10);
+  }
+  const v = inst.view();
+  assert.equal(v.players[1].wall, 0);
+  assert.equal(v.players[1].hearts, 0);
+  assert.equal(v.players[0].hearts, SB_HEARTS);
+  ctx.advance(2000);
   assert.deepEqual(ended(), { winner: 0 });
 });

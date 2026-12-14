@@ -10,6 +10,7 @@ notes. Newest first; one `## x.y.z` heading per release and one `- ` line per ch
 - 🥏 A new party minigame, Shuffleboard: slide your pucks into the 7, 8 and 10 and knock theirs off the end. Three each, highest total wins.
 New party minigame: Basket Shot. Shoot round the arc, then hit the money ball while the hoop slides.
 New party minigame: Paper Plane. Throw it, then fly it through the wind without stalling; furthest wins.
+New party minigame: Snowball Fight. Pop up, throw, duck; three hits and you're out.
 
 ## 0.1.90
 
