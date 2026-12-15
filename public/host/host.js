@@ -107,12 +107,22 @@
     // How long the name is: the layouts and themes size a name to fit its seat (--name-len).
     el.style.setProperty('--name-len', String(Math.max(5, p ? Array.from(p.name).length : 8)));
     const label = '<span class="label">Player ' + (slot + 1) + '</span>';
+    // 1 player mode needs no second seat: an empty one (or the computer's: it doesn't play the
+    // solo games) is hidden with the VS, leaving the seat that's taken, or Player 1's waiting.
+    const solo = state.mode === 'solo';
+    const seated = function (q) { return Boolean(q && !(solo && q.bot)); };
+    const hide = solo && !seated(p) && (slot === 1 || seated(state.players[1]));
+    el.style.display = hide ? 'none' : '';
+    const vs = document.querySelector('.seats .vs');
+    if (vs) vs.style.display = solo && !(seated(state.players[0]) && seated(state.players[1])) ? 'none' : '';
+    if (hide) return;
+    if (!seated(p)) p = null;
     if (!p) {
       el.className = 'seat empty';
-      // No one to play? The computer can take the seat (when someone's in the other one).
+      // No one to play? The computer can take the seat (when someone's in the other one; not in 1 player mode).
       const other = state.players[1 - slot];
       el.innerHTML = label + '<span class="who">Waiting…</span><span class="status">Scan the code to join</span>' +
-        (other && !other.bot ? '<span class="status">or play the 🤖 computer: ' + Ark.botLevelsHtml(null) + '</span>' : '');
+        (other && !other.bot && !solo ? '<span class="status">or play the 🤖 computer: ' + Ark.botLevelsHtml(null) + '</span>' : '');
       return;
     }
     el.className = 'seat filled' + (p.connected ? '' : ' away') + fresh;
@@ -145,7 +155,8 @@
       return;
     }
     if (!o) {
-      el.innerHTML = '<button class="ghost" id="online-on">🌍 Invite someone online</button>';
+      // (an invite brings a second player: not for 1 player mode)
+      el.innerHTML = state.mode === 'solo' ? '' : '<button class="ghost" id="online-on">🌍 Invite someone online</button>';
       return;
     }
     const full = state.players.every(function (p) { return p && !p.bot; });
@@ -252,7 +263,8 @@
         '<button class="game-card' + (g.id === 'random' || g.id === 'daily' ? ' random' : '') + (g.id === 'daily' ? ' daily' + (g.done ? ' done' : '') : '') + (g.folderCard ? ' folder' : '') + (i === focus ? ' at' : '') + (padFocus && i === focus ? ' pad-focus' : '') + (off ? ' phone-only' : '') + '" ' +
         (g.folderCard ? 'data-folder="' + Ark.escapeHtml(g.folderCard) + '">' : 'data-game="' + Ark.escapeHtml(g.id) + '"' + (state.readyToPlay && !off ? '' : ' disabled') + '>') +
         '<strong>' + Ark.escapeHtml(g.name) + tag + (pads && g.phoneOnly ? '<em class="tag">📱 Phones only</em>' : botTag || Ark.practiceTag(state, g)) + Ark.onlineTag(state, g) + Ark.gameLabels(g) + '</strong>' +
-        '<span>' + Ark.escapeHtml(g.blurb || g.tagline) + '</span>' +
+        // (the daily card's line is already HTML, its game's name escaped: see Ark.dailyCard)
+        '<span>' + (g.id === 'daily' ? g.tagline : Ark.escapeHtml(g.blurb || g.tagline)) + '</span>' +
         (g.solo && Ark.bestLine(g) ? '<em class="best">' + Ark.bestLine(g) + '</em>' : '') +
         '</button>'
       );
@@ -683,7 +695,7 @@
     hubSetupKey = key;
     $('hub-setup').querySelector('.hub-settings').innerHTML =
       '<p class="muted">Set up the match on your phone, or with a controller: ↑↓ picks a row, ←→ changes it. ' +
-      '<strong>Start</strong> (or <strong>A</strong>) when you\'re both ready.</p>' +
+      '<strong>Start</strong> (or <strong>A</strong>) when you\'re ' + (state && state.mode === 'solo' ? '' : 'both ') + 'ready.</p>' +
       Ark.setup.html(parts.view, parts.rows, focus);
     // A tall setup scrolls: keep the controller's row in view.
     const row = $('hub-setup').querySelector('.row.focus');

@@ -412,10 +412,11 @@
 
   /**
    * With the computer seated, a game it can't play is greyed out: its tag says why (it's planned:
-   * Coming soon). Gives '' for a game it plays, or with no computer seated.
+   * Coming soon). Gives '' for a game it plays, or with no computer seated, or in 1 player mode
+   * (the solo games are the person's: the computer just sits them out).
    */
   function botTag(state, g) {
-    if (!botSeat(state) || g.id === 'random' || g.folderCard || g.back || g.vsComputer) return '';
+    if (!botSeat(state) || state.mode === 'solo' || g.id === 'random' || g.folderCard || g.back || g.vsComputer) return '';
     return g.botSoon ? '<em class="tag soon">⏳ Coming soon</em>' : '<em class="tag">🧑 Needs a person</em>';
   }
 
@@ -424,7 +425,7 @@
    * you've beaten (the co-op games: your best stars with it as your teammate). '' otherwise.
    */
   function practiceTag(state, g) {
-    if (!botSeat(state) || !state.practice || !g.vsComputer) return '';
+    if (!botSeat(state) || state.mode === 'solo' || !state.practice || !g.vsComputer) return '';
     const rec = state.practice[g.id];
     if (!rec) return '';
     const bits = Object.keys(BOT_LEVEL_NAMES).map(function (k) {

@@ -4,6 +4,10 @@ What changed in each desktop app release, in plain words. The app shows the new 
 after it updates (the What's new card), and each GitHub release uses its version's lines as its
 notes. Newest first; one `## x.y.z` heading per release and one `- ` line per change.
 
+## 0.1.93
+
+- 👤 1 player mode on the TV: no more empty Player 2 seat or "when you're both ready", and the solo games no longer grey out ("Needs a person") when the computer was left in a seat from 2 player mode. The daily challenge card shows today's game in bold instead of raw tags.
+
 ## 0.1.92
 
 - 🎳 A new game, Ramp Roll: the arcade ramp-and-rings game in 3D, two lanes side by side. Swipe up to roll into the 10 to 50 rings, or try the 100 pockets in the corners. Nine balls each, highest total wins.
